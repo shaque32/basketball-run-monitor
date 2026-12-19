@@ -4,7 +4,8 @@ The server only translates HTTP to provider calls and validates inputs. The prov
 receipt time; nothing a browser sends is ever used to backdate a record.
 
 Provider methods: games(), state(game_id, upto_n, reveal), timeline(...), decision(game_id, decision_id, upto_n,
-reveal), session(body), prompt(session_id), tap(body), tag(body).  A provider raises LookupError for "not found"
+reveal), session(body) (actions start / end / sync; a session has a mode, "test" by default, which hides score,
+clock, plays and decisions), prompt(session_id), tap(body), tag(body).  A provider raises LookupError for "not found"
 (HTTP 404) and ValueError for bad input (HTTP 400).
 
 Binds to 127.0.0.1 by default. To open the tap screen from a phone on the same Wi-Fi run with
@@ -54,14 +55,24 @@ def _bool(body, key):
     return v
 
 
+MODES = ("test", "practice")
+
+
 def validate_session(body: dict) -> dict:
     action = body.get("action")
     if action == "start":
+        mode = body.get("mode", "test")
+        if mode not in MODES:
+            raise BadRequest("mode must be 'test' or 'practice'")
         return {"action": "start", "game_id": _str(body, "game_id"), "viewer": _str(body, "viewer", False, 80) or "",
-                "blinded": _bool(body, "blinded"), "market_visible_elsewhere": _bool(body, "market_visible_elsewhere")}
+                "blinded": _bool(body, "blinded"), "market_visible_elsewhere": _bool(body, "market_visible_elsewhere"),
+                "mode": mode}
     if action == "end":
         return {"action": "end", "session_id": _str(body, "session_id")}
-    raise BadRequest("action must be 'start' or 'end'")
+    if action == "sync":
+        # The viewer saw the first made basket of a quarter on his screen. Only the server's receipt time is used.
+        return {"action": "sync", "session_id": _str(body, "session_id")}
+    raise BadRequest("action must be 'start', 'end' or 'sync'")
 
 
 def validate_tap(body: dict) -> dict:

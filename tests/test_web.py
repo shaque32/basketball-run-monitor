@@ -144,7 +144,7 @@ def test_taps_lock_server_time_and_tags_do_not_change_tap(env):
 
 def test_bad_inputs_400_and_404(env):
     base, _, _ = env
-    sid = start(base)
+    sid = start(base, mode="practice")
     good = {"game_id": GAME_ID, "session_id": sid, "direction": "home", "kind": "spontaneous", "displayed": {}}
     for patch in ({"direction": "up"}, {"kind": "other"}, {"displayed": "x"}, {"session_id": "nope"},
                   {"direction": "skipped"}, {"kind": "prompted"}, {"prompt_id": "sess-0001-p0"}):
@@ -205,7 +205,7 @@ def test_prompts_follow_seeded_schedule_and_answers(env):
 def test_blinded_session(env):
     base, _, _ = env
     assert get(base, f"/api/state?game_id={GAME_ID}")[1]["blinded"] is False
-    sid = start(base, blinded=True, market_visible_elsewhere=True)
+    sid = start(base, blinded=True, market_visible_elsewhere=True, mode="practice")
     _, st = get(base, f"/api/state?game_id={GAME_ID}")
     assert st["blinded"] is True and st["decision"] is None and st["quotes"] is None and st["score"]
     assert post(base, "/api/session", {"action": "end", "session_id": sid})[0] == 200
@@ -232,3 +232,27 @@ def test_static_over_http(env):
     assert call(base, "/static/../server.py")[0] == 404
     assert call(base, "/static/%2e%2e/server.py")[0] == 404
     assert call(base, "/static/nope.js")[0] == 404
+
+
+def test_session_modes_and_sync_over_http(env):
+    base, prov, _ = env
+    code, r = post(base, "/api/session", {"action": "start", "game_id": GAME_ID, "mode": "exam"})
+    assert code == 400
+    sid = start(base)                                           # no mode given: test mode
+    _, st = get(base, f"/api/state?game_id={GAME_ID}")
+    assert st["test_mode"] is True and st["score"] is None and st["clock_s"] is None and st["last_play"] is None
+    assert get(base, f"/api/timeline?game_id={GAME_ID}")[1]["plays"] == []
+    assert get(base, f"/api/decision?game_id={GAME_ID}&decision_id=zzz")[0] == 400
+    code, r = post(base, "/api/session", {"action": "sync", "session_id": sid})
+    assert code == 200 and r == {"ok": True}                    # nothing about the delay comes back
+    assert prov.syncs[-1]["session_id"] == sid and prov.syncs[-1]["mode"] == "test"
+    assert post(base, "/api/session", {"action": "sync"})[0] == 400
+    assert post(base, "/api/session", {"action": "sync", "session_id": "nope"})[0] == 400
+    code, t = post(base, "/api/tap", {"game_id": GAME_ID, "session_id": sid, "direction": "home", "kind": "spontaneous",
+                                      "displayed": {"mode": "test"}})
+    assert code == 200 and prov.taps[-1]["mode"] == "test" and prov.taps[-1]["shown"] == []
+    post(base, "/api/session", {"action": "end", "session_id": sid})
+    sp = start(base, mode="practice")
+    _, st = get(base, f"/api/state?game_id={GAME_ID}")
+    assert st["score"] is not None and "test_mode" not in st
+    post(base, "/api/session", {"action": "end", "session_id": sp})

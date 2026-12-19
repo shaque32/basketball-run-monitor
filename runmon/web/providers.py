@@ -29,6 +29,10 @@ from ..replay import Engine, build_outcomes
 
 DIRECTIONS = ("home", "away", "none", "skipped")
 KINDS = ("spontaneous", "prompted")
+MODES = ("test", "practice")
+# What the tap screen shows in each session mode. "test" hides the game state because the data feed runs ahead of
+# the viewer's TV picture: showing it would leak the future into a read (experiment 003).
+SHOWN = {"test": [], "practice": ["score", "clock", "last_play"]}
 PRACTICE_LABEL = "replay practice, not recorded"
 _SIDES = ("home", "away")
 
@@ -443,6 +447,12 @@ class _Practice:
             s = self._active_session(game_id)
             return bool(s and s["blinded"])
 
+    def test_mode(self, game_id=None) -> bool:
+        """True while any active session on the game is in test mode: score, clock, plays and decisions are hidden."""
+        with self._plock:
+            return any(s["active"] and s.get("mode") == "test" and (game_id is None or s["game_id"] == game_id)
+                       for s in self.sessions.values())
+
     # provider API --------------------------------------------------------
     def session(self, body: dict) -> dict:
         with self._plock:
@@ -450,17 +460,31 @@ class _Practice:
             if action == "start":
                 gid = body.get("game_id")
                 self._check_game(gid)
+                mode = body.get("mode") or "test"
+                if mode not in MODES:
+                    raise ValueError("mode must be test or practice")
                 self._n_sessions += 1
                 sid = f"sess-{int(self._clock() * 1000):x}-{self._n_sessions}"
                 rec = {"session_id": sid, "action": "start", "viewer": body.get("viewer") or "",
                        "blinded": bool(body.get("blinded")),
-                       "market_visible_elsewhere": bool(body.get("market_visible_elsewhere")), "game_id": gid}
+                       "market_visible_elsewhere": bool(body.get("market_visible_elsewhere")), "game_id": gid,
+                       "mode": mode, "shown": list(SHOWN[mode])}
                 r = self._sink(gid, "session", rec)
                 self.sessions[sid] = {"session_id": sid, "game_id": gid, "viewer": rec["viewer"], "blinded": rec["blinded"],
                                       "market_visible_elsewhere": rec["market_visible_elsewhere"], "start_ns": r["recv_ns"],
                                       "start_s": self._clock(), "active": True, "schedule": self._schedule(sid),
-                                      "answered": set(), "shown": set(), "n_taps": 0}
-                return {"session_id": sid}
+                                      "answered": set(), "shown": set(), "n_taps": 0, "mode": mode, "n_syncs": 0}
+                return {"session_id": sid, "mode": mode}
+            if action == "sync":
+                s = self.sessions.get(body.get("session_id"))
+                if s is None or not s["active"]:
+                    raise ValueError("unknown or ended session_id")
+                s["n_syncs"] += 1
+                rec = {"session_id": s["session_id"], "action": "sync", "sync_id": f"sync-{s['session_id']}-{s['n_syncs']}",
+                       "viewer": s["viewer"], "blinded": s["blinded"], "mode": s["mode"],
+                       "market_visible_elsewhere": s["market_visible_elsewhere"], "game_id": s["game_id"]}
+                self._sink(s["game_id"], "session", rec)
+                return {"ok": True}           # nothing about the measured delay is ever returned
             if action == "end":
                 s = self.sessions.get(body.get("session_id"))
                 if s is None:
@@ -468,13 +492,14 @@ class _Practice:
                 if s["active"]:
                     s["active"] = False
                     rec = {"session_id": s["session_id"], "action": "end", "viewer": s["viewer"], "blinded": s["blinded"],
-                           "market_visible_elsewhere": s["market_visible_elsewhere"], "game_id": s["game_id"]}
+                           "market_visible_elsewhere": s["market_visible_elsewhere"], "game_id": s["game_id"],
+                           "mode": s["mode"]}
                     try:
                         s["end_ns"] = self._sink(s["game_id"], "session", rec)["recv_ns"]
                     except (ValueError, LookupError):
                         s["end_ns"] = None      # the game's log can no longer be written; the start record stands
                 return {"session_id": s["session_id"]}
-            raise ValueError("action must be start or end")
+            raise ValueError("action must be start, end or sync")
 
     def prompt(self, session_id) -> dict:
         with self._plock:
@@ -530,7 +555,8 @@ class _Practice:
                 feed, book = ctx(gid, displayed, recv_ns)
                 return {"tap_id": tap_id, "session_id": s["session_id"], "kind": kind, "prompt_id": pid,
                         "direction": direction, "blinded": blinded, "label": "human_input", "displayed": displayed,
-                        "feed": feed, "book": book}
+                        "mode": s["mode"], "shown": list(SHOWN[s["mode"]]),
+                        "market_visible_elsewhere": s["market_visible_elsewhere"], "feed": feed, "book": book}
             r = self._sink(gid, "tap", build, displayed=displayed)
             return {"tap_id": tap_id, "recv_ns": r["recv_ns"]}
 
@@ -565,6 +591,29 @@ def _blind(state: dict) -> dict:
     state["position"] = None
     state["blinded"] = True
     return state
+
+
+def hide_game_state(state: dict) -> dict:
+    """Test mode: remove everything that tells the viewer what the feed already knows (score, clock, last play,
+    feed age, decisions). Team names stay so the buttons can be labelled."""
+    state = dict(state)
+    state["score"] = None
+    state["period"] = None
+    state["clock_s"] = None
+    state["last_play"] = None
+    state["decision"] = None
+    state["position"] = None
+    state["feed"] = dict(state.get("feed") or {}, pbp_age_s=None)
+    state["taps"] = [{k: v for k, v in t.items() if k != "displayed"} for t in state.get("taps") or []]
+    state["test_mode"] = True
+    return state
+
+
+def hide_game_timeline(tl: dict) -> dict:
+    tl = dict(tl)
+    tl["plays"], tl["decisions"], tl["arrivals"] = [], [], []
+    tl["test_mode"] = True
+    return tl
 
 
 # ===================================================================================== ReplayProvider
@@ -664,6 +713,8 @@ class ReplayProvider(_Practice):
                 st["taps"] = st["taps"] + extra
             if self.blinded(game_id):
                 st = _blind(st)
+            if self.test_mode(game_id):
+                st = hide_game_state(st)
             return st
 
     def timeline(self, game_id, upto_n=None, reveal=False) -> dict:
@@ -676,12 +727,14 @@ class ReplayProvider(_Practice):
                                    "kind": t["kind"]})
             if self.blinded(game_id):
                 tl["quotes"], tl["decisions"], tl["arrivals"] = [], [], []
+            if self.test_mode(game_id):
+                tl = hide_game_timeline(tl)
             return tl
 
     def decision(self, game_id, decision_id, upto_n=None, reveal=False) -> dict:
         tr = self._track(game_id)
-        if self.blinded(game_id):
-            raise ValueError("blinded session: decisions are hidden")
+        if self.blinded(game_id) or self.test_mode(game_id):
+            raise ValueError("blinded or test-mode session: decisions are hidden")
         return tr.decision_dict(decision_id, tr.clamp(upto_n), bool(reveal))
 
 
@@ -725,6 +778,8 @@ class LiveProvider(_Practice):
             st["status"] = self.runner.game_status(game_id)
             if self.blinded(game_id):
                 st = _blind(st)
+            if self.test_mode(game_id):
+                st = hide_game_state(st)
             return st
 
     def timeline(self, game_id, upto_n=None, reveal=False) -> dict:
@@ -733,11 +788,13 @@ class LiveProvider(_Practice):
             tl = tr.timeline_dict(tr.clamp(upto_n), bool(reveal))
             if self.blinded(game_id):
                 tl["quotes"], tl["decisions"], tl["arrivals"] = [], [], []
+            if self.test_mode(game_id):
+                tl = hide_game_timeline(tl)
             return tl
 
     def decision(self, game_id, decision_id, upto_n=None, reveal=False) -> dict:
         with self.runner.lock:
             tr = self.runner.track(game_id)
-            if self.blinded(game_id):
-                raise ValueError("blinded session: decisions are hidden")
+            if self.blinded(game_id) or self.test_mode(game_id):
+                raise ValueError("blinded or test-mode session: decisions are hidden")
             return tr.decision_dict(decision_id, tr.clamp(upto_n), bool(reveal))

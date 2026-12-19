@@ -4,22 +4,28 @@
 <title>Tap</title><link rel="stylesheet" href="/static/style.css"></head>
 <body class="tap">
 <div id="banner" class="banner">...</div>
-<div class="scorebar">
-  <div class="score"><span class="h" id="sh">HOM 0</span><span id="sclock">-</span><span class="a" id="sa">0 AWY</span></div>
-  <div class="lp" id="lastplay">&nbsp;</div>
-</div>
+<!-- The score bar is built by tap.js only in a PRACTICE session. In a test session (the default) the page never
+     shows score, clock or last play: the data feed runs ahead of the TV picture and would leak the future. -->
+<div id="scoreslot"></div>
 <div id="err" class="error hidden"></div>
 
 <form id="startform" class="hidden">
   <h2>Start a session</h2>
   <p><label for="gamesel">Game</label><select id="gamesel"></select></p>
   <p><label for="viewer">Your name (optional)</label><input type="text" id="viewer" autocomplete="off"></p>
-  <label class="check"><input type="checkbox" id="blinded"> Blinded session (hide model and prices)</label>
-  <label class="check"><input type="checkbox" id="mkt"> I can see the market elsewhere</label>
+  <fieldset class="modes"><legend>Mode</legend>
+    <label class="check"><input type="radio" name="mode" id="mode-test" value="test" checked> Test: score and clock hidden (counts for experiment 003)</label>
+    <label class="check"><input type="radio" name="mode" id="mode-practice" value="practice"> Practice: shows score, clock and last play (never counted)</label>
+  </fieldset>
+  <label class="check"><input type="checkbox" id="blinded" checked> Blinded session (hide model and prices)</label>
+  <label class="check"><input type="checkbox" id="mkt"> A price or betting app is visible to me</label>
   <p><button class="primary" type="submit" style="width:100%;font-size:1.3rem">Start session</button></p>
 </form>
 
 <div id="session" style="display:none;flex-direction:column;flex:1">
+  <div id="modeline" class="small muted" style="padding:.3rem .6rem 0"></div>
+  <div style="padding:.6rem .6rem 0"><button id="sync" class="sync">SYNC: I just saw the first basket of a quarter</button>
+    <div id="syncmsg" class="small muted" aria-live="polite"></div></div>
   <div id="armed">
     <button class="bigbtn home" id="b-home">HOME<small id="code-home"></small></button>
     <button class="bigbtn away" id="b-away">AWAY<small id="code-away"></small></button>

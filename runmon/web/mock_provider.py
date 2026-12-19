@@ -22,6 +22,8 @@ from statistics import NormalDist
 _N = NormalDist()
 DIRECTIONS = ("home", "away", "none", "skipped")
 KINDS = ("spontaneous", "prompted")
+MODES = ("test", "practice")
+SHOWN = {"test": [], "practice": ["score", "clock", "last_play"]}
 GAME_ID = "SYNTH-DEMO-0001"
 LOT_CENTI = 500
 BUFFER_MICRO = 150_000
@@ -44,6 +46,7 @@ class MockProvider:
         self.taps: list[dict] = []
         self.tags: list[dict] = []
         self.prompts_shown: list[dict] = []
+        self.syncs: list[dict] = []
         self._last_recv_ns = 0
         self._n_sessions = 0
         self.home = {"code": "HOM", "name": "Home Hawks"}
@@ -284,6 +287,10 @@ class MockProvider:
             s = self._active_session()
             return bool(s and s["blinded"])
 
+    def test_mode(self) -> bool:
+        with self._lock:
+            return any(s["active"] and s["mode"] == "test" for s in self.sessions.values())
+
     # ------------------------------------------------------------------ provider API
     def games(self) -> list[dict]:
         return [{"game_id": GAME_ID, "title": self.title, "origin": "synthetic", "tier": "book", "status": "live-replay",
@@ -342,6 +349,9 @@ class MockProvider:
                                                  "entry_pips": r["decision"]["quotes"][side]["ask"],
                                                  "attempt_id": r["decision"]["attempt_id"], "opened_ns": r["entry_ns"],
                                                  "mark_bid_pips": mark, "paper": True}
+            if self.test_mode():
+                from .providers import hide_game_state
+                state = hide_game_state(state)
             return state
 
     def _tap_public(self, t: dict) -> dict:
@@ -392,11 +402,19 @@ class MockProvider:
                     arrivals.append({"t_ns": r["close_ns"], "kind": "exit", "attempt_id": d["attempt_id"], "status": "flat"})
             taps = [{"n": t["n"], "tap_id": t["tap_id"], "recv_ns": t["recv_ns"], "direction": t["direction"],
                      "kind": t["kind"]} for t in self.taps if vis(t["n"])]
-            return {"plays": plays, "quotes": quotes, "decisions": decisions, "taps": taps, "arrivals": arrivals,
-                    "n_records": self.n_records, "hidden_after_n": None if reveal else c}
+            tl = {"plays": plays, "quotes": quotes, "decisions": decisions, "taps": taps, "arrivals": arrivals,
+                  "n_records": self.n_records, "hidden_after_n": None if reveal else c}
+            if self.blinded():
+                tl["quotes"], tl["decisions"], tl["arrivals"] = [], [], []
+            if self.test_mode():
+                from .providers import hide_game_timeline
+                tl = hide_game_timeline(tl)
+            return tl
 
     def decision(self, game_id, decision_id, upto_n=None, reveal=False) -> dict:
         self._check_game(game_id)
+        if self.blinded() or self.test_mode():
+            raise ValueError("blinded or test-mode session: decisions are hidden")
         with self._lock:
             c = self._cursor(upto_n)
             rec = self.by_decision_id.get(decision_id)
@@ -413,6 +431,9 @@ class MockProvider:
             action = body.get("action")
             if action == "start":
                 self._check_game(body.get("game_id"))
+                mode = body.get("mode") or "test"
+                if mode not in MODES:
+                    raise ValueError("mode must be test or practice")
                 self._n_sessions += 1
                 sid = f"sess-{self._n_sessions:04d}"
                 rng = random.Random(f"{self.seed}:{sid}")
@@ -424,8 +445,15 @@ class MockProvider:
                                       "blinded": bool(body.get("blinded")),
                                       "market_visible_elsewhere": bool(body.get("market_visible_elsewhere")),
                                       "start_ns": self._stamp(), "start_s": self._clock(), "active": True,
-                                      "schedule": sched, "answered": set(), "shown": set()}
-                return {"session_id": sid}
+                                      "schedule": sched, "answered": set(), "shown": set(), "mode": mode}
+                return {"session_id": sid, "mode": mode}
+            if action == "sync":
+                s = self.sessions.get(body.get("session_id"))
+                if s is None or not s["active"]:
+                    raise ValueError("unknown or ended session_id")
+                self.syncs.append({"session_id": s["session_id"], "action": "sync", "mode": s["mode"],
+                                   "recv_ns": self._stamp()})
+                return {"ok": True}
             if action == "end":
                 s = self.sessions.get(body.get("session_id"))
                 if s is None:
@@ -433,7 +461,7 @@ class MockProvider:
                 s["active"] = False
                 s["end_ns"] = self._stamp()
                 return {"session_id": s["session_id"]}
-            raise ValueError("action must be start or end")
+            raise ValueError("action must be start, end or sync")
 
     def prompt(self, session_id) -> dict:
         with self._lock:
@@ -482,6 +510,7 @@ class MockProvider:
             tap_id = f"tap-{len(self.taps) + 1:04d}"
             rec = {"tap_id": tap_id, "session_id": s["session_id"], "game_id": GAME_ID, "n": c, "recv_ns": recv_ns,
                    "direction": direction, "kind": kind, "prompt_id": pid, "blinded": s["blinded"],
+                   "mode": s["mode"], "shown": list(SHOWN[s["mode"]]),
                    "displayed": copy.deepcopy(displayed), "book": self._quote_at(c).copy()}
             self.taps.append(rec)
             return {"tap_id": tap_id, "recv_ns": recv_ns}

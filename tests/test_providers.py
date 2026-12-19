@@ -232,7 +232,7 @@ def test_practice_session_is_in_memory_only(prov, log_path):
 
 def test_blinded_practice_session_hides_prices(prov):
     sid = prov.session({"action": "start", "game_id": GID, "viewer": "", "blinded": True,
-                        "market_visible_elsewhere": False})["session_id"]
+                        "market_visible_elsewhere": False, "mode": "practice"})["session_id"]
     st = prov.state(GID, 2500)
     assert st["blinded"] is True and st["quotes"] is None and st["decision"] is None and st["position"] is None
     assert st["score"]["home"] >= 0

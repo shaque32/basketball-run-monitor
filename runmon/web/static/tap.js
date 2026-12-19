@@ -1,33 +1,46 @@
 "use strict";
 (async function () {
-  const REASONS = ["weak-side corner open", "no creator on floor", "better looks, cold shooting", "turnover pressure",
-    "foul trouble / bonus", "mismatch being hunted", "energy / pace", "other"];
+  // Reason tags offered after the lock (experiment 003 tests the first three separately).
+  const REASONS = ["weak-side corner open", "no creator on floor", "better looks than the score", "other"];
   const PROMPT_TIMEOUT_S = 20;
   const STORE = "runmon.tap.session";
   let gid = null, session = null, st = null, lastTap = null, tags = { confidence: null, reasons: new Set(), dirty: false };
   let promptShown = null, promptTimer = null, handled = new Set();
 
   const showErr = (m) => { $("err").textContent = m; $("err").classList.toggle("hidden", !m); };
+  const practice = () => !!(session && session.mode === "practice");
 
-  /* ------- state polling (score/clock/last play only; forecasts and prices are never read here) ------- */
+  /* ------- state polling. Team codes always; score, clock and last play ONLY in a practice session. In a test
+     session (the default) those elements do not exist in the page at all. Forecasts and prices are never read. ------- */
+  function scorebar(on) {
+    const slot = $("scoreslot");
+    if (!on) { slot.innerHTML = ""; return; }
+    if ($("sh")) return;
+    slot.innerHTML = '<div class="scorebar"><div class="score"><span class="h" id="sh"></span><span id="sclock"></span>' +
+      '<span class="a" id="sa"></span></div><div class="lp" id="lastplay">&nbsp;</div></div>';
+  }
   function renderState() {
     if (!st) return;
     originBanner(st);
+    $("code-home").textContent = st.home.code; $("code-away").textContent = st.away.code;
+    for (const el of document.querySelectorAll(".pc")) el.textContent = el.parentElement.id === "p-home" ? st.home.code : st.away.code;
+    scorebar(practice() && st.score);
+    if (!practice() || !st.score) return;
     $("sh").textContent = `${st.home.code} ${st.score.home}`;
     $("sa").textContent = `${st.score.away} ${st.away.code}`;
     $("sclock").textContent = `${periodStr(st.period)} ${clockStr(st.clock_s)}`;
     $("lastplay").textContent = st.last_play ? st.last_play.desc : "";
-    $("code-home").textContent = st.home.code; $("code-away").textContent = st.away.code;
-    for (const el of document.querySelectorAll(".pc")) el.textContent = el.parentElement.id === "p-home" ? st.home.code : st.away.code;
   }
   async function pollState() {
     try { st = await api("/api/state", { game_id: gid }); renderState(); showErr(""); }
     catch (e) { showErr("Cannot reach the server: " + e.message); }
   }
   function displayed() {
-    return st ? { score_home: st.score.home, score_away: st.score.away, period: st.period, clock_s: st.clock_s,
-      clock: clockStr(st.clock_s), last_play: st.last_play ? st.last_play.desc : null, cursor_n: st.cursor_n,
-      client_ts_ms: Date.now() } : { client_ts_ms: Date.now() };
+    // What this screen showed at the tap. The server also records the session mode and the list of shown fields.
+    if (!practice() || !st || !st.score) return { mode: session ? session.mode : null, shown: [], client_ts_ms: Date.now() };
+    return { mode: "practice", shown: ["score", "clock", "last_play"], score_home: st.score.home, score_away: st.score.away,
+      period: st.period, clock_s: st.clock_s, clock: clockStr(st.clock_s), last_play: st.last_play ? st.last_play.desc : null,
+      cursor_n: st.cursor_n, client_ts_ms: Date.now() };
   }
 
   /* ------- session ------- */
@@ -39,20 +52,31 @@
     ev.preventDefault();
     try {
       gid = $("gamesel").value;
+      const mode = $("mode-practice").checked ? "practice" : "test";
       const r = await api("/api/session", null, { action: "start", game_id: gid, viewer: $("viewer").value.trim(),
-        blinded: $("blinded").checked, market_visible_elsewhere: $("mkt").checked });
-      session = { session_id: r.session_id, game_id: gid, blinded: $("blinded").checked };
+        blinded: $("blinded").checked, market_visible_elsewhere: $("mkt").checked, mode });
+      session = { session_id: r.session_id, game_id: gid, blinded: $("blinded").checked, mode: r.mode || mode };
       localStorage.setItem(STORE, JSON.stringify(session));
       showErr(""); enterSession();
     } catch (e) { showErr("Could not start: " + e.message); }
   }
   function enterSession() {
     showSession(true); arm();
+    $("modeline").textContent = practice() ? "PRACTICE session: never counted" : "TEST session: score and clock hidden";
     pollState();
+  }
+  async function sync() {
+    if (!session) return;
+    const b = $("sync"); b.disabled = true;
+    try {
+      await api("/api/session", null, { action: "sync", session_id: session.session_id });
+      $("syncmsg").textContent = "Sync logged."; showErr("");
+    } catch (e) { showErr("Sync NOT recorded: " + e.message); }
+    setTimeout(() => { b.disabled = false; $("syncmsg").textContent = ""; }, 3000);
   }
   async function endSession() {
     try { await api("/api/session", null, { action: "end", session_id: session.session_id }); } catch (e) { /* already gone */ }
-    localStorage.removeItem(STORE); session = null; hideOverlay(); showSession(false);
+    localStorage.removeItem(STORE); session = null; hideOverlay(); showSession(false); scorebar(false);
   }
 
   /* ------- tapping ------- */
@@ -73,11 +97,10 @@
     if (navigator.vibrate) navigator.vibrate(60);
     const btn = $("b-" + direction); btn.classList.add("flash"); setTimeout(() => btn.classList.remove("flash"), 400);
     try {
-      const { body, res } = await postTap(direction, "spontaneous");
+      const { res } = await postTap(direction, "spontaneous");
       lastTap = { tap_id: res.tap_id, direction };
-      const d = body.displayed;
       const label = direction === "none" ? "NO READ" : direction.toUpperCase();
-      $("locked").textContent = `Locked: ${label} at ${d.clock || "?"} ${periodStr(d.period)}`;
+      $("locked").textContent = `Locked: ${label} at ${new Date().toLocaleTimeString()}`;
       $("locked").classList.remove("hidden"); $("follow").classList.remove("hidden");
       $("follow").scrollIntoView({ block: "nearest" });
       showErr("");
@@ -134,6 +157,7 @@
   $("p-none").addEventListener("click", () => answerPrompt("none"));
   $("p-skip").addEventListener("click", () => answerPrompt("skipped"));
   $("end").addEventListener("click", endSession);
+  $("sync").addEventListener("click", sync);
   $("save").addEventListener("click", saveTags);
   $("next").addEventListener("click", async () => { if (tags.dirty || $("note").value.trim()) await saveTags(); arm(); });
   $("conf").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;

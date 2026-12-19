@@ -242,3 +242,42 @@ def test_unknown_game_and_bad_input(tmp_path):
         prov.tap({"game_id": FX_GID, "session_id": "ghost", "direction": "home", "kind": "spontaneous", "displayed": {}})
     with pytest.raises(LookupError):
         prov.session({"action": "start", "game_id": "nope"})
+
+
+def test_test_mode_session_hides_game_state_and_logs_sync(tmp_path):
+    """Experiment 003: a new session is in test mode unless asked otherwise; the screen gets no score, clock,
+    last play or decision; SYNC is a session record stamped with the server's receipt time and returns nothing
+    about the measured delay; every tap records the mode and what was shown."""
+    runner, clock, out = _live(tmp_path)
+    prov = LiveProvider(runner, clock=clock.time)
+    assert prov.state(FX_GID)["score"] is not None
+    sid = prov.session({"action": "start", "game_id": FX_GID, "viewer": "", "blinded": True,
+                        "market_visible_elsewhere": False})["session_id"]
+    st = prov.state(FX_GID)
+    assert st["test_mode"] is True and st["score"] is None and st["clock_s"] is None and st["period"] is None
+    assert st["last_play"] is None and st["home"]["code"] and st["away"]["code"]
+    tl = prov.timeline(FX_GID)
+    assert tl["plays"] == [] and tl["decisions"] == [] and tl["quotes"] == []
+    clock.t += 4
+    r = prov.session({"action": "sync", "session_id": sid})
+    assert r == {"ok": True}
+    clock.t += 2
+    prov.tap({"game_id": FX_GID, "session_id": sid, "direction": "home", "kind": "spontaneous", "displayed": {"mode": "test"}})
+    prov.session({"action": "end", "session_id": sid})
+    log = _log(out)
+    sess = [x for x in log if x.stream == "session"]
+    assert [x.payload["action"] for x in sess] == ["start", "sync", "end"]
+    assert sess[0].payload["mode"] == "test" and sess[0].payload["shown"] == []
+    assert sess[1].recv_ns == int(round((clock.t - 2) * 1e9)) and sess[1].payload["session_id"] == sid
+    tap = next(x for x in log if x.stream == "tap")
+    assert tap.payload["mode"] == "test" and tap.payload["shown"] == [] and tap.payload["market_visible_elsewhere"] is False
+    assert prov.state(FX_GID)["score"] is not None                 # session over: the dashboard shows the game again
+    with pytest.raises(ValueError):
+        prov.session({"action": "sync", "session_id": sid})        # ended session
+    sp = prov.session({"action": "start", "game_id": FX_GID, "mode": "practice"})["session_id"]
+    assert prov.state(FX_GID)["score"] is not None
+    prov.tap({"game_id": FX_GID, "session_id": sp, "direction": "away", "kind": "spontaneous", "displayed": {}})
+    tap2 = [x for x in _log(out) if x.stream == "tap"][-1]
+    assert tap2.payload["mode"] == "practice" and tap2.payload["shown"] == ["score", "clock", "last_play"]
+    with pytest.raises(ValueError):
+        prov.session({"action": "start", "game_id": FX_GID, "mode": "exam"})
