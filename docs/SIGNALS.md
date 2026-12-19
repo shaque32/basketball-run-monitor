@@ -244,3 +244,28 @@ flagged, about 3 expected from noise); confirm 284 games, 38 days, one run.
 
 Read 1 as a positional state is ordinary help defence (59% to 70% of half-court possessions) and is not a stable
 team trait. Read 2 needs line-ups, not vision. Read 3 lasts a median of two possessions.
+
+## Read 2 on many seasons of line-ups (experiment 005, ESPN play-by-play 2006-2026, Kalshi 2026-27)
+
+Full detail in `experiments/005/` (`protocol.md`, `exploration_log.md`, `results/summary.md`). Line-ups rebuilt
+from substitutions (2.96% of games dropped by a box-minutes check). Outcome: next-eight margin (label C) at defensive
+rebounds and turnovers, garbage time excluded, adjusted for score, possession, clock, pregame spread and Elo, recent
+scoring and Q, the five's prior on-court margin relative to the team. Rankings use each team's earlier games only.
+
+| Flag (team-level) | Explore 2006-2019, 1.30M decisions | Confirm 2022-2026, 0.51M decisions | Status |
+|---|---|---|---|
+| S stars off (top two by minutes per game off) | +0.106 [+0.081, +0.131] | **+0.071 [+0.023, +0.115]** (0.005 bounds), gain +0.026%, 5 of 5 seasons | Carried. **Inconclusive**: real, below the 0.10 hurdle |
+| C creators off ((assists + unassisted makes + turnovers) per 36, top two) | +0.072 | +0.053 [+0.019, +0.086] | secondary |
+| C-pure (creators off, a star on) | +0.039 | -0.010 [-0.058, +0.036] | no creator-specific effect |
+| S-only (stars off, a creator on) | +0.075 | +0.008 [-0.034, +0.054] | |
+| Both off | +0.094 | +0.092 [+0.051, +0.133] | where the loss sits |
+| Placebo (top two non-creators off) | +0.072 | +0.036 [+0.003, +0.070] | |
+
+Decomposition word on confirm: **"neither"** (creator-specific and star-without-creator parts both indistinguishable
+from zero; the loss is when the top players sit together). The effect has shrunk over time (about +0.2 in 2006-2007,
++0.05 in 2014-2019). A stint lasts a median 14 to 16 possessions, about 3.5 minutes.
+
+Market (2026-10-20 to 11-30, 371 eligible stints): price drift to stint end -0.01 cents [-0.88, +0.82] against an
+expected unpriced drift of -0.23 cents: the data cannot tell priced from unpriced, and the effect is about 1/19 of a
+taker round trip. A forward market test would need 2,000 to 5,000 stints (`market_confirm_protocol.md`, not
+registered).

@@ -156,3 +156,28 @@ Eligible (pooled slope with Q positive, positive in at least 11 of 13 seasons): 
 | 2017 | 1,755 | 17 | 262 | 4% |
 | 2018 | 1,760 | 18 | 267 | 3% |
 | 2019 | 1,903 | 17 | nan | 3% |
+
+## Part 2: market looks (season 2027, games 2026-10-20 to 2026-11-30; descriptive)
+
+371 eligible S stints (215 team-games, 167 games, 31 days). Each look is a mean with whole game days resampled
+(4,000 times); flagged when the two-sided 95% interval excludes zero. Constructed quantities (Part 1 expected loss,
+D, cents per point) are not looks. The market study was run twice on the same block: the second run added look 6
+(no other number changed). **15 looks, 0 flagged; about 0.75 expected from noise.**
+
+| # | Look | Stints | Mean | 95% interval | Flag |
+|---|---|---|---|---|---|
+| 1 | stint team's points minus opponent's during the stint | 371 | -0.14 | [-0.57, +0.25] | |
+| 2 | the same minus the frozen 003 forecast scaled to the stint | 371 | -0.14 | [-0.56, +0.24] | |
+| 3 | eight-possession residual against the 003 forecast at decisions inside stints | 300 | -0.21 | [-0.51, +0.11] | |
+| 4 | mid change onset+5 s to stint end, signed to the stint team (cents) | 371 | -0.01 | [-0.88, +0.82] | |
+| 5 | mid change onset+5 s to onset+600 s | 370 | -0.53 | [-1.87, +0.86] | |
+| 6 | look 4 minus cents-per-point x the stint's points | 371 | +0.19 | [-0.24, +0.56] | |
+| 7 | look 2 in cents (observed point loss x cents per point, "D observed") | 371 | -0.17 | [-1.12, +0.70] | |
+| 8 | mid change 60 s before to 60 s after onset | 371 | +0.06 | [-0.59, +0.80] | |
+| 9 | mid change onset+60 s to onset+600 s | 370 | -0.47 | [-1.71, +0.73] | |
+| 10 | look 4, surprise above the median (0.70) | 162 | -0.14 | [-1.46, +1.13] | |
+| 11 | look 4, surprise at or below the median | 179 | +0.02 | [-1.41, +1.54] | |
+| 12 | look 2, surprise above the median | 162 | -0.27 | [-0.87, +0.27] | |
+| 13 | look 2, surprise at or below the median | 179 | -0.03 | [-0.65, +0.64] | |
+| 14 | look 4, foul-trouble exits | 23 | -0.11 | [-2.73, +2.20] | |
+| 15 | look 2, foul-trouble exits | 23 | -0.28 | [-1.91, +1.23] | |

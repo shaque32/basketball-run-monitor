@@ -750,7 +750,11 @@ def market(cfg: dict) -> dict:
                stint_seconds=dict(median=float(el.dur_s.median()), mean=float(el.dur_s.mean())))
     out["a_points"] = dict(points_team=B("pts_team"), loss_vs_003=B("loss_vs_003"), resid8_vs_003=B("resid_team"),
                            expected_loss_part1=B("loss_part1"))
-    out["b_drift"] = dict(to_end=B("drift_end"), to_600=B("drift_600"))
+    el["drift_resid"] = el.drift_end - el.cents_per_point * el.pts_team      # price move not explained by the score
+    out["b_drift"] = dict(to_end=B("drift_end"), to_600=B("drift_600"), to_end_minus_score=B("drift_resid"),
+                          note=("to_end_minus_score = drift to stint end minus cents-per-point x the stint team's points "
+                                "during the stint: near +|D| if the onset was priced (the market expected the loss), "
+                                "near 0 if not"))
     out["c_expected_unpriced_drift"] = dict(D_part1=B("D_part1"), D_observed=B("D_obs"),
                                             cents_per_point=B("cents_per_point"))
     de, dp = out["b_drift"]["to_end"], out["c_expected_unpriced_drift"]["D_part1"]

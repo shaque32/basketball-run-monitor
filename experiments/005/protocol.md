@@ -257,3 +257,80 @@ Frozen in `config.yaml`: carried flag S; Q's explore SD 4.939; hurdles; Part 2 p
 and Part 1's explore slope +0.106 for Part 2's expected drift. Code changes between stage 1 and this freeze: the
 statistics and exploration functions were added; the persistence helper now fills missing clocks within a period
 (the explore ledger shows "nan" seconds in some seasons for that reason; label-free).
+
+## Stage 3: confirm result (one run, 2026-12-19, config hash `83b9890554089749`, `results/confirm.json`)
+
+CONFIRM: seasons 2022-2026, 5,690 games with a ranked flag (each team from its sixth game), 769 game days, 514,290 decisions with a complete eight-possession label
+(SD 3.48 points). The line-up gate passed 6,100 of 6,162 games; points reconcile in 99.4% to 99.8% of games per
+season; 6,083 games usable. The carried flag S was on for the home team at 112,445 decisions and for the away team
+at 118,222; one team only at 153,141 decisions (29.8%), in 5,344 games. Bounds are one-sided at 0.995.
+
+| Test | Estimate | Bounds (0.005 one-sided) | Hurdle | Pass |
+|---|---|---|---|---|
+| S slope with Q, points per eight possessions | **+0.071** | [+0.023, +0.115] | at least 0.10 | **no** |
+| Lower bound above zero | +0.023 | | above 0 | yes |
+| Gain of ridge(context + Q + S) over ridge(context + Q), fitted on EXPLORE | +0.026% | [+0.003%, +0.047%] | positive, lower bound above 0 | yes |
+| Correct sign by season | 5 of 5 (2022 +0.083, 2023 +0.073, 2024 +0.045, 2025 +0.066, 2026 +0.086) | | at least 4 of 5 | yes |
+
+**Verdict: inconclusive.** The effect is real and in the hypothesised direction in every confirm season, it improves
+the forecast out of sample, and it is smaller than the 0.10 hurdle set before the run; the upper bound (+0.115) does
+not rule the hurdle out, so the word is not "unsupported".
+
+Secondary, descriptive (two-sided 95% intervals, all with context and Q):
+
+| Flag | Eight possessions | Sixteen possessions |
+|---|---|---|
+| S stars off | +0.071 [+0.037, +0.106] | +0.110 [+0.050, +0.173] |
+| C creators off | +0.053 [+0.019, +0.086] | +0.073 [+0.007, +0.133] |
+| C-pure (creators off, a star on) | -0.010 [-0.058, +0.036] | -0.044 [-0.127, +0.037] |
+| Both | +0.092 [+0.051, +0.133] | +0.153 [+0.076, +0.228] |
+| S-only (stars off, a creator on) | +0.008 [-0.034, +0.054] | +0.001 [-0.075, +0.086] |
+| Placebo (top two non-creators off) | +0.036 [+0.003, +0.070] | +0.042 [-0.017, +0.104] |
+| Q, per SD | +0.046 [+0.030, +0.064] | |
+
+Decomposition (joint model): C-pure +0.015 [-0.032, +0.062], Both +0.103 [+0.058, +0.146], S-only +0.037 [-0.008,
++0.083]. **Word: "neither".** Losing the creators while a star stays on costs nothing measurable, and losing the
+stars while a creator stays on costs little; the loss sits in "Both", when the team's top players are off together,
+that is when a bench unit is on the floor. Persistence of S (home team, all possessions): median 14 to 16 possessions
+and 200 to 235 s per stint, 4% to 7% gone within two possessions.
+
+Incidents: none. The run completed at the first attempt; `access_log.jsonl` holds one line. Before the run the confirm
+code was exercised once end to end on two EXPLORE seasons (2018, 2019) in a scratch directory under another
+experiment id; that touched no CONFIRM data.
+
+## Stage 4: Part 2, the market (descriptive; `results/market_explore.json`, ledger section in `exploration_log.md`)
+
+Season 2027 games dated 2026-10-20 to 2026-11-30: 303 ESPN games, 299 pass the line-up gate and match a Kalshi game on
+disk by date and team codes. Clock alignment between ESPN and the Kalshi play stream (scoring plays matched on period
+and running score, 17,140 plays): median 0.9 s, 90th percentile 3.0 s, 44% exact. A substitution's wall time comes
+from the Kalshi plays at the same game time; the wall-time gap between the Kalshi plays around it is a median 24 s
+(90th percentile 200 s, long dead balls and reviews). Candle mids are one-minute closes, so the price side has about
+one minute of resolution.
+
+S stints with a substitution onset in periods 1 to 4: 617; eligible (margin within 20, mid 10-90 cents at onset+5 s,
+every ranked star plays in the game): **371 stints, 215 team-games, 167 games, 31 days**; median 8 possessions and
+128 s.
+
+| Measure | Mean | 95% interval (game-day bootstrap) |
+|---|---|---|
+| (a) stint team's points minus opponent's during the stint | -0.14 | [-0.57, +0.25] |
+| (a) the same minus the frozen 003 context forecast | -0.14 | [-0.56, +0.24] |
+| (a) eight-possession residual against the 003 forecast at decisions inside stints (300 stints) | -0.21 | [-0.51, +0.11] |
+| Part 1 expected loss per stint (explore slope x possessions / 8) | -0.11 | |
+| (b) mid change, onset+5 s to stint end, signed to the stint team (cents) | -0.01 | [-0.88, +0.82] |
+| (b) mid change, onset+5 s to onset+600 s | -0.53 | [-1.87, +0.86] |
+| (b) stint-end change minus cents-per-point x the stint's points (+0.23 if priced, 0 if not) | +0.19 | [-0.24, +0.56] |
+| (c) expected unpriced drift D = Part 1 loss x cents per point (2.16 c/pt) | -0.23 | |
+| (d) mid change from 60 s before to 60 s after onset | +0.06 | [-0.59, +0.80] |
+| (d) then from onset+60 s to onset+600 s | -0.47 | [-1.71, +0.73] |
+| (e) drift to end, surprise above the median 0.70 (162) / at or below (179) | -0.14 / +0.02 | [-1.46, +1.13] / [-1.41, +1.54] |
+| (e) foul-trouble exits (23 stints) | -0.11 | [-2.73, +2.20] |
+| (f) taker round trip at these cells / hold-to-settlement break-even at 35-65c | 4.38 / 2.75 cents | |
+
+(c) reading: **the data cannot distinguish "priced" from "unpriced".** The 95% interval of the drift to stint end is
+1.7 cents wide, about seven times |D| = 0.23 cents; the score-adjusted version is 0.8 cents wide, still three and a
+half times |D|. (f) The whole effect, priced or not, is about a fifth of a cent per stint against a 4.4-cent taker
+round trip: even if it were entirely unpriced, it is roughly 19 times too small to trade.
+
+Not done in Part 2: a check that a stint's onset wall time matches the broadcast (no recorded video or book for these
+dates); stints of zero length (a substitution reversed at the same clock reading) were kept as recorded.
