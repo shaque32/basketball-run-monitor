@@ -377,7 +377,7 @@ def test_settle_before_entry_arrival_is_a_no_fill_and_settle_without_attempt_is_
     b = PaperBroker(cfg(), FlatPerContractFee(0))
     assert b.settle(G, "home", T(1)) is None
     a = b.submit_entry(G, "d", "home", 3200, DECISION)
-    b.settle(G, "home", T(101))
+    b.settle(G, "home", T(100.1))      # before the order's arrival at T(100.25); later is unresolved (test_regress_exec)
     assert a.state == "no_fill" and a.reason == "market_closed_before_arrival" and b.ledger == []
 
 

@@ -163,6 +163,11 @@ class BookLiquidity:
             self._status = p.get("status", "active")
             last = self.states[-1] if self.states else None
             ok = self._status == "active" and last is not None and last.valid
+            if ok:
+                # an "active" status on a valid book changes nothing. It carries no book, so it must not
+                # become a state of its own: a copy would refresh the age of an old poll and would serve as
+                # the poll "after" an arrival, letting an offer fill that the next real poll shows gone.
+                return
             self._push(BookState(t, list(last.yes_bids) if last else [], list(last.yes_asks) if last else [],
                                  valid=ok, reason="" if ok else ("halted" if self._status != "active" else last.reason if last else "no_snapshot"),
                                  status=self._status))
@@ -293,9 +298,20 @@ class PrintLiquidity:
     """
     tier = "prints"
 
-    def __init__(self, window_ns: int = 3_000_000_000, max_quote_age_ns: int = 15_000_000_000):
+    MATCH_RULES = ("first_after", "two_sided")
+
+    def __init__(self, window_ns: int = 3_000_000_000, max_quote_age_ns: int = 15_000_000_000,
+                 match: str = "first_after", back_ns: int | None = None):
+        """match "first_after" is the frozen rule of experiment 001 (protocol.md). match "two_sided" is a STRESS
+        option, never the headline: it also needs a print of the same kind in [t - back, t), then fills at the
+        worse of the two prices for the smaller of the two sizes. It removes the price improvement the frozen
+        rule grants when a better-priced print appears only after the simulated order arrived."""
+        if match not in self.MATCH_RULES:
+            raise ValueError(f"unknown print match rule {match!r}")
         self.window_ns = window_ns
         self.max_quote_age_ns = max_quote_age_ns
+        self.match = match
+        self.back_ns = window_ns if back_ns is None else back_ns
         self.t: dict[str, list[int]] = {"yes": [], "no": []}
         self.p: dict[str, list[int]] = {"yes": [], "no": []}
         self.q: dict[str, list[int]] = {"yes": [], "no": []}
@@ -358,9 +374,17 @@ class PrintLiquidity:
                 return Take("pending", reason="await_data", t_ns=at_ns)
             return Take("unknown", reason="no_print_evidence", t_ns=at_ns)
         price = self._price(side, self.p[kind][i])
+        size = self.q[kind][i]
+        if self.match == "two_sided":
+            j = bisect.bisect_left(ts, at_ns) - 1
+            if j < 0 or ts[j] < at_ns - self.back_ns:
+                return Take("unknown", reason="no_print_before_arrival", t_ns=at_ns)
+            before = self._price(side, self.p[kind][j])
+            price = max(price, before) if buy else min(price, before)
+            size = min(size, self.q[kind][j])
         if limit is not None and ((buy and price > limit) or (not buy and price < limit)):
             return Take("none", reason="offer_above_cap" if buy else "no_bid_at_limit", t_ns=ts[i])
-        got = min(qty, self.q[kind][i])
+        got = min(qty, size)
         if got <= 0:
             return Take("none", reason="empty_book", t_ns=ts[i])
         return Take("filled" if got >= qty else "partial", [(price, got)], "", ts[i])

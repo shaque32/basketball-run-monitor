@@ -10,6 +10,9 @@ Timeline of one attempt (each delay is applied exactly once):
   exit start    = fill time + hold_ns                               (fixed horizon)
   exit arrival  = exit start + outbound_ns
   retries       = if units remain: the first later liquidity evidence, + outbound_ns again
+                  (each retry is a new order with its own fee rounding accumulator)
+  confirmation  = the trader learns an outcome (fill, miss, flat) confirm_ns after the exchange time of
+                  the evidence. Until then the game still counts as exposed and a new entry is rejected
   settlement    = whatever is still held when the market settles is paid at the result
 
 Entry: buy only against visible offers at or below the cap, cancel the rest. A
@@ -140,10 +143,14 @@ class PaperBroker:
         self.ledger: list[LedgerEntry] = []
         self.attempts: list[Attempt] = []
         self._active: dict[str, Attempt] = {}    # game_id -> unresolved attempt
+        self._free_at: dict[str, int] = {}       # game_id -> local time the last outcome is known to the trader
 
     # ---- queries ---------------------------------------------------
-    def busy(self, game_id: str) -> bool:
-        return game_id in self._active
+    def busy(self, game_id: str, now_ns: int | None = None) -> bool:
+        """True while an attempt is outstanding, and (when `now_ns` is given) until its outcome is confirmed."""
+        if game_id in self._active:
+            return True
+        return now_ns is not None and now_ns < self._free_at.get(game_id, 0)
 
     def open_count(self) -> int:
         return len(self._active)
@@ -159,7 +166,8 @@ class PaperBroker:
         self.attempts.append(a)
         if side not in ("home", "away"):
             a.state, a.reason = "rejected", "bad_side"
-        elif game_id in self._active:
+        elif game_id in self._active or decision_ns < self._free_at.get(game_id, 0):
+            # outstanding, or resolved at the exchange but not yet confirmed back to the trader
             a.state, a.reason = "rejected", "game_exposure_outstanding"
         elif len(self._active) >= self.cfg.max_open_positions:
             a.state, a.reason = "rejected", "portfolio_cap"
@@ -196,14 +204,25 @@ class PaperBroker:
             a.settle_micro += price * qty
         self.reconcile()
 
-    def _finish(self, a: Attempt, state: str, reason: str = "") -> None:
+    def _finish(self, a: Attempt, state: str, reason: str = "", t_ns: int | None = None) -> None:
+        """t_ns: exchange time of the evidence that resolved the attempt (confirmation is added to it)."""
         a.state = state
         if reason:
             a.reason = reason
         if state in ("flat", "settled", "no_fill", "rejected"):
             a.net_micro = a.proceeds_micro + a.settle_micro - a.cost_micro - a.fees_micro
             a.bound_worst_micro = a.bound_best_micro = a.net_micro
-        self._active.pop(a.game_id, None)
+        if self._active.pop(a.game_id, None) is not None:
+            known = max(t_ns or 0, a.arrival_ns, a.exit_done_ns or 0, a.exit_last_try_ns or 0)
+            self._free_at[a.game_id] = max(self._free_at.get(a.game_id, 0), known + self.cfg.confirm_ns)
+
+    def _unresolve_entry(self, a: Attempt, reason: str) -> None:
+        # lost data: we cannot know whether we bought. Bounds: bought the lot at the cap and
+        # it went to zero (worst) versus bought and paid out in full (best).
+        a.qty_unresolved = 0
+        a.bound_worst_micro = -(a.cap_pips * a.lot_centi) - self._fee_bound(a.cap_pips, a.lot_centi, a.arrival_ns)
+        a.bound_best_micro = (PAYOUT_PIPS - 0) * a.lot_centi
+        self._finish(a, "entry_unresolved", reason)
 
     def advance(self, game_id: str, liq, now_ns: int) -> list[Attempt]:
         """Resolve as much of this game's outstanding attempt as data up to `now_ns` allows.
@@ -224,16 +243,11 @@ class PaperBroker:
                 if tk.status == "pending":
                     break
                 if tk.status == "unknown":
-                    # lost data: we cannot know whether we bought. Bounds: bought the lot at the cap and
-                    # it went to zero (worst) versus bought and paid out in full (best).
-                    a.qty_unresolved = 0
-                    a.bound_worst_micro = -(a.cap_pips * a.lot_centi) - self._fee_bound(a.cap_pips, a.lot_centi, a.arrival_ns)
-                    a.bound_best_micro = (PAYOUT_PIPS - 0) * a.lot_centi
-                    self._finish(a, "entry_unresolved", tk.reason)
+                    self._unresolve_entry(a, tk.reason)
                     changed.append(a)
                     break
                 if tk.status == "none":
-                    self._finish(a, "no_fill", tk.reason)
+                    self._finish(a, "no_fill", tk.reason, tk.t_ns)
                     changed.append(a)
                     break
                 for price, qty in tk.fills:
@@ -268,6 +282,9 @@ class PaperBroker:
                 if tk.status == "pending":
                     break
                 a.n_exit_tries += 1
+                if a.n_exit_tries > 1:
+                    # a retry is a new order: Kalshi's rounding accumulator is per order, never carried over
+                    a.exit_fee_state = OrderFeeState()
                 if tk.status == "unknown":
                     self._unresolve_exit(a, tk.reason)
                     changed.append(a)
@@ -313,7 +330,12 @@ class PaperBroker:
         if a is None:
             return None
         if a.state == "entry_pending":
-            self._finish(a, "no_fill", "market_closed_before_arrival")
+            if a.arrival_ns > t_ns:
+                self._finish(a, "no_fill", "market_closed_before_arrival")
+            else:
+                # the order reached the exchange before settlement and the evidence to judge it never came:
+                # unknown is not a known miss
+                self._unresolve_entry(a, "settled_before_evidence")
             return a
         if a.qty_open > 0:
             if winner is None:
@@ -323,7 +345,7 @@ class PaperBroker:
             self._post(a, "settle", t_ns, a.qty_open, price, None)
         a.exit_class = "forced_settlement"
         a.exit_done_ns = t_ns
-        self._finish(a, "settled")
+        self._finish(a, "settled", t_ns=t_ns)
         return a
 
     # ---- invariants ------------------------------------------------
