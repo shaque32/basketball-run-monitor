@@ -9,3 +9,6 @@ out/
 .env.*
 *.pem
 *.key
+experiments/003/results/status.json
+experiments/003/results/pilot_latest.json
+experiments/003/results/distill_latest.json

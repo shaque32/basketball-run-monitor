@@ -89,7 +89,7 @@ python -m runmon record --out data/live --hours 8 --serve --host 0.0.0.0 --port 
 ```
 
 Open `http://<mac-ip>:8765/tap` on the phone (`ipconfig getifaddr en0` on a Mac). Pick the game, start a session
-(tick "blinded" to hide prices from the tap view and the dashboard), and tap HOME / AWAY / NO READ when you think a run is
+(test mode by default, see the next section; "blinded" hides prices from the tap view and the dashboard), and tap HOME / AWAY / NO READ when you think a run is
 starting. Random prompts arrive on a seeded exponential clock (mean 6 minutes, never closer than 60 s) independent of
 the game; an unanswered prompt is logged as "skipped". Every tap is stamped with the computer's receipt time, never the phone's.
 There is no authentication: use `--host 0.0.0.0` only on a network you trust. The dashboard is `/dashboard`, the
@@ -98,6 +98,24 @@ eight-possession window and its simulated order have both resolved, unless you p
 
 On a replayed game (`serve`, `replay --serve`) sessions and taps are practice only ("replay practice, not recorded"):
 stored logs are immutable.
+
+## How to run a tap session (experiment 003)
+
+1. Open the tap screen: `http://<mac-ip>:8765/tap` on your phone, or `http://127.0.0.1:8765/tap` on the Mac.
+2. Pick tonight's game. Leave **Test** mode and **Blinded** ticked. Tick "A price or betting app is visible to me"
+   only if one is (those taps are kept but not counted). Press **Start session**.
+3. In test mode the screen shows no score, clock or last play. That is on purpose: the data feed is a few seconds
+   ahead of your TV, so showing it would give away what is about to happen.
+4. Press **SYNC** each time you SEE the first basket of a quarter on your screen (four times a game). It tells us
+   how far your picture is behind the feed. It shows you nothing.
+5. When you have a read, tap **HOME** or **AWAY** at once. After the lock, tag why if you can (weak-side corner open,
+   no creator on floor, better looks than the score, other), then press **Next call**.
+6. When a random prompt appears, answer what you see, including **NO READ**. Skipping is allowed but counts as a skip.
+7. Press **End session** at the final buzzer.
+
+Practice mode shows the score and clock; practice taps are never counted. After a night of games,
+`python -m runmon.exp003 pilot` prints what was recorded and why any tap was not counted, and
+`python -m runmon.exp003 status` says how many counted taps there are and when the next look is due (100, 200, 400).
 
 ## Recording all season on a Mac
 

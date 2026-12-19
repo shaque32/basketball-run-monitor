@@ -1,0 +1,532 @@
+{
+ "block": [
+  "2026-10-20",
+  "2026-11-30"
+ ],
+ "source": "data/derived/dataset_002_explore.parquet (print mids, scenario tier)",
+ "slope": "OLS of the 600 s print-mid change (cents, home market) on the next-eight margin (label C), per cell",
+ "cost": "mean print spread clipped to [1c, 10c] + taker fee on entry and exit at the cell's mean mid, 10 contracts",
+ "required_read": "round-trip cost / cents per point: the mean next-eight margin a read must add to break even as a taker",
+ "cells": [
+  {
+   "quarter": 1,
+   "band": "5-20",
+   "band_pips": [
+    500,
+    2000
+   ],
+   "n": 681,
+   "games": 44,
+   "days": 26,
+   "cents_per_point": 1.24,
+   "cents_per_point_95": [
+    1.029,
+    1.478
+   ],
+   "mean_spread_cents": 1.14,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 0.85,
+   "round_trip_cents": 2.83,
+   "required_read_points": 2.29,
+   "required_read_points_95": [
+    1.92,
+    2.75
+   ],
+   "required_read_points_median_spread": 2.17
+  },
+  {
+   "quarter": 1,
+   "band": "20-35",
+   "band_pips": [
+    2000,
+    3500
+   ],
+   "n": 1694,
+   "games": 106,
+   "days": 36,
+   "cents_per_point": 1.534,
+   "cents_per_point_95": [
+    1.329,
+    1.769
+   ],
+   "mean_spread_cents": 1.3,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.41,
+   "round_trip_cents": 4.12,
+   "required_read_points": 2.69,
+   "required_read_points_95": [
+    2.33,
+    3.1
+   ],
+   "required_read_points_median_spread": 2.5
+  },
+  {
+   "quarter": 1,
+   "band": "35-65",
+   "band_pips": [
+    3500,
+    6500
+   ],
+   "n": 4152,
+   "games": 194,
+   "days": 38,
+   "cents_per_point": 1.857,
+   "cents_per_point_95": [
+    1.756,
+    1.953
+   ],
+   "mean_spread_cents": 1.43,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.75,
+   "round_trip_cents": 4.93,
+   "required_read_points": 2.65,
+   "required_read_points_95": [
+    2.52,
+    2.81
+   ],
+   "required_read_points_median_spread": 2.42
+  },
+  {
+   "quarter": 1,
+   "band": "65-80",
+   "band_pips": [
+    6500,
+    8000
+   ],
+   "n": 1541,
+   "games": 117,
+   "days": 38,
+   "cents_per_point": 1.63,
+   "cents_per_point_95": [
+    1.448,
+    1.809
+   ],
+   "mean_spread_cents": 1.31,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.42,
+   "round_trip_cents": 4.15,
+   "required_read_points": 2.55,
+   "required_read_points_95": [
+    2.29,
+    2.87
+   ],
+   "required_read_points_median_spread": 2.36
+  },
+  {
+   "quarter": 1,
+   "band": "80-95",
+   "band_pips": [
+    8000,
+    9500
+   ],
+   "n": 1193,
+   "games": 68,
+   "days": 30,
+   "cents_per_point": 1.061,
+   "cents_per_point_95": [
+    0.921,
+    1.192
+   ],
+   "mean_spread_cents": 1.14,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 0.83,
+   "round_trip_cents": 2.79,
+   "required_read_points": 2.63,
+   "required_read_points_95": [
+    2.34,
+    3.03
+   ],
+   "required_read_points_median_spread": 2.5
+  },
+  {
+   "quarter": 2,
+   "band": "5-20",
+   "band_pips": [
+    500,
+    2000
+   ],
+   "n": 1495,
+   "games": 77,
+   "days": 32,
+   "cents_per_point": 1.044,
+   "cents_per_point_95": [
+    0.868,
+    1.249
+   ],
+   "mean_spread_cents": 1.22,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 0.79,
+   "round_trip_cents": 2.79,
+   "required_read_points": 2.67,
+   "required_read_points_95": [
+    2.23,
+    3.22
+   ],
+   "required_read_points_median_spread": 2.46
+  },
+  {
+   "quarter": 2,
+   "band": "20-35",
+   "band_pips": [
+    2000,
+    3500
+   ],
+   "n": 1899,
+   "games": 112,
+   "days": 36,
+   "cents_per_point": 1.679,
+   "cents_per_point_95": [
+    1.469,
+    1.908
+   ],
+   "mean_spread_cents": 1.45,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.39,
+   "round_trip_cents": 4.23,
+   "required_read_points": 2.52,
+   "required_read_points_95": [
+    2.22,
+    2.88
+   ],
+   "required_read_points_median_spread": 2.25
+  },
+  {
+   "quarter": 2,
+   "band": "35-65",
+   "band_pips": [
+    3500,
+    6500
+   ],
+   "n": 3473,
+   "games": 167,
+   "days": 37,
+   "cents_per_point": 2.238,
+   "cents_per_point_95": [
+    2.097,
+    2.383
+   ],
+   "mean_spread_cents": 1.58,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.75,
+   "round_trip_cents": 5.08,
+   "required_read_points": 2.27,
+   "required_read_points_95": [
+    2.13,
+    2.42
+   ],
+   "required_read_points_median_spread": 2.01
+  },
+  {
+   "quarter": 2,
+   "band": "65-80",
+   "band_pips": [
+    6500,
+    8000
+   ],
+   "n": 1846,
+   "games": 123,
+   "days": 37,
+   "cents_per_point": 1.689,
+   "cents_per_point_95": [
+    1.487,
+    1.891
+   ],
+   "mean_spread_cents": 1.5,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.41,
+   "round_trip_cents": 4.32,
+   "required_read_points": 2.56,
+   "required_read_points_95": [
+    2.29,
+    2.91
+   ],
+   "required_read_points_median_spread": 2.26
+  },
+  {
+   "quarter": 2,
+   "band": "80-95",
+   "band_pips": [
+    8000,
+    9500
+   ],
+   "n": 1429,
+   "games": 81,
+   "days": 33,
+   "cents_per_point": 1.061,
+   "cents_per_point_95": [
+    0.912,
+    1.2
+   ],
+   "mean_spread_cents": 1.23,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 0.81,
+   "round_trip_cents": 2.86,
+   "required_read_points": 2.69,
+   "required_read_points_95": [
+    2.38,
+    3.13
+   ],
+   "required_read_points_median_spread": 2.48
+  },
+  {
+   "quarter": 3,
+   "band": "5-20",
+   "band_pips": [
+    500,
+    2000
+   ],
+   "n": 1882,
+   "games": 97,
+   "days": 32,
+   "cents_per_point": 1.665,
+   "cents_per_point_95": [
+    1.482,
+    1.851
+   ],
+   "mean_spread_cents": 1.31,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 0.76,
+   "round_trip_cents": 2.82,
+   "required_read_points": 1.7,
+   "required_read_points_95": [
+    1.53,
+    1.9
+   ],
+   "required_read_points_median_spread": 1.51
+  },
+  {
+   "quarter": 3,
+   "band": "20-35",
+   "band_pips": [
+    2000,
+    3500
+   ],
+   "n": 1601,
+   "games": 106,
+   "days": 35,
+   "cents_per_point": 2.634,
+   "cents_per_point_95": [
+    2.351,
+    2.924
+   ],
+   "mean_spread_cents": 1.64,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.38,
+   "round_trip_cents": 4.4,
+   "required_read_points": 1.67,
+   "required_read_points_95": [
+    1.51,
+    1.87
+   ],
+   "required_read_points_median_spread": 1.43
+  },
+  {
+   "quarter": 3,
+   "band": "35-65",
+   "band_pips": [
+    3500,
+    6500
+   ],
+   "n": 2823,
+   "games": 142,
+   "days": 38,
+   "cents_per_point": 3.05,
+   "cents_per_point_95": [
+    2.849,
+    3.254
+   ],
+   "mean_spread_cents": 1.94,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.75,
+   "round_trip_cents": 5.44,
+   "required_read_points": 1.78,
+   "required_read_points_95": [
+    1.67,
+    1.91
+   ],
+   "required_read_points_median_spread": 1.48
+  },
+  {
+   "quarter": 3,
+   "band": "65-80",
+   "band_pips": [
+    6500,
+    8000
+   ],
+   "n": 1589,
+   "games": 118,
+   "days": 37,
+   "cents_per_point": 2.695,
+   "cents_per_point_95": [
+    2.432,
+    2.937
+   ],
+   "mean_spread_cents": 1.77,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.41,
+   "round_trip_cents": 4.58,
+   "required_read_points": 1.7,
+   "required_read_points_95": [
+    1.56,
+    1.88
+   ],
+   "required_read_points_median_spread": 1.42
+  },
+  {
+   "quarter": 3,
+   "band": "80-95",
+   "band_pips": [
+    8000,
+    9500
+   ],
+   "n": 1814,
+   "games": 105,
+   "days": 36,
+   "cents_per_point": 1.59,
+   "cents_per_point_95": [
+    1.357,
+    1.847
+   ],
+   "mean_spread_cents": 1.37,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 0.77,
+   "round_trip_cents": 2.91,
+   "required_read_points": 1.83,
+   "required_read_points_95": [
+    1.57,
+    2.14
+   ],
+   "required_read_points_median_spread": 1.59
+  },
+  {
+   "quarter": 4,
+   "band": "5-20",
+   "band_pips": [
+    500,
+    2000
+   ],
+   "n": 867,
+   "games": 86,
+   "days": 33,
+   "cents_per_point": 2.622,
+   "cents_per_point_95": [
+    2.095,
+    3.039
+   ],
+   "mean_spread_cents": 1.46,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 0.75,
+   "round_trip_cents": 2.96,
+   "required_read_points": 1.13,
+   "required_read_points_95": [
+    0.97,
+    1.41
+   ],
+   "required_read_points_median_spread": 0.95
+  },
+  {
+   "quarter": 4,
+   "band": "20-35",
+   "band_pips": [
+    2000,
+    3500
+   ],
+   "n": 858,
+   "games": 98,
+   "days": 35,
+   "cents_per_point": 4.187,
+   "cents_per_point_95": [
+    3.657,
+    4.71
+   ],
+   "mean_spread_cents": 1.89,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.39,
+   "round_trip_cents": 4.67,
+   "required_read_points": 1.11,
+   "required_read_points_95": [
+    0.99,
+    1.28
+   ],
+   "required_read_points_median_spread": 0.9
+  },
+  {
+   "quarter": 4,
+   "band": "35-65",
+   "band_pips": [
+    3500,
+    6500
+   ],
+   "n": 1516,
+   "games": 111,
+   "days": 36,
+   "cents_per_point": 4.952,
+   "cents_per_point_95": [
+    4.491,
+    5.363
+   ],
+   "mean_spread_cents": 2.19,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.75,
+   "round_trip_cents": 5.69,
+   "required_read_points": 1.15,
+   "required_read_points_95": [
+    1.06,
+    1.27
+   ],
+   "required_read_points_median_spread": 0.91
+  },
+  {
+   "quarter": 4,
+   "band": "65-80",
+   "band_pips": [
+    6500,
+    8000
+   ],
+   "n": 600,
+   "games": 76,
+   "days": 31,
+   "cents_per_point": 4.515,
+   "cents_per_point_95": [
+    3.821,
+    5.185
+   ],
+   "mean_spread_cents": 2.08,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 1.41,
+   "round_trip_cents": 4.9,
+   "required_read_points": 1.08,
+   "required_read_points_95": [
+    0.94,
+    1.28
+   ],
+   "required_read_points_median_spread": 0.84
+  },
+  {
+   "quarter": 4,
+   "band": "80-95",
+   "band_pips": [
+    8000,
+    9500
+   ],
+   "n": 911,
+   "games": 89,
+   "days": 36,
+   "cents_per_point": 2.463,
+   "cents_per_point_95": [
+    1.75,
+    3.083
+   ],
+   "mean_spread_cents": 1.54,
+   "median_spread_cents": 1.0,
+   "fee_cents_per_leg": 0.73,
+   "round_trip_cents": 3.01,
+   "required_read_points": 1.22,
+   "required_read_points_95": [
+    0.98,
+    1.72
+   ],
+   "required_read_points_median_spread": 1.0
+  }
+ ]
+}

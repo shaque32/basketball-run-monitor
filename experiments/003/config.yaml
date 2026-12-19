@@ -1,0 +1,87 @@
+# Experiment 003: the owner's live read. Written and committed BEFORE any confirmation tap existed (no test-mode
+# session had ever been started: test mode did not exist before commit d936871). Changing a value means a new id.
+experiment_id: "003"
+frozen_on: "2026-12-19"
+# Sessions whose start record was received before this instant are PILOT, whatever their mode. The freeze commit
+# (the first commit holding this file) was made before it.
+freeze_utc: "2026-12-19T12:00:00Z"
+tiers:
+  pilot: "sessions started before freeze_utc, or in practice mode, or with no mode (logs older than test mode): rates, D, bug finding; never in a verdict"
+  confirm: "test-mode sessions started at or after freeze_utc"
+counted_tap:
+  - "CONFIRM tier"
+  - "spontaneous (not an answer to a prompt)"
+  - "direction home or away"
+  - "session blinded (no model, no prices on the screen)"
+  - "no price or betting app visible (the session checkbox is off)"
+  - "game play-by-play complete (>= 300 plays, >= 4 periods, final score equals the live score when recorded)"
+  - "label window complete (eight fresh possessions exist)"
+  - "no earlier counted tap in the same game whose eight-possession window is still open (window start >= earlier start + 8)"
+label:
+  name: "m8"
+  rule: "home minus away points over the eight fresh possessions starting at the first possession of the adjudicated feed that had not begun at the tap's receipt time (label C of 001r/002: plays received up to the tap, last confirmed possession, plus any possession already begun)"
+  code: "runmon.exp003.window_at / score_tap (feat002.find_after_idx, feat002.fresh_labels)"
+context_forecast:
+  model: "experiments/003/models/context_m8.json"
+  model_sha256_16: "75a178f7f8f45e18"
+  kind: "ridge, alpha 10, standardised; missing -> 0"
+  columns: ["a_pre_logit", "a_margin", "a_next_off", "a_fresh_off", "sec_frac", "a_bonus_diff", "x_m8", "pre_x_time", "margin_x_time", "x_run", "x_m4", "x_m12", "x_src_steal", "x_src_deadtov", "x_src_dreb", "x_src_score"]
+  train: ["2026-10-20", "2026-12-18"]          # dataset_002_explore + dataset_002_check, eligible_basketball, finite y2_m8
+  features_at_tap: "feat002.decision_features on the plays received up to the tap receipt time; a_pre_logit from the log's meta priors"
+score: "s = direction x (m8 - c), direction +1 home, -1 away"
+sync:
+  match_s: 90                 # a sync is matched to the nearest first made field goal of a period within 90 s, else dropped
+  D: "median over a session's matched syncs of (sync receipt time - feed wall clock of that first made basket), seconds"
+  N2_without_session_D: "median D over all sessions with a D; if none exists, N2 is not computed"
+w1:
+  statistic: "mean s over the first N counted taps (taps ordered by receipt time; at look k exactly the first N_k)"
+  interval: "game-day block bootstrap, 10,000 resamples, two-sided 95% (one-sided 97.5% bounds)"
+  z: "mean / bootstrap standard deviation of the mean"
+  min_effect: 0.5
+  permutation_check: "circular time shift of each game's taps over that game's possession starts, 10,000 permutations, one-sided p (reported, not a gate)"
+looks:
+  counted_taps: [100, 200, 400]
+  information_fractions: [0.25, 0.5, 1.0]
+  spending: "Lan-DeMets O'Brien-Fleming type, alpha(t) = 2 - 2 Phi(z_{1 - alpha/2} / sqrt(t)), one-sided total alpha 0.02"
+  alpha_one_sided: 0.02
+  cumulative_alpha_spent: [3.2762e-06, 0.0010020, 0.0200000]
+  boundaries_z: [4.5077, 3.0900, 2.0607]     # exact, recursive numerical integration; checked against the multivariate normal (total 0.02000)
+  each_look_runs_once: "experiments/003/access_log.jsonl, ids 003-look1..3; no look after a terminal verdict"
+verdicts:
+  supported: "the look's z crosses its boundary AND the estimate >= 0.5 points"
+  unsupported: "at look 2 the estimate <= 0, or at look 3 the upper 97.5% bound < 0.5"
+  inconclusive: "anything else"
+  void: "N2 (leak control) lower 97.5% bound > 0 at a look: the CONFIRM tier is void and the report says so"
+secondary:
+  alpha: 0.02                  # fixed sequence: each is tested only if everything before it passed; one-sided
+  order: ["S1", "S2", "S3"]
+  S1: "W2: signed recorded-book mid change toward the tapped side from tap + 5 s to tap + 600 s (home book mid, snapshots at most 10 s old), lower 98% bound > 0"
+  S2: "per reason tag (weak-side corner open, no creator on floor, better looks than the score): mean s, Holm across the three at 0.02, a tag with < 100 tagged counted taps is 'insufficient'"
+  min_tagged: 100
+  S3: "mean s of counted taps minus mean s of the same viewer's prompted directional answers (same eligibility except kind and overlap), lower 98% bound > 0; plus |m8| after counted taps minus |m8| after prompted 'no read' (reported)"
+descriptive_only:
+  - "E_tap paper result on recorded books (taker: best offer at tap + 2 s, best bid at tap + 600 s, fee both legs)"
+  - "hurdle comparison against experiments/003/hurdles.json (required read per quarter x price band)"
+  - "maker bounds (join the best bid at tap + 2 s behind the displayed size; conservative = print strictly through or level volume >= queue + 10 contracts; optimistic = touch; cancel at 30 s; maker fee 0.0175 P (1 - P), NOT VERIFIED)"
+  - "taps from sessions with a price visible"
+  - "sensitivity: label window starting at feed time tap - D"
+controls:
+  N1: "direction x margin of the previous eight confirmed possessions known at the tap (how much reads follow runs)"
+  N2: "direction x points (home minus away) scored in feed time [tap - D, tap]: lower 97.5% bound > 0 = leak"
+  N3: "prompt skip rate in CONFIRM sessions (unanswered counts as skipped); > 20% marks the prompted baseline 'selective'"
+  skip_rate_selective: 0.20
+hurdles:
+  file: "experiments/003/hurdles.json"
+  sha256_16: "4821103b784ffef0"
+  block: ["2026-10-20", "2026-11-30"]
+distillation:
+  opens_at_directional_taps: 300
+  kind: "exploratory: logistic models of tap occurrence (against matched non-tap moments in the same sessions) and of the tapped side, feed features only, grouped-by-game AUC"
+  register_if_auc_at_least: 0.65
+  never: "fit which taps were correct"
+error_budget:
+  project_one_sided_alpha: 0.05
+  committed_002_confirmation: 0.025
+  this_experiment: 0.02
+  reserved_later_distilled_or_vision_candidate: 0.005
+stats: {n_boot: 10000, n_perm: 10000, seed: 20261219}
