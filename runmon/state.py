@@ -16,6 +16,7 @@ A value of None means "not available at this time" and is never imputed here.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 from .book import BookLiquidity, PrintLiquidity
@@ -221,6 +222,9 @@ class GameState:
         f["a_pre_home_prob"] = pri.get("pre_home_prob")
         f["a_home_net"] = pri.get("home_net")
         f["a_away_net"] = pri.get("away_net")
+        pp = pri.get("pre_home_prob")
+        f["a_pre_logit"] = math.log(pp / (1.0 - pp)) if (pp is not None and 0.0 < pp < 1.0) else None
+        f["a_abs_margin"] = abs(hs - as_)
         f["a_timeouts_home"] = None        # not in the feed
         f["a_timeouts_away"] = None
         f["a_lineup_home"] = None          # lineup strength: not available in real time from this feed
