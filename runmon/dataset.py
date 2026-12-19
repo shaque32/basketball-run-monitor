@@ -14,7 +14,7 @@ from multiprocessing import Pool
 from .backfill import build_records, compute_priors, iter_event_dirs, load_raw_game, ticker_date
 from .execution import ExecConfig, PaperBroker
 from .fees import KalshiTakerFee
-from .outcomes import adjudicated_possessions, basketball_outcome
+from .outcomes import adjudicated_possessions, basketball_outcome, visible_overlap
 from .state import GameState
 
 NS = 1_000_000_000
@@ -43,8 +43,9 @@ def game_rows(args) -> list[dict]:
     except Exception as e:  # unmappable game
         return [{"game_id": ev, "error": f"{type(e).__name__}: {e}"}]
     st = GameState("prints", print_window_ns=int(opt.get("print_window_s", 3) * NS),
-                   shot_values=opt.get("shot_values"))
+                   shot_values=opt.get("shot_values"), print_match=opt.get("print_match", "first_after"))
     rows = []
+    seen: list[tuple[int, int]] = []      # score shown at each decision (label bookkeeping only)
     for rec in records:
         trig = st.on_record(rec)
         if trig is None:
@@ -58,6 +59,7 @@ def game_rows(args) -> list[dict]:
             q = st.liq.quote(side, rec.recv_ns)
             row[f"q_{side}_ask"], row[f"q_{side}_bid"], row[f"q_{side}_valid"] = q.ask, q.bid, q.valid
         rows.append(row)
+        seen.append(st.score())
     adj = adjudicated_possessions(records)
     last = records[-1].recv_ns
     st.tape.ended_ns = last
@@ -65,8 +67,15 @@ def game_rows(args) -> list[dict]:
     exec_cfg = ExecConfig(lot_centi=int(opt.get("lot", 10)) * 100, outbound_ns=int(opt.get("outbound_ms", 250)) * 1_000_000)
     fee = KalshiTakerFee(grid_micro=int(opt.get("grid_micro", 100)))
     compute_ns = int(opt.get("compute_ms", 50)) * 1_000_000
-    for row in rows:
+    for row, (seen_h, seen_a) in zip(rows, seen):
         lab = basketball_outcome(adj, row["end_play_id"], row["end_seq"])
+        # points of the window already on the scoreboard at the decision (the confirming event was a score)
+        ov = visible_overlap(adj, lab["after_idx"], seen_h, seen_a)
+        row["y_seen_margin"], row["y_seen_points"] = ov["seen_margin"], ov["seen_points"]
+        mu = lab["margin"] - ov["seen_margin"] if lab["complete"] else None
+        row["y_margin_unseen"] = mu
+        row["y_home6_unseen"] = (mu >= 6) if mu is not None else None
+        row["y_away6_unseen"] = (mu <= -6) if mu is not None else None
         row["y_complete"] = lab["complete"]
         row["y_margin"] = lab["margin"]
         row["y_home6"] = lab["home_run6"]

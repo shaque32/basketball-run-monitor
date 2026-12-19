@@ -10,7 +10,10 @@ Feature groups (prefix = which model family may use it):
   a_  ordinary game context: score, time, possession, period, fouls/bonus, pre-game prior
   b_  market only: price, spread, quote age, recent quote changes, trading activity
   c_  recent scoring and streaks
-  d_  possession structure and shot-mix opportunity quality (play-by-play proxies only)
+  d_  possession structure and shot-type mix (play-by-play proxies only). "xpts" is league points
+      per attempt by shot TYPE (two, three, free throw). It is not shot quality: this feed has no
+      shot location, defender distance or passing data, so it cannot tell an open look from a
+      contested one. "luck" is points scored minus that shot-type expectation.
   e_  viewer taps and tags (human input, always labelled as human)
 A value of None means "not available at this time" and is never imputed here.
 """
@@ -27,7 +30,9 @@ REG_PERIOD_S = 720.0
 OT_PERIOD_S = 300.0
 FEATURE_VERSION = "f1"
 
-# league-average points per attempt used only to separate opportunity from shooting luck.
+# league-average points per attempt by shot type, used only to split points into a shot-type-mix
+# part and a residual ("luck"). The residual also contains everything a shot-type model cannot see
+# (how open the shot was, who took it).
 # They are overwritten by values fitted on training data (see runmon.models.train).
 DEFAULT_SHOT_VALUES = {"fg2": 1.09, "fg3": 1.08, "ft": 0.78}
 
@@ -66,10 +71,10 @@ class TapState:
 class GameState:
     def __init__(self, liquidity_mode: str = "snapshot", max_book_age_ns: int = 10_000_000_000,
                  inbound_ns: int = 0, print_window_ns: int = 3_000_000_000,
-                 shot_values: dict | None = None):
+                 shot_values: dict | None = None, print_match: str = "first_after"):
         self.meta: GameMeta | None = None
         self.mode = liquidity_mode
-        self.tape = PrintLiquidity(window_ns=print_window_ns)
+        self.tape = PrintLiquidity(window_ns=print_window_ns, match=print_match)   # "two_sided" = stress only
         self.liq = self.tape if liquidity_mode == "prints" else BookLiquidity(
             "sequenced" if liquidity_mode == "sequenced" else "snapshot", max_book_age_ns, inbound_ns)
         self.pbp_payloads: list[dict] = []
@@ -206,6 +211,10 @@ class GameState:
             else:
                 nxt = cur.team
         f["a_next_off_home"] = None if nxt is None else (1.0 if nxt == "home" else 0.0)
+        # Home-minus-away points already scored in possessions that are not confirmed yet. They are on
+        # the scoreboard (a_margin) AND inside the next-eight-possession label, because a made basket is
+        # often confirmed by the opponent's own made shot. Not in any experiment-001 model feature set.
+        f["a_pending_margin"] = float(sum(p.margin for p in self.red.possessions if p.status != "confirmed"))
         fh = fa = 0
         if period:
             for e in self.events:
@@ -216,8 +225,14 @@ class GameState:
                         fa += 1
         f["a_fouls_home"] = fh
         f["a_fouls_away"] = fa
-        f["a_home_in_bonus"] = 1.0 if fa >= 5 else 0.0     # home shoots when the away team is over the limit
-        f["a_away_in_bonus"] = 1.0 if fh >= 5 else 0.0
+        # Bonus: the next common foul sends the other team to the line once a team has four team fouls
+        # in the period. Offensive fouls are not team fouls. (Last-two-minutes rule not modelled.)
+        oh = sum(1 for e in self.events if period and e["period"] == period and e["etype"] == "foul_offensive"
+                 and e.get("team") == "home")
+        oa = sum(1 for e in self.events if period and e["period"] == period and e["etype"] == "foul_offensive"
+                 and e.get("team") == "away")
+        f["a_home_in_bonus"] = 1.0 if fa - oa >= 4 else 0.0
+        f["a_away_in_bonus"] = 1.0 if fh - oh >= 4 else 0.0
         pri = (meta.mapping.get("priors") if meta else None) or {}
         f["a_pre_home_prob"] = pri.get("pre_home_prob")
         f["a_home_net"] = pri.get("home_net")
@@ -244,7 +259,7 @@ class GameState:
                 break
             run_pts += p.pts_home + p.pts_away
         f["c_run_home"] = float(run_pts if run_team == "home" else -run_pts if run_team == "away" else 0)
-        # ---- d_: possession structure, opportunity vs luck (last 10 possessions per team) ----
+        # ---- d_: possession structure, shot-type mix vs residual "luck" (last 10 possessions per team) ----
         sv = self.shot_values
         for side in ("home", "away"):
             w = [p for p in conf if p.team == side][-10:]

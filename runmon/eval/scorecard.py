@@ -55,14 +55,20 @@ def verdict_two_bounds(lo_profit, lo_incremental, point_profit, point_incrementa
     return dict(verdict=verdict, reasons=reasons)
 
 
-def verdict_forecast(delta_point, delta_lo, delta_hi, n_games, n_days, min_games: int = 100) -> dict:
+def verdict_forecast(delta_point, delta_lo, delta_hi, n_games, n_days, min_games: int = 100,
+                     min_days: int = 20) -> dict:
     """Does model X beat benchmark Y on a loss metric (delta = loss_Y - loss_X, positive = improvement)?
 
     supported if delta_lo > 0; unsupported if delta_hi < 0 or (delta_point <= 0 and n_games >= min_games);
-    else inconclusive. n_days is reported in the reasons only.
+    else inconclusive. A positive lower bound from fewer than `min_days` independent day blocks is not
+    trusted (the bootstrap interval is unreliable there, see bootstrap.enough_blocks): inconclusive.
     """
     n_ok = n_games >= min_games
     if delta_lo > 0:
+        if n_days < min_days:
+            return dict(verdict="inconclusive", reasons=[
+                f"delta lower bound {delta_lo:.4g} > 0 but only {n_days} independent day blocks (< {min_days}); "
+                "bootstrap interval unreliable"])
         return dict(verdict="supported", reasons=[f"delta lower bound {delta_lo:.4g} > 0 over {n_games} games, {n_days} days"])
     if delta_hi < 0:
         return dict(verdict="unsupported", reasons=[f"delta upper bound {delta_hi:.4g} < 0"])

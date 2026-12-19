@@ -38,6 +38,22 @@ def basketball_outcome(adj, end_play_id: str | None, end_seq: int | None, n: int
     return lab
 
 
+def visible_overlap(adj, after_idx: int, seen_home: int, seen_away: int) -> dict:
+    """Points inside the label window that were already on the scoreboard at the decision instant.
+
+    A made basket is only confirmed by the next possession's first event. When that event is itself a
+    score, its points are visible to the features (running score) and also belong to the first window
+    possession. `seen_*` is the score shown at the decision; the overlap is that score minus the
+    adjudicated score at the end of possession `after_idx`. Subtract it from the window margin to get
+    a target made only of points scored after the decision.
+    """
+    done = adj.possessions[:after_idx + 1] if after_idx >= 0 else []
+    base_h = adj.unassigned_home + sum(p.pts_home for p in done)
+    base_a = adj.unassigned_away + sum(p.pts_away for p in done)
+    h, a = seen_home - base_h, seen_away - base_a
+    return {"seen_home": h, "seen_away": a, "seen_margin": h - a, "seen_points": h + a}
+
+
 def game_result(adj) -> dict:
     return {"final_home": adj.final_home, "final_away": adj.final_away, "reconciles": adj.reconciles(),
             "n_possessions": len(adj.possessions)}
