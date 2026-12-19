@@ -1,0 +1,75 @@
+# Experiment 002: frozen candidates. Written and committed after exploration on 2026-10-20..11-30 and BEFORE
+# the check on 2026-12-01..12-18 and before any confirmation game existed. Changing a value means a new id.
+experiment_id: "002"
+ids:
+  check: "002-check"
+  confirm: "002-confirm"
+frozen_on: "2026-12-19"
+blocks:
+  explore: ["2026-10-20", "2026-11-30"]      # selection only
+  check: ["2026-12-01", "2026-12-18"]        # one run; already used by 001a and 001r for other comparisons
+  confirm_from: "2026-12-19"                 # untouched when this file was committed
+universe:
+  eligibility_basketball: "as experiment 001r (mapped markets, >= 4 periods, >= 300 plays, final score reconciles)"
+  eligibility_market: "as experiment 001r (home-market prints >= 1000, per-second play timestamps, pre-game quote)"
+decision:
+  trigger: "once per newly confirmed possession end, at play receipt (+1 s base)"
+  min_confirmed_possessions: 8
+  min_seconds_remaining: 150
+  mid_range_pips: [500, 9500]                # print mid of the home market must be inside 5c..95c
+  mid_max_age_s: 15                          # both sides of the print view no older than this
+execution:
+  pbp_extra_delay_s: 1
+  arrive_ms: 300                             # compute 50 + outbound 250 after receipt
+  print_match: "two_sided"                   # a print before AND after arrival within 3 s; worse price, smaller size
+  print_window_s: 3
+  lot_contracts: 10
+  one_attempt_per_game: true                 # first qualifying decision
+  hold: "settlement"                         # one taker fee leg, no exit order, payoff known
+  entry_without_print_evidence: "no trade (counts 0, reported)"
+fees: {kind: kalshi_taker, taker_rate: 0.07, grid_micro: 100}
+candidates:
+  H1:
+    name: "favourite at 90c or more in the second half"
+    kind: design
+    rule: "first decision in periods >= 3 at which max(mid, 1 - mid) >= 0.90: buy the favourite, hold to settlement"
+    favourite_min_pips: 9000
+    min_period: 3
+    metric: "mean net $ per eligible game (10 contracts)"
+    benchmark: "never trade ($0)"
+    hurdle: 0.03
+    exploration: {net_per_game: 0.0976, bounds: [0.0090, 0.165], fills: 136, attempts: 207, folds: [0.13, 0.095, 0.0003, 0.12]}
+  H2:
+    name: "fade a burst by the underdog"
+    kind: design
+    rule: "first decision at which a burst starts (+8 or more over the last 8 possessions, or 8+ unanswered points) by a team whose price is below 0.35: buy the OTHER team, hold to settlement"
+    burst_points: 8
+    underdog_max_pips: 3500
+    metric: "mean net $ per eligible game (10 contracts)"
+    benchmark: "never trade ($0)"
+    hurdle: 0.03
+    exploration: {net_per_game: 0.105, bounds: [-0.0023, 0.196], fills: 61, attempts: 114, folds: [0.13, 0.16, -0.018, 0.11]}
+  H3:
+    name: "how the next possession starts (after a steal, dead-ball turnover, defensive rebound or score)"
+    kind: forecast
+    rule: "ridge(context + four start-source dummies) against ridge(context), target = margin of the next two fresh possessions (label C)"
+    target: "y2_m2"
+    context: ["a_pre_logit", "a_margin", "a_next_off", "a_fresh_off", "sec_frac", "a_bonus_diff", "x_m8", "pre_x_time", "margin_x_time"]
+    add: ["x_src_steal", "x_src_deadtov", "x_src_dreb", "x_src_score"]
+    ridge_alpha: 10.0
+    train: "exploration block only, for the check and for confirmation"
+    metric: "relative squared-error gain over context"
+    benchmark: "ridge on context"
+    hurdle: 0.001
+    exploration: {rel_gain: 0.0023, bounds: [0.0015, 0.0031], folds: [0.0029, 0.0020, 0.0020]}
+verdicts:
+  check: "survives check: point estimate >= hurdle (H3 also needs the one-sided 97.5% lower bound > 0). Otherwise fails check. No other word is used. The interval is reported but 16 day blocks are too few to trust it."
+  confirm: "supported (print scenario) only if the minimum sample is met, the point estimate >= hurdle and the one-sided lower bound at the Bonferroni level (1 - 0.025/3) is > 0. Unsupported if the minimum sample is met and the point estimate <= 0 or the upper bound < hurdle. Otherwise inconclusive. Before the minimum sample: no verdict."
+minimum_sample_confirm:
+  game_days: 40
+  eligible_games: 300
+  filled_attempts: 100          # per design candidate
+bootstrap: {unit: game_day, n_boot: 10000, seed: 20261219, check_level: 0.975, confirm_level: 0.991667}
+download:
+  script: "scripts/backfill_kalshi.py"
+  args: ["--trades", "home", "--rate", "2.5", "--workers", "3"]     # GET only, unauthenticated, total <= 3 requests/s

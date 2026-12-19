@@ -450,6 +450,76 @@ def part4(df: pd.DataFrame, log: list) -> None:
                         "lo": r["lo"], "hi": r["hi"], "folds": pf, "folds_positive": pos, "flag": bool(r["lo"] > 0 and pos == 3)})
 
 
+def part5(df: pd.DataFrame, log: list) -> None:
+    """Third round, written after reading rounds one and two."""
+    games = eligible_games(df)
+    # --- A. fade a run by the underdog: buy the favourite after the underdog's burst, hold to settlement ---
+    for ename, col, thr in (EVENTS[4], EVENTS[1], EVENTS[8]):
+        first, sgn = onset(df, col, thr)
+        m = market_rows(df[first].assign(dir=sgn[first]))
+        for cut in (3500, 2500):
+            k = (m.dir * (m.m_mid - 5000) < -(5000 - cut)).to_numpy()
+            _design_looks(m[k], -m.dir.to_numpy()[k], f"TD3|fade underdog burst ({ename}, underdog < {cut // 100}c)",
+                          f"after {ename} by a team priced below {cut // 100}c, buy the favourite", games, log, "5A fade underdog bursts (designs)")
+    # --- B. follow a 5c move in a close game ---
+    first, sgn = onset(df, "m_dmid_120", 500)
+    m = market_rows(df[first].assign(dir=sgn[first]))
+    close = (np.abs(m.m_mid - 5000) <= 1500).to_numpy()
+    _design_looks(m[close], m.dir.to_numpy()[close], "TD3|follow price moved>=5c in 120s|35-65c", "follow a 5c move while the price is 35-65c",
+                  games, log, "5B momentum in close games (designs)")
+    k = close & (m.a_period >= 4).to_numpy()
+    _design_looks(m[k], m.dir.to_numpy()[k], "TD3|follow price moved>=5c in 120s|35-65c, fourth quarter+",
+                  "follow a 5c move in the fourth quarter while the price is 35-65c", games, log, "5B momentum in close games (designs)")
+    # --- C. what the run was made of: shot quality and stops, or hot shooting ---
+    bb = df[df.eligible_basketball & (df.a_n_poss >= 8)]
+    first, sgn = onset(bb, "x_m8", 8)
+    m = bb[first].assign(dir=sgn[first])
+    luck_run = np.where(m.dir > 0, m.x_luck2_home, m.x_luck2_away)
+    chain_run = np.where(m.dir > 0, m.x_chain_home, m.x_chain_away)
+    xq_run = m.dir * m.x_xq_diff
+    cut_l = float(np.nanmedian(luck_run[(m.day <= FOLDS[0][2]).to_numpy()]))
+    cells = {"hot shooting (running side's luck2 above the first-fold median)": luck_run > cut_l,
+             "not hot shooting": luck_run <= cut_l,
+             "built on stops (3+ stop-then-score in last 6)": chain_run >= 3, "not built on stops": chain_run < 3,
+             "running side has the better shot value": xq_run > 0, "running side has the worse shot value": xq_run <= 0}
+    for cname, mask in cells.items():
+        mm = m[np.asarray(mask, bool)]
+        for y in ("y2_m8", "y2_m16", "y2_mq"):
+            r = mean_effect(mm.assign(v=mm.dir * mm[y]), "v")
+            log.append({"part": "5C what the run was made of", "id": f"EV3|m8>=8, {cname}|{y}",
+                        "hypothesis": f"after m8>=8, {cname}: {y} toward the running side", "metric": "mean margin toward the running side, points", **r})
+        mk = market_rows(mm)
+        _event_looks(mk, mk.dir.to_numpy(), f"EV3|m8>=8, {cname}", f"after m8>=8, {cname}: price toward the running side", log,
+                     "5C what the run was made of (price)", ys=("yc_d600", "yp_settle"))
+
+
+def burst_onsets(df: pd.DataFrame) -> pd.DataFrame:
+    """Decisions at which a burst starts: 8+ unanswered points, or +8 or more over the last eight possessions
+    (whichever fires; direction = the bursting side). Market-eligible rows only."""
+    f1, s1 = onset(df, "x_m8", 8)
+    f2, s2 = onset(df, "x_run", 8)
+    d = np.where(f1, s1, s2)
+    return market_rows(df[f1 | f2].assign(dir=d[f1 | f2]))
+
+
+HOT_CUT = 0.25      # running side's luck2 (points per possession above shot value, last 10); a round number set before this look (first-fold median: 0.36)
+
+
+def part6(df: pd.DataFrame, log: list) -> None:
+    """Fourth round: the exact designs considered for freezing (so their exploration numbers are on record)."""
+    games = eligible_games(df)
+    m = burst_onsets(df)
+    k = (m.dir * (m.m_mid - 5000) < -1500).to_numpy()
+    _design_looks(m[k], -m.dir.to_numpy()[k], "TD4|fade underdog burst (m8>=8 or run>=8, underdog < 35c)",
+                  "after a burst (m8>=8 or run>=8) by a team priced below 35c, buy the favourite", games, log, "6 designs considered for freezing")
+    f1, s1 = onset(df, "x_m8", 8)
+    m = market_rows(df[f1].assign(dir=s1[f1]))
+    luck = np.where(m.dir > 0, m.x_luck2_home, m.x_luck2_away)
+    for nm, k in (("hot shooting", luck > HOT_CUT), ("not hot shooting", luck <= HOT_CUT)):
+        _design_looks(m[k], m.dir.to_numpy()[k], f"TD4|follow m8>=8 burst, {nm} (luck2 {'>' if nm == 'hot shooting' else '<='} {HOT_CUT})",
+                      f"after m8>=8 with {nm}, buy the running side", games, log, "6 designs considered for freezing")
+
+
 def creator_precision() -> dict:
     """H-A step 1: how often does `creator silent` mean `creator not on the floor`? Checked on the exploration
     games that carry substitution events (statsperform). Features only; no outcome is read."""
@@ -595,6 +665,17 @@ def render(res: dict) -> str:
         L.append(f"| {b['bought_side_price']} | {b['fee_leg_c']} | {b['entry_slip_c']} | {b['exit_slip_c']} | {b['median_print_spread_c']} | "
                  f"{b['entry_evidence_rate']} | {b['break_even_hold_to_settlement_c']} | {b['break_even_round_trip_600s_c']} |")
     L.append("")
+    L += ["## Looks outside the battery (also counted)", "",
+          "- The first run of rounds one to three (469 looks) used a context that mis-stated who has the first fresh possession when a",
+          "  possession was already under way. Run-state and start-source cues then looked strong at one possession (for example t = 45 for",
+          "  the unanswered run). `a_fresh_off` was added to the context and everything was re-run before anything was selected. The",
+          "  tables above are the corrected run.",
+          "- By hand, 32 means: signed print-mid and candle-quote changes (120 s to settlement) toward the team that has the ball after a",
+          "  steal, a dead-ball turnover, a defensive rebound or a score. Print mids move 1.3 to 1.6 cents toward the team that got the stop",
+          "  within 120 s and stay there; candle quotes taken from the first minute close after the decision move 0.0 to 0.2 cents; the",
+          "  two-sided fill price is already 1.1 to 1.4 cents above the print mid. So that drift is the print mid being stale by a few",
+          "  seconds, not a move that can be bought. Section 4E costs it.",
+          "- The creator-silence precision check was run three times (a bug in the on-floor truth for creators who did not play).", ""]
     cp = res.get("creator_precision") or {}
     if cp:
         L += ["## H-A step 1: does `creator silent` mean `creator off the floor`?", "",
@@ -618,6 +699,8 @@ def main(extra=None) -> dict:
     part2_calibration(df, log)
     part3(df, log)
     part4(df, log)
+    part5(df, log)
+    part6(df, log)
     if extra is not None:
         extra(df, log)
     res = {"block": list(X.BLOCKS["explore"]), "rows": int(len(df)), "games": int(df.game_id.nunique()),

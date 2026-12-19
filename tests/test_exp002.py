@@ -191,3 +191,85 @@ def test_exploration_block_never_overlaps_check_or_confirm():
     b = X.BLOCKS
     assert b["explore"][1] < b["check"][0] <= b["check"][1] < b["confirm"][0]
     assert X.TABLE_FIT[1] <= b["explore"][1]
+
+
+# ---------------------------------------------------------------- frozen candidates and verdict rules
+def _cfg():
+    return X.load_cfg()[0]
+
+
+def _frame(rows):
+    import pandas as pd
+
+    base = {"eligible_market": True, "eligible_basketball": True, "a_n_poss": 40, "a_sec_rem": 900.0, "a_period": 3, "m_mid": 5000.0,
+            "x_m8": 0.0, "x_run": 0.0, "e_home_px": 5000.0, "e_home_sz": 5000.0, "e_away_px": 5000.0, "e_away_sz": 5000.0,
+            "yp_result_home": 1.0}
+    out = []
+    for i, r in enumerate(rows):
+        d = dict(base, game_id=r.get("game_id", "G1"), day=r.get("day", "2099-01-01"), date=r.get("day", "2099-01-01"), recv_ns=i)
+        d.update(r)
+        out.append(d)
+    return pd.DataFrame(out)
+
+
+def test_h1_buys_the_favourite_once_per_game_and_only_in_the_second_half():
+    from runmon import eval002 as V
+
+    df = _frame([{"a_period": 2, "m_mid": 9200.0},                                   # first half: not eligible
+                 {"a_period": 3, "m_mid": 800.0, "e_away_px": 9300.0},               # away is the 92c favourite
+                 {"a_period": 4, "m_mid": 700.0, "e_away_px": 9400.0},               # same game: no second attempt
+                 {"game_id": "G2", "a_period": 3, "m_mid": 8900.0}])                 # below 90c
+    m, side = V.design_rows(df, "H1", _cfg())
+    assert list(side) == [-1.0, -1.0] and list(m.recv_ns) == [1, 2]
+    r = V.eval_design(df.assign(yp_result_home=0.0), "H1", _cfg(), 0.975)
+    assert r["attempts"] == 1 and r["filled"] == 1 and r["games"] == 2 and r["wins"] == 1
+    assert abs(r["total_net"] - (10 * 0.07 - 0.0456)) < 1e-3                        # away wins: +7c x 10 minus one fee leg
+    lose = V.eval_design(df.assign(yp_result_home=1.0), "H1", _cfg(), 0.975)
+    assert lose["total_net"] < -9.3
+
+
+def test_h2_buys_the_other_side_after_an_underdog_burst_only():
+    from runmon import eval002 as V
+
+    df = _frame([{"x_m8": 9.0, "m_mid": 3000.0, "e_away_px": 7100.0},                # home (30c) bursts: buy away
+                 {"x_m8": 9.0, "m_mid": 3000.0},                                     # same spell: not an onset
+                 {"game_id": "G2", "x_run": -8.0, "m_mid": 7600.0, "e_home_px": 7700.0},   # away (24c) bursts: buy home
+                 {"game_id": "G3", "x_m8": 9.0, "m_mid": 6000.0}])                   # the burst is by the favourite: no trade
+    m, side = V.design_rows(df, "H2", _cfg())
+    assert list(side) == [-1.0, 1.0] and list(m.game_id) == ["G1", "G2"]
+
+
+def test_verdict_words_and_minimum_sample():
+    from runmon import eval002 as V
+
+    mins = _cfg()["minimum_sample_confirm"]
+    assert mins["game_days"] >= 20
+    d = {"kind": "design", "point": 0.2, "lo": 0.05, "hi": 0.4, "hurdle": 0.03, "filled": 500}
+    assert V.check_word(d) == "survives check" and V.check_word(dict(d, point=0.01)) == "fails check"
+    f = {"kind": "forecast", "point": 0.002, "lo": -0.0001, "hi": 0.004, "hurdle": 0.001}
+    assert V.check_word(f) == "fails check" and V.check_word(dict(f, lo=0.0002)) == "survives check"
+    w, short = V.confirm_word(d, mins["game_days"] - 1, 10_000, mins)
+    assert w.startswith("no verdict") and short                                    # a strong estimate is still refused early
+    assert V.confirm_word(dict(d, filled=mins["filled_attempts"] - 1), 999, 9999, mins)[0].startswith("no verdict")
+    assert V.confirm_word(d, 999, 9999, mins)[0].startswith("supported (print scenario")
+    assert V.confirm_word(dict(d, lo=-0.01), 999, 9999, mins)[0] == "inconclusive"
+    assert V.confirm_word(dict(d, point=-0.01, lo=-0.1), 999, 9999, mins)[0] == "unsupported"
+    assert V.confirm_word(dict(d, point=0.01, lo=-0.1, hi=0.02), 999, 9999, mins)[0] == "unsupported"
+
+
+def test_confirm_without_games_evaluates_nothing_and_gives_no_verdict(tmp_path, monkeypatch):
+    from runmon import eval002 as V
+
+    monkeypatch.setattr(V, "RES_DIR", str(tmp_path / "res"))
+    out = V.confirm(dry_run=False, download=False, root=str(tmp_path / "empty"))
+    assert out["local_games"] == 0 and out["results"] == [] and out["verdicts"].startswith("no verdict")
+    assert (tmp_path / "res" / "confirm_runs.jsonl").exists()
+
+
+def test_download_command_is_rate_limited_and_read_only():
+    cfg = _cfg()
+    a = cfg["download"]["args"]
+    assert float(a[a.index("--rate") + 1]) <= 3.0 and cfg["download"]["script"] == "scripts/backfill_kalshi.py"
+    src = open("runmon/eval002.py").read() + open("runmon/exp002.py").read() + open("runmon/explore002.py").read()
+    for bad in ("/portfolio", "/orders", "API_KEY", "private_key", "urlopen(", "requests.post"):
+        assert bad not in src
