@@ -70,6 +70,10 @@ class KalshiRest:
         self.n_requests = 0
         self.n_429 = 0
         self.last_date_header: str | None = None  # HTTP Date of the latest successful response (clock-skew estimate)
+        # Timing of the latest successful request, final attempt only (rate-limiter waits and retries excluded):
+        # {send_mono_ns, recv_mono_ns, send_wall_ns, recv_wall_ns, date}. send is taken just before urlopen,
+        # receipt after the body is fully read and parsed.
+        self.last_timing: dict | None = None
 
     @staticmethod
     def check_path(path: str) -> None:
@@ -91,9 +95,15 @@ class KalshiRest:
             self.n_requests += 1
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": self.user_agent, "Accept": "application/json"}, method="GET")
+                send_mono, send_wall = time.monotonic_ns(), time.time_ns()
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                    self.last_date_header = r.headers.get("Date")
-                    return json.load(r)
+                    date = r.headers.get("Date")
+                    body = json.load(r)
+                    recv_mono, recv_wall = time.monotonic_ns(), time.time_ns()
+                    self.last_date_header = date
+                    self.last_timing = {"send_mono_ns": send_mono, "recv_mono_ns": recv_mono, "send_wall_ns": send_wall,
+                                        "recv_wall_ns": recv_wall, "date": date}
+                    return body
             except urllib.error.HTTPError as e:
                 last = e
                 if e.code == 429:

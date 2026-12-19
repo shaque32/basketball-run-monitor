@@ -40,7 +40,37 @@ only the evaluation and dataset commands) and `.[ws]` (websockets, cryptography)
 | `evaluate [--rerun-dev]` | Prints the stored results in `experiments/001/results/` and re-renders `docs/SCORECARD.md`. `--rerun-dev` re-runs the development stages. Sealed stages are never re-run here (see below). |
 | `serve [--demo \| --log PATH ... \| --live-dir data/live] [--host H] [--port P]` | Viewer and paper dashboard. No arguments: the synthetic demo game. |
 | `backfill -- ARGS`, `dataset ARGS` | Pass-throughs to `scripts/backfill_kalshi.py` and `python -m runmon.dataset` (research extras). |
-| `lag --dir data/live` | Measured play-by-play lag (receipt minus source time) for recorded games. |
+| `lag --dir data/live` | Measured play-by-play lag (receipt minus source time) for recorded games. Read the next section before trusting any forward number. |
+
+## Latency and `python -m runmon lag`
+
+Kalshi REST order books can be served from a cache of about 1 s and can lag the matching engine. A snapshot's
+receipt time is therefore an optimistic statement of "when the book looked like this". What the recorder does:
+
+- Every book poll record (and every pbp record) carries, as extra payload fields, `send_ns` (wall time just before
+  the request), `rtt_ns` (monotonic send to fully received), `send_mono_ns`, `recv_mono_ns`, `http_recv_ns` and the
+  HTTP `date` header. Older logs lack them; the hash chain and record schema are unchanged.
+- Live mode (`LiveRunner`, so `record`) credits each book poll at `min(send, receipt - inbound)` with
+  `inbound = max(floor, rolling p90 rtt)`, stored in the record's `src_ts_ns` and `inbound_ns`. The floor is
+  `inbound_floor_ms` (default 1000; `--inbound-floor-ms` on `python -m runmon.recorder`; `LiveRunner(inbound_floor_ms=...)`).
+  A poll can only be the "poll after" a simulated order if it was sent after the order arrived, and a poll received
+  within about 1 s of the arrival cannot witness a fill. Offline replay of the log reproduces the same credited times.
+- `timing.jsonl` gets a `latency` row per finished game and each heartbeat record carries a `latency` summary:
+  per-stream rtt p50/p90/p99, the clock offset versus the server `Date` header, and book staleness.
+
+`python -m runmon lag --dir data/live` prints the pbp lag table (receipt minus play wall clock). The latency rows
+come from `runmon.recorder.latency_from_log(log_path)` and the `latency` rows of `timing.jsonl`. Read these before
+trusting a forward number:
+
+1. pbp lag (`lag` command): median, p90, p99. Decisions only see plays after this lag; a p99 of many seconds means
+   the model acts on stale state in the tail.
+2. Book rtt p90/p99: if p99 is well above the floor, the bound is already widening and fewer fills will be witnessed.
+3. Book staleness (trade exchange time to the first poll that shows a change; best effort, other book changes
+   shorten it, so treat it as close to a lower bound). Staleness much larger than rtt means cached responses.
+4. Clock offset: derived from the `Date` header, which has 1 s resolution, so it is good to about +-0.5 s and only
+   as a median. It cannot detect sub-second skew; use NTP-synced hosts.
+5. Fill and abstain counts: a larger floor lowers the fill rate. Numbers produced with a different floor or with logs
+   lacking timing fields (`inbound_ns` absent) are not comparable and should be treated as optimistic.
 
 ## The frozen policies
 

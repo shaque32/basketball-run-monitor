@@ -269,7 +269,7 @@ def test_heartbeat(tmp_path):
     run(rec, clock, 70)
     rec.close()
     hb = recs(out, "heartbeat")
-    assert len(hb) >= 2 and set(hb[0].payload) == {"requests", "http_429", "clock_skew_ms_est"}
+    assert len(hb) >= 2 and set(hb[0].payload) == {"requests", "http_429", "clock_skew_ms_est", "latency"}
     assert hb[-1].payload["requests"] > hb[0].payload["requests"]
     assert isinstance(hb[0].payload["clock_skew_ms_est"], int)
 

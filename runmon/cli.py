@@ -258,7 +258,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--serve", action="store_true", help="serve the viewer and dashboard in this process")
     r.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to reach the tap screen from a phone on the same Wi-Fi")
     r.add_argument("--port", type=int, default=8765)
-    r.add_argument("--rate", type=float, default=4.0, help="request budget per second")
+    r.add_argument("--rate", type=float, default=2.5, help="request budget per second")
     r.add_argument("--book-interval", type=float, default=2.0)
     r.add_argument("--pbp-interval", type=float, default=3.0)
     r.add_argument("--lead-min", type=float, default=30.0)

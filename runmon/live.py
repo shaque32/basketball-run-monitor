@@ -7,7 +7,8 @@ stored log. Every `DecisionRecord` is appended at decision time to
     <out>/decisions/<game_id>.jsonl      append-only, flushed and fsynced at once: the frozen forward predictions,
                                          passes and abstentions included
     <out>/outcomes/<game_id>.jsonl       written when the game ends (`replay.build_outcomes` on the finished log)
-    <out>/timing.jsonl                   measured compute time per decision plus play-by-play lag statistics
+    <out>/timing.jsonl                   measured compute time per decision plus play-by-play lag statistics and, per
+                                         finished game, a `latency` row (rtt percentiles, clock offset, book staleness)
 
 Paper only. The only network access is the recorder's read-only client; nothing here can place an order.
 
@@ -24,7 +25,7 @@ import threading
 import time
 
 from .core import NS, EventLog, Record, read_log
-from .recorder import Recorder, pbp_lag_stats
+from .recorder import Recorder, latency_from_log, pbp_lag_stats
 from .replay import Engine
 from .web.providers import GameTrack
 
@@ -44,7 +45,8 @@ class _LockedRecorder(Recorder):
 
 class LiveRunner:
     def __init__(self, out_dir: str, policies_factory, client=None, clock=time, paper: bool = True, rate: float = 4.0,
-                 recorder_kwargs: dict | None = None, liquidity_mode: str = "snapshot", stream=None):
+                 recorder_kwargs: dict | None = None, liquidity_mode: str = "snapshot", stream=None,
+                 inbound_floor_ms: float = 1000.0):
         self.out = out_dir
         self.factory = policies_factory
         self.clock = clock
@@ -66,8 +68,12 @@ class LiveRunner:
             from .adapters.kalshi_rest import KalshiRest
 
             client = KalshiRest(per_second=rate)
+        # Conservative book timing: a poll is credited at min(send, receipt - max(floor, rolling p90 rtt)), so the poll
+        # "after" an order's arrival must have been sent after it (see runmon/recorder.py). The decision engine reads
+        # that credited time from the record's src_ts_ns, so offline replay of the log reproduces it exactly.
+        rk = {"inbound_floor_ms": inbound_floor_ms, **(recorder_kwargs or {})}
         self.recorder = _LockedRecorder(client, out_dir, clock=clock, on_record=self._on_record, lock=self.lock,
-                                        stream=stream, **(recorder_kwargs or {}))
+                                        stream=stream, **rk)
 
     # ------------------------------------------------------------------ small accessors (thread-safe)
     def now_ns(self) -> int:
@@ -207,6 +213,12 @@ class LiveRunner:
             except Exception as e:  # noqa: BLE001
                 lag = {"error": f"{type(e).__name__}: {e}"}
             self._write_timing({"kind": "pbp_lag", "game_id": gid, "stats": lag, "n_decisions": len(tr.decisions)})
+            try:
+                lat = latency_from_log(self.recorder._log_path(gid))
+            except Exception as e:  # noqa: BLE001
+                lat = {"error": f"{type(e).__name__}: {e}"}
+            self._write_timing({"kind": "latency", "game_id": gid, "stats": lat,
+                                "inbound_floor_ms": self.recorder.inbound_floor_ns / 1e6 if self.recorder.inbound_floor_ns is not None else None})
             self.finalized.add(gid)
 
     def _poll_finished(self) -> None:

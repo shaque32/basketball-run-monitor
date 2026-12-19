@@ -129,7 +129,7 @@ def test_timing_file(tmp_path, records):
     rows = _lines(tmp_path / "live" / "timing.jsonl")
     comp = [r for r in rows if r["kind"] == "decision_compute"]
     assert comp and all(r["feed_wall_ms"] > 0 and r["n_decisions"] >= 1 for r in comp)
-    assert rows[-1]["kind"] == "pbp_lag" and rows[-1]["game_id"] == DEMO
+    assert [r["kind"] for r in rows[-2:]] == ["pbp_lag", "latency"] and rows[-1]["game_id"] == DEMO
 
 
 # ------------------------------------------------------------------------------ with the real recorder loop

@@ -5,12 +5,20 @@ injected `client` exposing `get(path, **params) -> dict` (KalshiRest in producti
 so one shared rate limiter bounds the overall request budget.
 
     python -m runmon.recorder --out data/live --hours 6 [--rate 4] [--book-interval 2] [--pbp-interval 3]
-                              [--lead-min 30] [--once]
+                              [--lead-min 30] [--inbound-floor-ms 1000] [--once]
 
 Layout under --out:
     _schedule.jsonl             one line per discovery decision change (append-only)
     logs/<game_id>.jsonl        EventLog (origin "live"), first record `meta`
     raw/<game_id>.raw.jsonl.gz  raw book responses and raw new/changed plays {recv_ns, endpoint, body}
+
+Latency. Every book poll record (and every pbp record) carries, additively in its payload, `send_ns` (wall ns just
+before the request went out), `rtt_ns` (monotonic send-to-fully-received), `send_mono_ns`, `recv_mono_ns`,
+`http_recv_ns` (wall ns at receipt) and `date` (the HTTP Date header, 1 s resolution) when present. With
+`--inbound-floor-ms` set (live mode default 1000) a book record also gets `inbound_ns = max(floor, rolling p90 rtt)`
+and `src_ts_ns = min(send_ns, http_recv_ns - inbound_ns)`: the time the book is *credited* as describing, never later
+than the moment the request left. A poll is therefore only the "poll after" an order's arrival if it was sent after
+that arrival. Summaries: `Recorder.latency_summary()`, heartbeat records, `latency_from_log()` and `python -m runmon lag`.
 
 Request budget note: one active game costs about 1.4 requests/second at default intervals, so a
 4 req/s budget saturates around three simultaneous games; when saturated, tasks run late (book
@@ -19,6 +27,7 @@ intervals stretch and `gap` records are written honestly) rather than exceeding 
 from __future__ import annotations
 
 import argparse
+import collections
 import gzip
 import json
 import os
@@ -37,6 +46,36 @@ DISCOVERY_EVERY_S = 600.0
 HARD_CAP_S = 5 * 3600
 STOP_AFTER_DONE_S = 600.0
 BOOK_STALE_S = 10.0
+RTT_WINDOW = 200            # rolling window (polls) for the p90 used by the inbound bound
+RTT_KEEP = 20000            # polls kept per stream for the summary
+TIMING_KEYS = ("send_ns", "rtt_ns", "send_mono_ns", "recv_mono_ns", "http_recv_ns", "date", "inbound_ns")
+
+
+def _pct(sorted_vals: list, p: float):
+    """Nearest-rank percentile of an ascending list (None when empty)."""
+    n = len(sorted_vals)
+    return None if n == 0 else sorted_vals[min(n - 1, max(0, int(-(-p * n // 1)) - 1))]
+
+
+def _rtt_summary(rtts_ns) -> dict:
+    v = sorted(rtts_ns)
+    f = lambda x: None if x is None else round(x / 1e6, 3)  # noqa: E731
+    return {"n": len(v), "p50_ms": f(_pct(v, 0.5)), "p90_ms": f(_pct(v, 0.9)), "p99_ms": f(_pct(v, 0.99)),
+            "max_ms": f(v[-1] if v else None)}
+
+
+def _date_offset_ms(recv_wall_ns: int, rtt_ns: int, date: str | None) -> float | None:
+    """Local wall clock minus server clock, ms. COARSE: the Date header has 1 s resolution (truncated), so the
+    server's true time is in [Date, Date+1 s). We compare the response midpoint (receipt minus rtt/2) with
+    Date + 0.5 s; the estimate is good to about +-500 ms plus path asymmetry and is only meaningful as a median
+    over many polls. It cannot resolve sub-second skew."""
+    if not date:
+        return None
+    try:
+        srv = parsedate_to_datetime(date).timestamp() + 0.5
+    except (TypeError, ValueError):
+        return None
+    return (recv_wall_ns - rtt_ns / 2) / 1e6 - srv * 1000.0
 SETTLED_STATUSES = ("settled", "finalized", "determined")
 
 
@@ -92,7 +131,7 @@ class Recorder:
                  book_interval: float = 2.0, away_book_interval: float = 15.0, pbp_interval: float = 3.0,
                  trade_interval: float = 5.0, live_interval: float = 5.0, status_interval: float = 15.0,
                  heartbeat_interval: float = 30.0, pre_pbp_interval: float = 30.0, lead_min: float = 30.0,
-                 discovery_every: float = DISCOVERY_EVERY_S, stream=None):
+                 discovery_every: float = DISCOVERY_EVERY_S, stream=None, inbound_floor_ms: float | None = None):
         self.client = client
         self.out = out_dir
         self.clock = clock
@@ -108,6 +147,11 @@ class Recorder:
         self.lead_s = lead_min * 60.0
         self.discovery_every = discovery_every
         self.err = stream if stream is not None else sys.stderr
+        # None: legacy, book records carry no credited time. Otherwise the floor of the inbound bound (see module doc).
+        self.inbound_floor_ns = None if inbound_floor_ms is None else int(round(inbound_floor_ms * 1e6))
+        self.rtts: dict[str, collections.deque] = {"book": collections.deque(maxlen=RTT_KEEP),
+                                                   "pbp": collections.deque(maxlen=RTT_KEEP)}
+        self.offsets_ms: collections.deque = collections.deque(maxlen=RTT_KEEP)
         self.games: dict[str, Game] = {}
         self.decisions: dict[str, tuple] = {}
         self.next_discovery = 0.0
@@ -133,6 +177,50 @@ class Recorder:
     def _get(self, path: str, **params):
         return self.client.get(path, retries=2, **params)
 
+    def _mono_ns(self) -> int:
+        f = getattr(self.clock, "monotonic_ns", None)
+        return int(f()) if f else self._now_ns()
+
+    def _timed_get(self, stream: str, path: str, **params) -> tuple[Any, dict]:
+        """GET with request timing. Uses the client's own final-attempt timing when it provides one (so rate-limiter
+        waits and retries do not inflate rtt); otherwise measures around the call. Returns (body, timing payload
+        fields) and feeds the per-stream rtt and clock-offset statistics."""
+        if hasattr(self.client, "last_timing"):
+            self.client.last_timing = None
+        s_mono, s_wall = self._mono_ns(), self._now_ns()
+        body = self._get(path, **params)
+        r_mono, r_wall = self._mono_ns(), self._now_ns()
+        t = getattr(self.client, "last_timing", None)
+        if t:
+            s_mono, r_mono, s_wall, r_wall, date = t["send_mono_ns"], t["recv_mono_ns"], t["send_wall_ns"], t["recv_wall_ns"], t.get("date")
+        else:
+            date = getattr(self.client, "last_date_header", None)
+        rtt = max(0, r_mono - s_mono)
+        tm = {"send_ns": int(s_wall), "rtt_ns": int(rtt), "send_mono_ns": int(s_mono), "recv_mono_ns": int(r_mono),
+              "http_recv_ns": int(r_wall)}
+        if date:
+            tm["date"] = date
+            off = _date_offset_ms(int(r_wall), int(rtt), date)
+            if off is not None:
+                self.offsets_ms.append(off)
+        self.rtts[stream].append(int(rtt))
+        return body, tm
+
+    def inbound_ns(self) -> int | None:
+        """max(configured floor, rolling p90 book rtt); None when the bound is not enabled."""
+        if self.inbound_floor_ns is None:
+            return None
+        recent = sorted(list(self.rtts["book"])[-RTT_WINDOW:])
+        return max(self.inbound_floor_ns, _pct(recent, 0.9) or 0)
+
+    def latency_summary(self) -> dict:
+        """Per-stream rtt percentiles and the coarse clock-offset estimate over everything polled so far."""
+        offs = sorted(self.offsets_ms)
+        return {"rtt": {k: _rtt_summary(v) for k, v in self.rtts.items()},
+                "clock_offset_ms_est": None if not offs else round(_pct(offs, 0.5), 1), "clock_offset_n": len(offs),
+                "clock_offset_note": "local minus server, from HTTP Date (1 s resolution): +-500 ms, median only",
+                "inbound_ns": self.inbound_ns()}
+
     def _append(self, g: Game, stream: str, payload: dict, src_ts_ns: int | None = None, src_id: str | None = None) -> Record:
         recv = max(self._now_ns(), g.last_recv_ns)
         mono = None
@@ -148,10 +236,10 @@ class Recorder:
                 self._log(f"on_record error: {type(e).__name__}: {e}")
         return rec
 
-    def _raw(self, g: Game, endpoint: str, body: Any, recv_ns: int) -> None:
+    def _raw(self, g: Game, endpoint: str, body: Any, recv_ns: int, **extra) -> None:
         if g.raw is None:
             g.raw = gzip.open(os.path.join(self.out, "raw", f"{g.game_id}.raw.jsonl.gz"), "ab")
-        g.raw.write((json.dumps({"recv_ns": recv_ns, "endpoint": endpoint, "body": body}, sort_keys=True, separators=(",", ":")) + "\n").encode())
+        g.raw.write((json.dumps({"recv_ns": recv_ns, "endpoint": endpoint, "body": body, **{k: v for k, v in extra.items() if v is not None}}, sort_keys=True, separators=(",", ":")) + "\n").encode())
         g.raw.flush()
 
     # ---------------------------------------------------------------- discovery
@@ -220,7 +308,9 @@ class Recorder:
                 if r.src_ts_ns:
                     g.last_trade_s = max(g.last_trade_s or 0, r.src_ts_ns // NS)
             elif r.stream == "pbp" and r.src_id:
-                g.plays[r.src_id] = r.payload
+                g.plays[r.src_id] = {k: v for k, v in r.payload.items() if k not in TIMING_KEYS}
+            elif r.stream == "book" and r.payload.get("rtt_ns") is not None:
+                self.rtts["book"].append(int(r.payload["rtt_ns"]))
             elif r.stream == "live":
                 g.last_live = r.payload
             elif r.stream == "status":
@@ -273,15 +363,21 @@ class Recorder:
     def task_book(self, g: Game, ticker: str) -> None:
         ep = f"/markets/{ticker}/orderbook"
         try:
-            raw = self._get(ep)
-            recv = self._now_ns()
+            raw, tm = self._timed_get("book", ep)
+            recv = tm["http_recv_ns"]
             snap = normalize_book(raw, ticker)
         except Exception as e:  # noqa: BLE001
             self._book_fail(g, ticker, f"poll_failed: {type(e).__name__}: {e}")
             return
-        self._raw(g, ep, raw, recv)
+        self._raw(g, ep, raw, recv, send_ns=tm["send_ns"], rtt_ns=tm["rtt_ns"], date=tm.get("date"))
         snap["seq"] = None
-        self._append(g, "book", snap)
+        snap.update(tm)
+        src_ts = None
+        inb = self.inbound_ns()
+        if inb is not None:
+            snap["inbound_ns"] = inb
+            src_ts = min(tm["send_ns"], recv - inb)   # credited observation time: never after the request left
+        self._append(g, "book", snap, src_ts_ns=src_ts)
         g.book_ok_at[ticker] = self._t()
         g.gap_open[ticker] = False
 
@@ -326,8 +422,8 @@ class Recorder:
     def task_pbp(self, g: Game) -> None:
         mid = g.meta.mapping.get("milestone_id")
         ep = f"/live_data/milestone/{mid}/game_stats"
-        gs = self._get(ep)
-        recv = self._now_ns()
+        gs, tm = self._timed_get("pbp", ep)
+        recv = tm["http_recv_ns"]
         home_id, away_id = g.meta.home.team_id, g.meta.away.team_id
         cur: dict[str, tuple[dict, dict, int]] = {}
         for p in (gs.get("pbp") or {}).get("periods") or []:
@@ -341,9 +437,9 @@ class Recorder:
             g.misses[pid] = 0
             if prev is not None and not prev.get("deleted") and {k: v for k, v in prev.items() if k != "deleted"} == {k: v for k, v in norm.items() if k != "deleted"}:
                 continue
-            self._raw(g, ep, {"period_number": pn, "event": e}, recv)
+            self._raw(g, ep, {"period_number": pn, "event": e}, recv, send_ns=tm["send_ns"], rtt_ns=tm["rtt_ns"], date=tm.get("date"))
             wc = e.get("wall_clock")
-            self._append(g, "pbp", norm, src_ts_ns=int(wc * NS) if isinstance(wc, (int, float)) else None, src_id=pid)
+            self._append(g, "pbp", {**norm, **tm}, src_ts_ns=int(wc * NS) if isinstance(wc, (int, float)) else None, src_id=pid)
             g.plays[pid] = norm
         if not cur:  # an empty response is not evidence that plays were removed
             return
@@ -354,7 +450,7 @@ class Recorder:
             if g.misses[pid] >= 2:
                 dele = {**prev, "deleted": True}
                 wc = prev.get("src_wall_s")
-                self._append(g, "pbp", dele, src_ts_ns=int(wc * NS) if isinstance(wc, (int, float)) else None, src_id=pid)
+                self._append(g, "pbp", {**dele, **tm}, src_ts_ns=int(wc * NS) if isinstance(wc, (int, float)) else None, src_id=pid)
                 g.plays[pid] = dele
 
     def task_live(self, g: Game) -> None:
@@ -386,7 +482,8 @@ class Recorder:
             except (TypeError, ValueError):
                 skew = None
         self._append(g, "heartbeat", {"requests": int(getattr(self.client, "n_requests", 0)),
-                                      "http_429": int(getattr(self.client, "n_429", 0)), "clock_skew_ms_est": skew})
+                                      "http_429": int(getattr(self.client, "n_429", 0)), "clock_skew_ms_est": skew,
+                                      "latency": self.latency_summary()})
 
     def _interval(self, g: Game, task: str, now: float) -> float:
         if task == "book":
@@ -538,6 +635,67 @@ def pbp_lag_stats(log_path: str) -> dict:
             "max_s": lags[-1] if n else None, "excluded_catchup": excluded}
 
 
+def book_staleness_stats(recs: list[Record], max_s: float = 60.0) -> dict:
+    """Best-effort book staleness: lag between a trade's exchange timestamp and the first book poll received after
+    it that reflects a change.
+
+    Method, per trade record with a source timestamp T on ticker K: the baseline is the last book poll of K received
+    at or before T (receipt = `http_recv_ns`, else `recv_ns`); the answer is (receipt of the first later poll of K
+    whose yes_bids/yes_asks differ from the baseline) - T. A trade consumes resting size, so the book that follows it
+    should differ. Caveats: other adds/cancels can change the book first, which shortens the lag (so this is closer
+    to a lower bound on staleness), and a trade that is refilled at once may show no change at all. Trades with no
+    baseline, no later change within `max_s`, or whose change would have to precede T are skipped. Compare with the
+    rtt percentiles: lag well above the rtt means cached or lagging responses, not just transit time.
+    """
+    polls: dict[str, list[tuple[int, tuple]]] = {}
+    for r in recs:
+        if r.stream == "book" and r.payload.get("kind") == "snapshot":
+            rv = int(r.payload.get("http_recv_ns") or r.recv_ns)
+            key = (tuple(map(tuple, r.payload["yes_bids"])), tuple(map(tuple, r.payload["yes_asks"])))
+            polls.setdefault(r.payload.get("ticker"), []).append((rv, key))
+    lags: list[float] = []
+    for r in recs:
+        if r.stream != "trade" or r.src_ts_ns is None:
+            continue
+        seq = polls.get(r.payload.get("ticker"))
+        if not seq:
+            continue
+        t = r.src_ts_ns
+        base = None
+        for rv, key in seq:
+            if rv <= t:
+                base = key
+                continue
+            if base is None:
+                break
+            if key != base:
+                if (rv - t) / NS <= max_s:
+                    lags.append((rv - t) / NS)
+                break
+    lags.sort()
+    return {"n": len(lags), "p50_s": _pct(lags, 0.5), "p90_s": _pct(lags, 0.9), "p99_s": _pct(lags, 0.99)}
+
+
+def latency_from_log(log_path: str) -> dict:
+    """Latency summary of one recorded game from its log alone: per-stream rtt percentiles (book polls, and pbp
+    records, i.e. polls that produced a change), the coarse clock-offset estimate versus the HTTP Date header
+    (1 s resolution: +-500 ms, median only) and book staleness (see `book_staleness_stats`)."""
+    recs = read_log(log_path, verify=False)
+    rtt: dict[str, list[int]] = {"book": [], "pbp": []}
+    offs: list[float] = []
+    for r in recs:
+        if r.stream in rtt and r.payload.get("rtt_ns") is not None:
+            rtt[r.stream].append(int(r.payload["rtt_ns"]))
+            o = _date_offset_ms(int(r.payload.get("http_recv_ns") or r.recv_ns), int(r.payload["rtt_ns"]), r.payload.get("date"))
+            if o is not None:
+                offs.append(o)
+    offs.sort()
+    return {"rtt": {k: _rtt_summary(v) for k, v in rtt.items()},
+            "clock_offset_ms_est": None if not offs else round(_pct(offs, 0.5), 1), "clock_offset_n": len(offs),
+            "clock_offset_note": "local minus server from HTTP Date, 1 s resolution: +-500 ms, median only",
+            "book_staleness": book_staleness_stats(recs)}
+
+
 # -------------------------------------------------------------------- CLI
 def main(argv: list[str] | None = None) -> int:
     from .adapters.kalshi_rest import KalshiRest
@@ -549,10 +707,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--book-interval", type=float, default=2.0)
     ap.add_argument("--pbp-interval", type=float, default=3.0)
     ap.add_argument("--lead-min", type=float, default=30.0)
+    ap.add_argument("--inbound-floor-ms", type=float, default=None,
+                    help="credit book polls with time min(send, receipt - max(floor, rolling p90 rtt)); omit for none")
     ap.add_argument("--once", action="store_true", help="one discovery plus one pass over due tasks, then exit")
     a = ap.parse_args(argv)
     rec = Recorder(KalshiRest(per_second=a.rate), a.out, book_interval=a.book_interval, pbp_interval=a.pbp_interval,
-                   lead_min=a.lead_min)
+                   lead_min=a.lead_min, inbound_floor_ms=a.inbound_floor_ms)
 
     def stop(signum, frame):  # noqa: ARG001
         rec.stop_requested = True
