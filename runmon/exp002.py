@@ -300,7 +300,9 @@ def build(block: str, root: str = ROOT, workers: int = 4, out: str | None = None
     with Pool(workers) as pool:
         parts = pool.map(game_rows, jobs, chunksize=2)
     df = pd.DataFrame([r for part in parts for r in part])
-    sch = pd.DataFrame(build_schedule_table(root))[["event_ticker", "eligible_basketball", "eligible_market", "provider"]]
+    cols = ["event_ticker", "eligible_basketball", "eligible_market", "provider"]
+    sch = pd.DataFrame(build_schedule_table(root), columns=None)
+    sch = sch[cols] if len(sch) else pd.DataFrame(columns=cols)      # a game missing from _schedule.json is not eligible
     df = df.merge(sch, left_on="game_id", right_on="event_ticker", how="left").drop(columns=["event_ticker"])
     df["eligible_basketball"] = df["eligible_basketball"].fillna(False).astype(bool)
     df["eligible_market"] = df["eligible_market"].fillna(False).astype(bool)

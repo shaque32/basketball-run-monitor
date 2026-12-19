@@ -273,3 +273,50 @@ def test_download_command_is_rate_limited_and_read_only():
     src = open("runmon/eval002.py").read() + open("runmon/exp002.py").read() + open("runmon/explore002.py").read()
     for bad in ("/portfolio", "/orders", "API_KEY", "private_key", "urlopen(", "requests.post"):
         assert bad not in src
+
+
+# ---------------------------------------------------------------- builder end to end on a synthetic raw game
+def _rows002(d):
+    import os
+
+    pri = {"pre_home_prob": 0.55, "b2b_diff": 0.0}
+    return X.game_rows((d, pri, TABLES, None, {}))
+
+
+def test_builder_canary_market_and_basketball_features_ignore_the_future(tmp_path):
+    from test_regress_stat import write_raw_game
+
+    d0, evs = write_raw_game(str(tmp_path / "a"), n_poss=40)
+    cut = 30
+    d1, _ = write_raw_game(str(tmp_path / "b"), n_poss=40, mutate_after=cut)
+    a, b = _rows002(d0), _rows002(d1)
+    assert len(a) > 20
+    cutoff_ns = (min(r["recv_ns"] for r in a) // X.NS + 7 * (cut - 8)) * X.NS      # well before the first rewritten play
+    early = [r for r in a if r["recv_ns"] <= cutoff_ns]
+    assert len(early) >= 5
+    feats = [k for k in a[0] if k.startswith(("a_", "x_", "m_"))]
+    assert "m_mid" in feats and "x_run" in feats
+    for r in early:
+        twin = next(q for q in b if q["recv_ns"] == r["recv_ns"] and q["end_play_id"] == r["end_play_id"])
+        for k in feats:
+            assert _same(r[k], twin[k]) or (r[k] != r[k] and twin[k] != twin[k]), (k, r[k], twin[k])
+    # power: labels of those early decisions DO change (the future was rewritten), so the canary can fail
+    assert any(not _same(r["y2_mfinal"], next(q for q in b if q["recv_ns"] == r["recv_ns"])["y2_mfinal"]) for r in early)
+    assert any(r["m_mid"] == r["m_mid"] for r in a)       # the print view is live in the fixture
+
+
+def test_confirm_runs_end_to_end_on_a_temporary_root_and_refuses_a_verdict(tmp_path, monkeypatch):
+    import pandas as pd
+    from runmon import eval002 as V
+    from runmon import explore002 as E
+    from test_regress_stat import write_raw_game
+
+    root = str(tmp_path / "raw")
+    d, _ = write_raw_game(root, ticker="KXNBAGAME-99JAN05AWYHOM", n_poss=40)
+    monkeypatch.setattr(V, "RES_DIR", str(tmp_path / "res"))
+    monkeypatch.setattr(X, "load_tables", lambda *a, **k: TABLES)
+    train = E.derive(pd.DataFrame(_rows002(d)).assign(date="2026-11-01", eligible_basketball=True, eligible_market=True))
+    out = V.confirm(dry_run=False, download=False, workers=1, root=root, train=train, out_path=str(tmp_path / "confirm.parquet"))
+    assert out["local_games"] == 1 and len(out["results"]) == 3
+    assert all(r["verdict"].startswith("no verdict") for r in out["results"])       # one synthetic game is never a verdict
+    assert not (tmp_path / "res" / "confirm_latest.json").read_text().count("supported (")

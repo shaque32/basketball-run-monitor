@@ -202,7 +202,12 @@ def closed_confirmation_games(since: str, rate: float = 2.0) -> list[dict] | Non
     except Exception as e:      # network refused, timeout, rate limit
         print("  could not reach the exchange:", type(e).__name__, str(e)[:120])
         return None
-    return [m for m in ms if m["details"].get("status") == "closed"]
+    from .backfill import ticker_date
+
+    # a game is dated by its ticker (US Eastern game date): an evening game of the day before starts after 00:00 UTC
+    day = since[:10]
+    return [m for m in ms if m["details"].get("status") == "closed"
+            and (ticker_date(m["details"].get("main_game_event_ticker") or "") or "") >= day]
 
 
 def local_confirmation_dirs(root: str, start: str) -> list[str]:
@@ -211,7 +216,9 @@ def local_confirmation_dirs(root: str, start: str) -> list[str]:
     return [d for d in iter_event_dirs(root) if (ticker_date(os.path.basename(d)) or "") >= start]
 
 
-def confirm(dry_run: bool = False, download: bool = True, workers: int = 4, root: str = X.ROOT) -> dict:
+def confirm(dry_run: bool = False, download: bool = True, workers: int = 4, root: str = X.ROOT,
+            train: pd.DataFrame | None = None, out_path: str | None = None) -> dict:
+    """`train` and `out_path` exist for tests (a temporary root); the command line never sets them."""
     cfg, h = X.load_cfg()
     start = cfg["blocks"]["confirm_from"]
     dl = cfg["download"]
@@ -223,7 +230,7 @@ def confirm(dry_run: bool = False, download: bool = True, workers: int = 4, root
     if download or dry_run:
         closed = closed_confirmation_games(start + "T00:00:00Z", rate=min(rate, 2.0))
         if closed is not None:
-            print(f"  exchange lists {len(closed)} closed regular-season game(s) starting on or after {start}")
+            print(f"  exchange lists {len(closed)} closed regular-season game(s) dated {start} or later")
     if dry_run:
         print("  dry run: would run:", " ".join(cmd))
         print("  (the script skips files already on disk; with the default --since it re-lists the season and fetches only new games)")
@@ -240,11 +247,15 @@ def confirm(dry_run: bool = False, download: bool = True, workers: int = 4, root
         if not dry_run:
             _log_confirm(out)
         return out
-    df = X.build("confirm", root=root, workers=workers)
+    df = X.build("confirm", root=root, workers=workers, out=out_path)
+    if df is None or not len(df):
+        print("  the games on disk produced no decision rows. Nothing evaluated.")
+        out.update(games=0, days=0, results=[], verdicts="no verdict yet (minimum sample not met)")
+        return out
     assert df.date.min() >= start, "a confirmation row is dated before the confirmation start"
     test = E.derive(df)
     level = cfg["bootstrap"]["confirm_level"]
-    rows = evaluate(_train_block(), test, cfg, level)
+    rows = evaluate(_train_block() if train is None else train, test, cfg, level)
     n_days = int(test[test.eligible_market].day.nunique())
     n_games = int(test[test.eligible_market].game_id.nunique())
     verdicts = [confirm_word(r, n_days, n_games, mins) for r in rows]
