@@ -156,6 +156,7 @@ class Recorder:
         self.decisions: dict[str, tuple] = {}
         self.next_discovery = 0.0
         self.stop_requested = False
+        self.last_ok_s: float | None = None  # wall time of the last request that returned without raising
         os.makedirs(os.path.join(out_dir, "logs"), exist_ok=True)
         os.makedirs(os.path.join(out_dir, "raw"), exist_ok=True)
         self.schedule_path = os.path.join(out_dir, "_schedule.jsonl")
@@ -175,7 +176,9 @@ class Recorder:
             pass
 
     def _get(self, path: str, **params):
-        return self.client.get(path, retries=2, **params)
+        body = self.client.get(path, retries=2, **params)
+        self.last_ok_s = self._t()
+        return body
 
     def _mono_ns(self) -> int:
         f = getattr(self.clock, "monotonic_ns", None)

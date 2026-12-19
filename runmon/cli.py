@@ -78,32 +78,74 @@ def cmd_demo(a) -> int:
 
 
 # ----------------------------------------------------------------------------- record
+def _test_client():
+    """Offline injection point for tests: RUNMON_TEST_CLIENT=module:callable makes `record` use that client instead of
+    the Kalshi one, so no network is touched. Unset in normal use."""
+    spec = os.environ.get("RUNMON_TEST_CLIENT")
+    if not spec:
+        return None
+    import importlib
+
+    mod, _, attr = spec.partition(":")
+    return getattr(importlib.import_module(mod), attr)()
+
+
 def cmd_record(a) -> int:
     from .live import LiveRunner
     from .web.providers import LiveProvider
 
     fac = _factory()
-    runner = LiveRunner(a.out, fac, paper=not a.no_paper, rate=a.rate,
+    runner = LiveRunner(a.out, fac, client=_test_client(), paper=not a.no_paper, rate=a.rate,
                         recorder_kwargs={"book_interval": a.book_interval, "pbp_interval": a.pbp_interval,
                                          "lead_min": a.lead_min})
-    print(f"[record] out={a.out} hours={a.hours} paper={'on' if not a.no_paper else 'off'}", flush=True)
+    hours = None if a.hours <= 0 else a.hours
+    print(f"[record] out={a.out} hours={'until stopped' if hours is None else hours} "
+          f"paper={'on' if not a.no_paper else 'off'} pid={os.getpid()} (stop with: kill {os.getpid()})", flush=True)
+
+    done = threading.Event()  # set by a signal, or when the recording loop ends for any reason
+    n_signals = [0]
 
     def stop(signum, frame):  # noqa: ARG001
+        n_signals[0] += 1
+        if n_signals[0] > 1:
+            print("[record] second signal: forcing exit now", flush=True)
+            os._exit(1)
+        print("[record] stopping: finishing the current write, closing logs", flush=True)
         runner.stop()
+        done.set()
+
     if threading.current_thread() is threading.main_thread():
         signal.signal(signal.SIGTERM, stop)
-    if not a.serve:
         signal.signal(signal.SIGINT, stop)
-        runner.run(hours=a.hours, once=a.once)
-        return 0
-    t = threading.Thread(target=runner.run, kwargs={"hours": a.hours, "once": a.once}, daemon=True)
+
+    def loop():
+        try:
+            runner.run(hours=hours, once=a.once)
+        finally:
+            done.set()
+
+    t = threading.Thread(target=loop, name="recorder", daemon=True)
     t.start()
-    prov = LiveProvider(runner, prompt_mean_s=a.prompt_mean_min * 60.0)
+    srv = None
+    if a.serve:
+        from .web.server import make_server
+
+        prov = LiveProvider(runner, prompt_mean_s=a.prompt_mean_min * 60.0)
+        srv = make_server(prov, a.host, a.port, quiet=False)
+        print(f"runmon web UI on http://{a.host}:{srv.server_address[1]}/", flush=True)
+        if a.host not in ("127.0.0.1", "localhost", "::1"):
+            print("WARNING: listening beyond this computer, with no authentication. Use only on a network you trust.")
+        threading.Thread(target=srv.serve_forever, name="web", daemon=True).start()
     try:
-        _serve(prov, a.host, a.port)
+        while not done.wait(0.5):
+            pass
     finally:
         runner.stop()
-        t.join(timeout=30)
+        t.join(timeout=8)  # the loop finishes its current write, then closes and finalizes games
+        if srv is not None:
+            srv.shutdown()
+            srv.server_close()
+        print(f"[record] stopped ({runner.end_reason or 'unknown'}); exiting", flush=True)
     return 0
 
 
@@ -253,7 +295,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     r = sub.add_parser("record", help="forward recorder with the paper engine (read-only market data)")
     r.add_argument("--out", default="data/live")
-    r.add_argument("--hours", type=float, default=6.0)
+    r.add_argument("--hours", type=float, default=6.0,
+                   help="stop after this many hours; 0 means run until stopped (kill <pid>)")
     r.add_argument("--no-paper", action="store_true", help="record only; no paper engine, no decisions")
     r.add_argument("--serve", action="store_true", help="serve the viewer and dashboard in this process")
     r.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to reach the tap screen from a phone on the same Wi-Fi")

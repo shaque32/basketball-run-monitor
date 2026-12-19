@@ -35,7 +35,7 @@ only the evaluation and dataset commands) and `.[ws]` (websockets, cryptography)
 | Command | What it does |
 | --- | --- |
 | `demo [--out out/demo] [--no-tests]` | Writes the synthetic demo log and replay outputs to `out/demo`, prints the report, then runs `python -m pytest -q`. Everything is labelled SYNTHETIC: a software test, not evidence. |
-| `record --out data/live --hours N [--no-paper] [--serve --host H --port P] [--once]` | Forward recorder. Writes `logs/<game>.jsonl` (hash-chained, receipt-ordered). With the paper engine on (default) every decision is appended at decision time to `decisions/<game>.jsonl`, outcomes to `outcomes/<game>.jsonl` when a game ends, and measured compute time plus play-by-play lag to `timing.jsonl`. `--serve` runs the viewer and dashboard in the same process so taps land in the same log. |
+| `record --out data/live --hours N [--no-paper] [--serve --host H --port P] [--once]` | Forward recorder. Writes `logs/<game>.jsonl` (hash-chained, receipt-ordered). With the paper engine on (default) every decision is appended at decision time to `decisions/<game>.jsonl`, outcomes to `outcomes/<game>.jsonl` when a game ends, and measured compute time plus play-by-play lag to `timing.jsonl`. `--serve` runs the viewer and dashboard in the same process so taps land in the same log. `--hours N` stops after N hours (default 6); `--hours 0` runs until you stop it. |
 | `replay --log PATH` or `--event KXNBAGAME-...` `[--out DIR] [--serve]` | Replays one game with the frozen policies and writes `decisions.jsonl`, `outcomes.jsonl`, `ledger.jsonl`, `summary.json` (default `out/replay/<game>`). `--event` builds the backfill log from `data/raw/kalshi` if needed. `--serve` opens the timeline. |
 | `evaluate [--rerun-dev]` | Prints the stored results in `experiments/001/results/` and re-renders `docs/SCORECARD.md`. `--rerun-dev` re-runs the development stages. Sealed stages are never re-run here (see below). |
 | `serve [--demo \| --log PATH ... \| --live-dir data/live] [--host H] [--port P]` | Viewer and paper dashboard. No arguments: the synthetic demo game. |
@@ -122,8 +122,16 @@ Practice mode shows the score and clock; practice taps are never counted. After 
 Simple:
 
 ```bash
-caffeinate -i python -m runmon record --out data/live --hours 24 --serve --host 0.0.0.0
+caffeinate -i python -m runmon record --out data/live --hours 0 --serve --host 0.0.0.0
 ```
+
+Use `--hours 0` to keep recording until you stop it: with no games due it just sleeps and looks for new games every
+10 minutes (a handful of requests), so it picks up each new game day without a restart. To stop it, run `kill <pid>`
+(the pid is printed when it starts; Ctrl-C works in the terminal). It finishes the current write, saves and closes the
+logs, shuts the web page down and exits within about 10 seconds. A second signal forces it to quit at once. The same
+clean stop happens when `--hours` runs out. `http://<mac-ip>:8765/api/health` says whether the recorder is alive,
+when it last got data and which games it is recording; if the recording loop ever ends while a page is still open, the
+tap screen and dashboard show a red RECORDER STOPPED banner.
 
 Recording a game takes about 1.4 requests per second; the default budget is 4 per second (`--rate`). Restarting
 mid-game is safe: the log is appended, a gap is recorded, the engine rebuilds from the log and decisions already on

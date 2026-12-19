@@ -83,3 +83,23 @@ function evidenceList(ev) {
 function reasonParagraphs(d) {
   return (d.reason_text || []).slice(1).map((t) => `<p>${esc(t)}</p>`).join("");
 }
+
+/* Visible warning when the recording loop has ended but this page is still being served (see /api/health). */
+(function watchRecorder() {
+  let bar = null;
+  async function check() {
+    try {
+      const h = await api("/api/health");
+      if (h && h.loop_ended) {
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.id = "recorder-stopped";
+          bar.className = "banner synthetic";
+          document.body.insertBefore(bar, document.body.firstChild);
+        }
+        bar.textContent = "RECORDER STOPPED: nothing is being recorded now" + (h.end_reason ? " (" + h.end_reason + ")" : "") + ". Taps will not be saved.";
+      } else if (bar) { bar.remove(); bar = null; }
+    } catch (e) { /* server unreachable or no health endpoint: leave the page as it is */ }
+  }
+  document.addEventListener("DOMContentLoaded", () => { check(); setInterval(check, 5000); });
+})();

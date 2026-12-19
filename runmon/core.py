@@ -166,6 +166,13 @@ class EventLog:
         return rec
 
     def close(self) -> None:
+        if self._f.closed:
+            return
+        try:
+            self._f.flush()
+            os.fsync(self._f.fileno())
+        except OSError:
+            pass
         self._f.close()
 
     def __enter__(self) -> "EventLog":

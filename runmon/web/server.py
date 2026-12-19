@@ -180,6 +180,12 @@ def make_server(provider, host: str = "127.0.0.1", port: int = 8765, quiet: bool
                 return self._static(PAGES[path])
             if path.startswith("/static/"):
                 return self._static(path[len("/static/"):])
+            if path == "/api/health":
+                def h():
+                    fn = getattr(provider, "health", None)
+                    return fn() if fn else {"recorder_alive": None, "loop_ended": False, "last_poll_s": None,
+                                            "games_recording": [], "note": "this provider has no recorder"}
+                return self._dispatch(h)
             if path == "/api/games":
                 return self._dispatch(provider.games)
             if path == "/api/state":

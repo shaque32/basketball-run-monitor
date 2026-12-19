@@ -767,6 +767,9 @@ class LiveProvider(_Practice):
             return any(t["tap_id"] == tap_id for t in self.runner.track(game_id).taps)
 
     # ------------------------------------------------------------------ provider API
+    def health(self) -> dict:
+        return self.runner.health()
+
     def games(self) -> list[dict]:
         return self.runner.games_info()
 

@@ -59,6 +59,10 @@ class LiveRunner:
         self.seen: dict[str, set[str]] = {}
         self.errors = 0
         self._closing = False
+        self.stop_event = threading.Event()  # set by stop(); wakes the loop's sleep at once
+        self.started_s: float | None = None
+        self.ended = False  # True once run() has returned (after close and finalize)
+        self.end_reason: str | None = None
         self.dec_dir = os.path.join(out_dir, "decisions")
         self.out_dir_outcomes = os.path.join(out_dir, "outcomes")
         self.timing_path = os.path.join(out_dir, "timing.jsonl")
@@ -235,21 +239,48 @@ class LiveRunner:
 
     def stop(self) -> None:
         self.recorder.stop_requested = True
+        self.stop_event.set()
 
     def run(self, hours: float | None = None, once: bool = False) -> None:
+        """Run until stopped. `hours` None (or 0 or less) means until stop() is called. Discovery is scheduled by the
+        recorder (every `discovery_every` seconds, forever), so with no games due this loop makes one cheap
+        wake-up a second at most and no requests between discoveries."""
+        if hours is not None and hours <= 0:
+            hours = None
+        self.started_s = self.clock.time()
         t_end = self.clock.time() + hours * 3600 if hours is not None else None
+        reason = "stopped"
         try:
             while not self.recorder.stop_requested:
                 self.step()
                 now = self.clock.time()
-                if once or (t_end is not None and now >= t_end):
+                if once:
+                    reason = "once"
+                    break
+                if t_end is not None and now >= t_end:
+                    reason = "hours limit reached"
                     break
                 wait = max(0.05, min(1.0, self.recorder.next_wakeup(now) - now))
                 if t_end is not None:
                     wait = min(wait, max(0.0, t_end - now))
-                time.sleep(wait)
+                self.stop_event.wait(wait)
         finally:
-            self.close()
+            try:
+                self.close()
+            finally:
+                self.end_reason = reason
+                self.ended = True
+
+    def health(self) -> dict:
+        with self.lock:
+            now = self.clock.time()
+            ok = self.recorder.last_ok_s
+            recording = sorted(gid for gid, g in self.recorder.games.items() if g.state == "active")
+            return {"recorder_alive": not self.ended, "loop_ended": self.ended, "end_reason": self.end_reason,
+                    "started_s": self.started_s, "now_s": now, "last_poll_s": ok,
+                    "last_poll_age_s": None if ok is None else round(max(0.0, now - ok), 3),
+                    "games_recording": recording, "n_games_known": len(self.recorder.games),
+                    "errors": self.errors}
 
     def close(self) -> None:
         self._closing = True
