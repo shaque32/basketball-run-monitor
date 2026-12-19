@@ -117,13 +117,15 @@ benchmark makes it easier, not harder, for a read to show a gain.
 
 Hand check of 30 rendered frames per state (`out/exp004/frames/`, not committed; contact sheets viewed):
 
-- R1: 30 of 30 satisfy the definition (measured on the same frames: depth 3 to 14 ft, 21.5 to 24 ft to the side,
-  ball 6 to 21 ft off the mid-line on the opposite side, nearest defender 9 to 19 ft). **Concept note:** the
+- R1: 30 of 30 satisfy the definition (measured on the same frames: depth 4 to 14 ft, 22 to 24 ft to the side,
+  ball 8 to 21 ft off the mid-line on the opposite side, nearest defender 9 to 19 ft). **Concept note:** the
   pictures are ordinary help defence. A weak-side defender sagging to the lane is 10 to 15 ft from the corner as a
   matter of routine, which is why the state occurs in 59% of half-court possessions. The definition is met; whether
   it captures what the owner means by "conceding" the corner is a separate question (see the summary).
 - R2: 30 of 30 handler frames show the ball with the ringed offensive player (ball 0.3 to 2.9 ft away, below 8 ft).
-  The ranking picks each team's two point guards in 28 of 30 teams by inspection (Cleveland: Williams and James).
+  The ranking, read team by team at the end of EXPLORE, names each team's two main ball handlers, almost always
+  its point guards (Cleveland: Williams and James; Miami still lists Chalmers after his trade, so a ranking can go
+  stale when a roster changes).
 - R3: the tracked shot distance is within 3 ft of the logged distance for 85% of 50,483 attempts with both
   (95% within 5 ft, correlation 0.91); 98% of threes are placed beyond 21 ft. A first version (63% within 3 ft)
   was fixed on EXPLORE by anchoring on the ball reaching the rim.
@@ -136,3 +138,42 @@ Primary horizon is eight possessions. For each read the frozen variant is the al
 EXPLORE slope in the hypothesised direction relative to its bootstrap standard deviation; if no variant has a
 positive slope the brief's default is frozen (R1: 8 ft, 1.0 s, 10 possessions; R3: 10 possessions). R2 has one
 definition. Every look is written to `exploration_log.md` with the number of flags expected from noise.
+
+## Stage 2: exploration and freeze (committed before any CONFIRM label, running score or final score was read)
+
+Exploration is in `exploration_log.md`: 60 recorded looks plus 3 rehearsal looks on EXPLORE (346 games, 47 days,
+35,228 decisions), **none flagged; about 3 flags are expected from noise**. No read forecasts the next-eight
+margin on EXPLORE, at any allowed threshold or at any horizon.
+
+Frozen by the rule stated in stage 1 (`config.yaml`, `tables.json`):
+
+| Test | Frozen definition | Statistic | Hypothesised direction | EXPLORE value |
+|---|---|---|---|---|
+| R1 | Corner event at 6 ft and 0.5 s; share over the opponent's last 10 half-court possessions; away share minus home share, divided by the EXPLORE standard deviation 0.2396 | context-adjusted slope per SD | positive | +0.030 [-0.050, +0.104] |
+| R2 | Neither of the top two front-court ball handlers from earlier games on the floor; away flag minus home flag | flagged minus unflagged | positive | +0.078 [-0.084, +0.252] |
+| R3 | Trailing by 5+ with the looks difference over 10 half-court possessions at or above +0.0789 points per shot; home flag minus away flag | flagged minus unflagged | positive | +0.105 [-0.090, +0.313] |
+
+Exactly three primary tests, all on the eight-possession label at defensive rebounds and turnovers in CONFIRM
+(2015-12-14 to 2016-01-23, 284 usable games, 38 game days).
+
+- Slope: least squares of the label on the context columns plus the read, fitted on CONFIRM, with 10,000
+  game-day block resamples (model refitted in each). Bounds are one-sided at level 1 - 0.025/3 = 0.99167.
+- Gain: ridge(context + read) against ridge(context), both fitted on all of EXPLORE, squared error on CONFIRM,
+  relative gain with the same resampling.
+- **Supported**: slope at least 0.10 points per eight possessions, lower bound above zero, relative gain at least
+  0.2%. **Unsupported**: slope at or below zero, or upper bound below 0.10. Otherwise **inconclusive**.
+- Secondary and descriptive only: horizons 2, 4, 16 and rest of quarter; the same three tests on the 186 CONFIRM
+  games that pass the strict 10% rule; persistence of each state.
+- One run. `python -m runmon.exp004 confirm` checks `access_log.jsonl`, writes its line, and only then builds
+  CONFIRM labels. A second run is refused.
+
+Power, stated before the run. On EXPLORE the bootstrap standard deviations of the three statistics are 0.04 (R1),
+0.09 (R2) and 0.10 (R3). CONFIRM has 82% as many games, so about 0.045, 0.10 and 0.11. At the corrected level
+(2.39 standard deviations) "supported" needs a slope of about 0.11 for R1, 0.24 for R2 and 0.27 for R3, and
+"unsupported" by the upper bound needs a slope below about -0.01, -0.14 and -0.17. The design can settle R1. For R2
+and R3 it can only detect effects two to three times the hurdle, so "inconclusive" is the likeliest word for a
+small true effect, and a point estimate at or below zero is the only realistic route to "unsupported".
+
+Changes to the code between the stage 1 commit and this freeze: shot cells distrust a release frame that
+contradicts the logged distance by more than 5 ft (made before any label was read); a stricter R1 look (3 s) was
+added for exploration only; the confirm run also reports the strict-game subset.

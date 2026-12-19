@@ -1,12 +1,15 @@
-# Experiment 004 working configuration (NOT yet frozen: thresholds below marked "candidates" are chosen on EXPLORE).
+# Experiment 004: frozen configuration. Written and committed after the exploration on games dated 2015-10-27 to
+# 2015-12-13 and BEFORE any label, running score or final score of a game dated 2015-12-14 or later was read.
+# Changing a value means a new experiment id. The confirm run records the hash of this file in access_log.jsonl.
 experiment_id: "004"
-frozen_flag: false
+frozen_flag: true
+frozen_on: "2026-12-19"
 blocks:
   explore: ["2015-10-27", "2015-12-13"]
   confirm: ["2015-12-14", "2016-01-23"]
-table_fit_before: "2015-11-20"
+table_fit_before: "2015-11-20"                      # expected-points table (tables.json) uses usable games before this date
 gate: {max_misaligned_share: 0.10, max_missing_share: 0.40, min_possessions: 150, min_periods: 4, min_usable_games: 500}
-states: {min_available: 5, stale_factor: 3}     # lookback of 10 (or 5) half-court possessions, usable after 5, all inside the team's last 30 (15)
+states: {min_available: 5, stale_factor: 3}         # window of 10 half-court possessions, usable after 5, all inside the team's last 30
 r2: {min_earlier_games: 5, top_n: 2, min_floor_min: 60, handler_max_dist_ft: 3.0, handler_max_ball_height_ft: 8.0}
 r3: {trail: 5, top_quantile: 0.8, min_shots: 3, shrink_n: 50}
 context:
@@ -21,3 +24,18 @@ explore_folds:
   - ["2015-11-20", "2015-12-01"]
   - ["2015-12-02", "2015-12-13"]
 hurdles: {min_slope: 0.10, min_rel_gain: 0.002, alpha_one_sided: 0.025, n_primary: 3}
+label: {decisions: "possession ends in a defensive rebound or a turnover", horizon_possessions: 8, kind: "label C: home minus away points over the next eight possessions, none begun"}
+frozen:                                             # exactly three primary tests
+  r1:                                               # weak-side corner conceded: away share minus home share, per explore SD
+    defender_ft: 6
+    seconds: 0.5
+    lookback: 10
+    scale_sd: 0.2396137134150848
+    direction: "positive slope: the team that concedes less does better"
+  r2:                                               # no creator on the floor: away flag minus home flag
+    direction: "positive coefficient: the team without a creator does worse"
+  r3:                                               # better looks while trailing by 5+: home flag minus away flag
+    lookback: 10
+    thresholds: {10: 0.078850000000001, 5: 0.10442799999999991}
+    direction: "positive coefficient: the flagged trailing team does better"
+exploration: {looks: 60, flagged: 0, expected_noise_flags: 3.0}

@@ -241,6 +241,7 @@ def shot_xp(sh: pd.DataFrame, table: dict) -> np.ndarray:
 # ------------------------------------------------------------------------------------------------ states
 HORIZONS = (2, 4, 8, 16)
 R1_VARIANTS = [(ft, s, L) for ft in (8, 6) for s in (1.0, 0.5) for L in (10, 5)]
+R1_EXTRA = [(8, 3.0, 10)]            # a stricter look outside the allowed variants: explored, never frozen
 R3_VARIANTS = [10, 5]
 
 
@@ -260,7 +261,7 @@ def game_states(gid: str, cfg: dict, crea: dict, table: dict | None, with_points
     stale = cfg["states"]["stale_factor"]
     npos = {True: np.cumsum(team_home), False: np.cumsum(~team_home)}
     # ---- R1: share of a team's half-court possessions in which the weak-side corner was left open
-    for ft, s, L in R1_VARIANTS:
+    for ft, s, L in R1_VARIANTS + R1_EXTRA:
         ev = (p[f"run{ft}_s"].to_numpy(float) >= s)
         col = {True: np.full(n, np.nan), False: np.full(n, np.nan)}     # keyed by OFFENCE is home
         for off_home in (True, False):
@@ -274,7 +275,7 @@ def game_states(gid: str, cfg: dict, crea: dict, table: dict | None, with_points
             need = min(L, cfg["states"]["min_available"])
             fresh = (npos[off_home] - npos[off_home][sel[np.minimum(lo, len(sel) - 1)]]) < stale * L
             col[off_home] = np.where((k - lo >= need) & fresh, share, np.nan)
-        tag = f"{ft}_{str(s).replace('.', '')}_{L}"
+        tag = r1_tag((ft, s, L))
         out[f"r1c_home_{tag}"] = col[False]          # conceded BY home = measured on the away offence
         out[f"r1c_away_{tag}"] = col[True]
         out[f"r1_{tag}"] = col[True] - col[False]    # positive favours home: away concedes more
@@ -707,6 +708,24 @@ def prevalence(cfg: dict) -> dict:
     return out
 
 
+def r1_event_dependence(cfg: dict, block: str = "explore") -> dict:
+    """Does the open-corner event repeat? Chance of the event in a defence's next half-court possession after a
+    possession with and without it, within games. No outcome involved."""
+    games = pd.read_csv(os.path.join(DERIVED, "games.csv"), dtype={"gameid": str})
+    out = {}
+    for ft, sec in ((8, 1.0), (6, 0.5)):
+        a = np.zeros((2, 2))
+        for gid in games[games.usable & (games.block == block)].gameid:
+            p = load_open(gid)["poss"]
+            p = p[p.halfcourt & p.aligned]
+            for _, g in p.groupby("team"):
+                e = (g[f"run{ft}_s"].to_numpy() >= sec).astype(int)
+                np.add.at(a, (e[:-1], e[1:]), 1)
+        out[f"{ft}_{sec}"] = dict(after_event=float(a[1, 1] / a[1].sum()), after_no_event=float(a[0, 1] / a[0].sum()),
+                                  pairs=int(a.sum()))
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ exploration
 def explore_folds(cfg: dict) -> list:
     return [tuple(f) for f in cfg["explore_folds"]]
@@ -722,6 +741,7 @@ def explore(cfg: dict, n_boot: int = 4000) -> dict:
     folds = explore_folds(cfg)
     alpha = cfg["context"]["ridge_alpha"]
     cands = [("R1", f"r1_{r1_tag(v)}", float(d[f"r1_{r1_tag(v)}"].std())) for v in R1_VARIANTS]
+    cands += [("R1x", f"r1_{r1_tag(v)}", float(d[f"r1_{r1_tag(v)}"].std())) for v in R1_EXTRA]
     cands += [("R2", "r2", 1.0)] + [("R3", f"r3_{L}", 1.0) for L in R3_VARIANTS]
     looks = []
     for read, col, scale in cands:
@@ -753,7 +773,7 @@ def explore(cfg: dict, n_boot: int = 4000) -> dict:
                decisions_with_label=int(len(dd)), y8_sd=float(dd.y8.std()),
                context_r2_in_sample=float(1 - ((dd.y8 - Xc @ b) ** 2).sum() / ((dd.y8 - dd.y8.mean()) ** 2).sum()),
                r3_thresholds={str(k): v for k, v in thr.items()}, r1_top_fifth_cut=q80,
-               looks=looks, n_looks=len(looks), n_flagged=int(sum(k["flag"] for k in looks)),
+               r1_event_dependence=r1_event_dependence(cfg), looks=looks, n_looks=len(looks), n_flagged=int(sum(k["flag"] for k in looks)),
                expected_noise_flags=0.05 * len(looks), persistence=pers)
     with open(os.path.join(EXP_DIR, "results", "explore.json"), "w") as f:
         json.dump(out, f, indent=1)
@@ -815,6 +835,9 @@ def confirm(cfg: dict, n_boot: int = 10000) -> dict:
     train = add_r3(decisions(cfg, "explore", with_labels=True, table=table), cfg, thr)
     test = add_r3(decisions(cfg, "confirm", with_labels=True, _confirm_token=h, table=table), cfg, thr)
     res = evaluate(train, test, cfg, n_boot=n_boot)
+    games = pd.read_csv(os.path.join(DERIVED, "games.csv"), dtype={"gameid": str})
+    strict = set(games[games.strict_usable].gameid)
+    res_strict = evaluate(train, test[test.gameid.isin(strict)], cfg, n_boot=n_boot)
     d = test[test.is_decision]
     pers = dict(r2_home=persistence(test, "r2f_home"),
                 r3_home=persistence(test, f"r3f_home_{cfg['frozen']['r3']['lookback']}"))
@@ -822,7 +845,9 @@ def confirm(cfg: dict, n_boot: int = 10000) -> dict:
                block=cfg["blocks"]["confirm"], games=int(test.gameid.nunique()), days=int(test.day.nunique()),
                possessions=int(len(test)), decisions=int(len(d)), decisions_with_label=int(np.isfinite(d.y8).sum()),
                y8_sd=float(d.y8.std()), train_games=int(train.gameid.nunique()),
-               train_decisions=int(train.is_decision.sum()), tests=res, persistence_confirm=pers)
+               train_decisions=int(train.is_decision.sum()), tests=res,
+               strict_games_descriptive=dict(games=int(test[test.gameid.isin(strict)].gameid.nunique()), tests=res_strict),
+               persistence_confirm=pers)
     with open(os.path.join(EXP_DIR, "results", "confirm.json"), "w") as f:
         json.dump(out, f, indent=1)
     return out
