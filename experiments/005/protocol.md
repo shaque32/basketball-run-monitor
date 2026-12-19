@@ -1,0 +1,215 @@
+# Experiment 005 protocol
+
+Experiment 004 left one read with evidence: "no shot creator on the floor" (R2), +0.23 points per eight possessions
+[0.06, 0.42] on 284 tracking games of 2015-16, inconclusive. A reviewer then found, on 004's explore block, that the
+effect looks like "the team's best players are sitting" (top two by minutes off: +0.28 [0.11, 0.45]; creators off
+while a minutes leader stays on: +0.004) and that a non-handler placebo works about as well. This experiment settles
+which it is on many seasons of public play-by-play line-ups (Part 1) and then asks whether the Kalshi price already
+carries it (Part 2, descriptive only).
+
+This file is written in stages, each committed before the next begins: (1) data, build, definitions, the selection
+rule and the hurdles, before any explore label is read; (2) exploration and the freeze (config hash), before any
+CONFIRM label is built; (3) the confirm result; (4) the market study.
+
+## Stage 1 (committed before any EXPLORE or CONFIRM label was built)
+
+### Data source (orchestrator decision; OPEN ITEM flagged to the owner)
+
+| Item | Source | Status |
+|---|---|---|
+| Play-by-play, seasons 2006 to 2027 by end year | `sportsdataverse/sportsdataverse-data` GitHub release files `espn_nba_pbp/play_by_play_<YYYY>.parquet` | Repository labelled CC BY 4.0; the upstream is ESPN; play order partly rebuilt by the release from another feed |
+| Box scores, same seasons | `espn_nba_player_boxscores/player_box_<YYYY>.parquet` | as above |
+
+Downloaded by plain HTTPS from the release URLs into the git-ignored `data/raw/espn_sdv/` (44 files, 529 MB). Never
+committed or redistributed. Treated as untrusted data: read with pyarrow, nothing executed. No NBA.com endpoint, no
+ESPN API and no Kalshi API was called. **The owner should confirm that using this source for research is acceptable;
+the licence label of a community copy of ESPN data does not settle ESPN's own terms.**
+
+Only ESPN-native columns are used: sequence number, type id and text, play text, period, clock, scoring flag, score
+value, team id, athlete ids, home and away team ids, pregame home spread. The release's own derived columns (rebuilt
+scores, play order, possession numbers, garbage-time flags) are not used.
+
+### Adapter (`runmon/lineups/espn.py`)
+
+- **Play order (departure from the brief).** The brief said to sort by ESPN's sequence number. ESPN's sequence number
+  is insertion order: a late-entered substitution or put-back can sit several plays after its game time (2019,
+  label-free check: up to 9 clock reversals per game). Plays are sorted by period, then ESPN's game clock counting
+  down, then ESPN's sequence number within one clock reading, so every tie keeps ESPN's order. With sequence order
+  alone the line-up gate failed in about half of 2019 games; with clock order the failures fell to the figures below.
+- **Points** are rebuilt from ESPN's scoring flag (made free throw 1, made field goal its score value, or 3 when the
+  text says "three point"), because ESPN's free-throw score value is 0 in some seasons and the release's score
+  columns are partly rebuilt. A game **reconciles** when these points equal both teams' box-score finals.
+- Event mapping to the project's reducer (`runmon/possession.py`, unchanged): shooting plays are field goals or free
+  throws; "Free Throw - Technical" is preceded by a synthetic technical foul by the other team (the engine's rule);
+  flagrant 1/2 and clear-path fouls keep the ball; offensive fouls and charges mark the trip and the separate
+  "Offensive Foul Turnover" ends it; every type with "Turnover" or "Traveling" is a turnover ("No Turnover"
+  excepted).
+
+### Line-up rebuild (`runmon/lineups/rebuild.py`, `build.py`)
+
+- Period 1 starts with the box-score starters. A later period's five are the players who act, or are substituted out,
+  before being substituted in during that period, filled from the previous period's final five. Technical fouls and
+  ejections do not count as acting.
+- Substitutions name the entering player first. ESPN sometimes splits one substitution into two plays with one name
+  blank ("A enters the game for " and " enters the game for B"); in the second, athlete 1 is the LEAVING player.
+- Repairs, chosen without box minutes (box minutes are the gate): a player who acts while not in the rebuilt five,
+  and is not substituted in or out at that same clock reading, entered at an unrecorded substitution; it is inserted
+  at his team's last recorded substitution before the play (period start if none), and the teammate who leaves is
+  the one next mentioned being substituted in, else never mentioned again in the period, else mentioned latest. A
+  full substitution whose leaving player was not on the floor removes a teammate by the same rule. A repair is kept
+  only if it lowers the game's count of such problems (at most 12 tries per game).
+- Box data fixes: a player listed twice under two ids keeps the id the play-by-play uses; a play-by-play id missing
+  from the box is mapped when its team has exactly one such id and exactly one box player with minutes who never
+  appears in the play-by-play.
+- The five at a decision leave out every substitution at the decision play's own clock reading (those happen at the
+  same dead ball and may come after it). This can make a flag one dead ball late; it cannot leak.
+- **Gate**: a game is dropped if any player's rebuilt minutes differ from the box by more than 1.5. Stop and report if
+  the overall drop rate exceeds 5%.
+
+Gate results (`results/quality.json`, label-free; reconciliation shown for explore seasons and 2027):
+
+| Season | Block | Games | Gate drop | Drop rate | Players within 1 min | Reconcile | Usable |
+|---|---|---|---|---|---|---|---|
+| 2006 | explore | 1,203 | 218 | 18.1% | 97.5% | 77.1% | 785 |
+| 2007 | explore | 1,212 | 59 | 4.9% | 99.4% | 98.8% | 1,146 |
+| 2008 | explore | 1,217 | 30 | 2.5% | 99.7% | 98.7% | 1,176 |
+| 2009 | explore | 1,228 | 9 | 0.7% | 99.9% | 100% | 1,219 |
+| 2010 | explore | 1,225 | 6 | 0.5% | 100% | 99.9% | 1,218 |
+| 2011 | explore | 1,226 | 8 | 0.7% | 99.9% | 99.2% | 1,210 |
+| 2012 | explore | 990 | 19 | 1.9% | 99.7% | 99.3% | 968 |
+| 2013 | explore | 1,222 | 106 | 8.7% | 99.0% | 67.8% | 779 |
+| 2014 | explore | 1,225 | 7 | 0.6% | 100% | 98.6% | 1,202 |
+| 2015 | explore | 1,227 | 6 | 0.5% | 100% | 97.2% | 1,188 |
+| 2017 | explore | 1,230 | 9 | 0.7% | 99.9% | 97.8% | 1,196 |
+| 2018 | explore | 1,227 | 53 | 4.3% | 99.5% | 98.8% | 1,162 |
+| 2019 | explore | 1,231 | 56 | 4.5% | 99.6% | 99.6% | 1,171 |
+| 2022 | confirm | 1,231 | 2 | 0.2% | 100% | (confirm run) | |
+| 2023 | confirm | 1,231 | 25 | 2.0% | 99.6% | (confirm run) | |
+| 2024 | confirm | 1,232 | 3 | 0.2% | 100% | (confirm run) | |
+| 2025 | confirm | 1,234 | 10 | 0.8% | 99.8% | (confirm run) | |
+| 2026 | confirm | 1,234 | 19 | 1.5% | 99.9% | (confirm run) | |
+| 2027 | market | 399 | 6 | 1.5% | 99.8% | 99.7% | 392 |
+
+Overall drop rate 2.96% (explore 3.74%, confirm 0.96%): **the gate passes**. 2006 and 2013 are weak seasons (18% and
+9% gate drops; 23% and 32% of games do not reconcile, because the release's play lists for those games are
+incomplete). They stay in EXPLORE as the brief defines it; the season-sign rule below counts them like any season.
+
+Two label-free looks at outcome-adjacent data were taken before this stage was committed, and are disclosed: (1) the
+reconciliation rate of rebuilt points against box finals was computed for every season including CONFIRM (game
+totals only: 99.4% to 99.8% for 2022-2026); (2) the sign of the pregame spread column was checked by correlating it
+with the final home margin per season (0.41 to 0.53 from 2013, the column is "home expected margin"). No window
+label, running score at a decision, or slope was computed for any season.
+
+### Splits
+
+EXPLORE seasons 2006-2015 and 2017-2019 (13 seasons). CONFIRM seasons 2022-2026, untouched: their possession points,
+final scores and on-court margins are written to sealed tables that `runmon.exp005._sealed` refuses to read without
+the token of the one logged confirm run (`access_log.jsonl`). Excluded: 2016 (seen in 004), 2020 and 2021 (bubble,
+empty arenas). Season 2027 is for Part 2 only. Regular season only.
+
+### Decisions and labels
+
+Decisions: every possession that ends in a defensive rebound or a turnover. Label C: home minus away points over the
+next 8 possessions (none has begun at such a decision); 16 as the secondary horizon. Windows run across period ends
+and need 8 (16) more possessions in the game. Excluded: garbage time, the absolute margin 20 or more in the fourth
+period or later.
+
+### Flags (each team, from that team's EARLIER games of the season only)
+
+A team needs at least 5 earlier games. A player is ranked if he has played at least 3 of them for the team (added here
+so that one or two games cannot rank a player) and averages at least 15 minutes in the games he played. A day's
+games enter the history only after the whole day is ranked. Code: `runmon/lineups/rankings.py`.
+
+| Flag | Team is flagged when |
+|---|---|
+| S "stars off" | neither of the team's top two by minutes per game is on the floor |
+| C "creators off" | neither of the top two by creator score, (assists + unassisted made field goals + turnovers) per 36 minutes, is on the floor |
+| C-pure | C, with at least one S player on |
+| Both | C and S |
+| S-only | S, with at least one creator on |
+| Placebo | neither of the top two by minutes per game among ranked players who are not top-two creators is on the floor |
+
+Each enters as away flag minus home flag (positive = home advantage). Unassisted made field goals are made field goals
+in the play-by-play with no assisting athlete.
+
+**Q (quality control).** For each player, on-court margin per 100 possessions in the team's earlier games (possessions
+that ended with him on the floor, from the rebuilt line-ups of usable games), shrunk to zero with a 1,000-possession
+prior: r = 100 x margin / (possessions + 1000). A five's Q is the sum of its five r minus 5 x the team's
+minutes-weighted mean r. Q = home Q minus away Q, divided by its EXPLORE standard deviation (frozen at stage 2).
+
+### Benchmark context
+
+Least squares / ridge (alpha 10) on: score margin, margin x share of regulation time left, who has the ball next, time
+left, 16 period-by-three-minute clock bins and an overtime flag, pregame strength (ESPN's pregame home spread where
+present, which is from 2013 on, with an availability flag; and Elo from earlier final scores of the same season, all
+teams starting at 1500, K 20, margin-of-victory multiplier, home advantage 100), recent scoring (margin over the last
+8 possessions). Home advantage is the intercept.
+
+### Exploration (EXPLORE seasons only)
+
+Every look goes to `exploration_log.md` with the number of flags expected from noise (5% of looks, a look is flagged
+when its two-sided 95% interval excludes zero). Planned battery: for each of the six flags, the context-adjusted
+slope on the 8-possession label without and with Q, the leave-one-season-out out-of-fold gain of ridge(context + Q +
+flag) over ridge(context + Q), the slope in each explore season (with Q), and the 16-possession slope with Q; Q alone;
+the three-way decomposition (C-pure, Both, S-only together, with Q). Slopes use whole game days resampled (4,000
+times; 10,000 at confirm).
+
+**Selection rule (stated before any explore label is read).** Candidates: S, C, C-pure, Both, S-only (the placebo
+cannot be carried). A candidate is eligible if its pooled explore slope with Q is positive and its per-season slope
+with Q is positive in at least 80% of explore seasons (11 of 13). The carried flag is the eligible candidate with the
+largest leave-one-season-out out-of-fold gain with Q in. If none is eligible, the candidate with the largest
+out-of-fold gain is carried and the protocol records that it failed the stability rule.
+
+### Confirm tests (one run, CONFIRM seasons 2022-2026)
+
+**Primary**: the carried flag's slope on the 8-possession label with context and Q, least squares fitted on CONFIRM,
+10,000 game-day block resamples (model refitted in each), one-sided at **0.005** (bounds at the 0.5% and 99.5%
+quantiles).
+
+Error budget, said plainly: experiment 003's budget table allotted one-sided 0.025 to the 002 confirmation, 0.02 to
+003 and held 0.005 for one later distilled or vision candidate. Experiment 004 then ran three primary tests at 0.025
+in total, which that table did not anticipate. This experiment spends the 0.005 reserve. **The project-wide
+familywise error level is therefore above 0.05 (0.025 + 0.02 + 0.025 + 0.005 = 0.075 if 003 completes)**; each
+experiment controls its own level, the project as a whole does not.
+
+Hurdles, decided now:
+
+- **Supported**: slope at least 0.10 points per eight possessions; lower bound (0.005 level) above zero; out-of-fold
+  gain of ridge(context + Q + flag) over ridge(context + Q), both fitted on all EXPLORE seasons and scored on
+  CONFIRM, positive with its lower bound (same level, same resampling) above zero; correct sign in at least 4 of the 5
+  confirm seasons.
+- **Unsupported**: estimate at or below zero, or upper bound below 0.10.
+- Otherwise **inconclusive**.
+
+Why the gain hurdle is "positive" and not experiment 004's 0.2%: the gain from one binary flag is about slope^2 x
+var(flag) / var(label). A flag on for one team at about one third of decisions has var about 1/3; the label variance
+is about 11.6 (SD 3.4). A 0.2% gain needs slope^2 = 0.002 x 11.6 x 3 = 0.070, a slope near 0.26 points, two and a
+half times the 0.10 slope hurdle. Requiring 0.2% would make the slope hurdle irrelevant.
+
+Secondary and descriptive on CONFIRM (two-sided 95% intervals): the other five flags with Q; the decomposition and
+its word; the placebo; 16 possessions; slope by season; persistence of the carried state in possessions and seconds.
+Decomposition word: **"creator"** if C-pure's lower 95% bound in the joint model (C-pure, Both, S-only, Q, context)
+is above zero; **"stars-only"** if not and S-only's lower bound is above zero; **"neither"** otherwise.
+
+### Part 2 plan (market, season 2027, information test, not a profit claim)
+
+Stated before any price is read. Games 2026-10-20 to 2026-11-30 only (EXPLORE of the market data); no price or label of
+a later game is read in this experiment, and season 2027 line-ups are built only for games up to 2026-11-30.
+
+- Join ESPN 2027 games to the Kalshi games on disk by date and team codes. Map each ESPN substitution to wall time
+  with the Kalshi play stream of the same game: the wall clock of the last Kalshi play in the same period at the same
+  game-clock reading, else the first play after that game time. Alignment error: for scoring plays in both feeds
+  (same period and same running score after the play), the difference in game clock; and the gap in wall time
+  between the Kalshi plays that bracket each substitution.
+- Stints of the carried flag for one team: from the substitution that turns it on to the one that turns it off (or
+  the period end). Kept: periods 1 to 4, absolute margin at most 20 at onset, home mid at onset+5 s between 10 and 90
+  cents. Excluded: team-games where a flagged (ranked) player never plays.
+- (a) points during the stint, stint team minus opponent, against the frozen 003 context forecast (per 8 possessions
+  at the first decision of the stint, scaled to the stint's possessions); (b) change of the one-minute candle mid
+  (first close at or after the time) from onset+5 s to stint end and to onset+600 s, signed to the stint team, with
+  game-day block bootstrap; (c) expected unpriced drift D = estimated point loss x cents per point from
+  `experiments/003/hurdles.json` (cell by quarter and price band), and whether the data can tell "priced" (drift near
+  0) from "unpriced" (drift near -D); (d) price change from 60 s before to 60 s after onset; (e) drift by surprise
+  (1 minus the share of the team's previous 10 games with the flag on at the same game minute) and for foul-trouble
+  exits (leaving flagged player with 2+ fouls in Q1, 3+ in Q2, 4+ in Q3, 5+ in Q4); (f) the effect in cents against
+  the taker round trip and the hold-to-settlement break-even. All descriptive, logged in the ledger.
