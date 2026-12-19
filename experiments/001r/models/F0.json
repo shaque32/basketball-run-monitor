@@ -1,0 +1,7 @@
+{
+ "kind": "prior",
+ "model_id": "F0_prior",
+ "sd": 3.5104102453697994,
+ "edge_per_logit": 0.30398595186933114,
+ "min_poss": 8
+}
