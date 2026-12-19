@@ -13,6 +13,7 @@ dependencies = []          # the core (demo, replay, serve, record) is standard 
 [project.optional-dependencies]
 research = ["numpy", "pandas", "scikit-learn", "pyarrow", "pyyaml", "scipy"]
 ws = ["websockets", "cryptography"]
+tracking = ["py7zr", "matplotlib"]   # experiment 004 only: read SportVU archives, render check frames
 test = ["pytest"]
 
 [project.scripts]

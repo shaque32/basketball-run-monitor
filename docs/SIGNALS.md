@@ -228,3 +228,19 @@ still the only instrument that can test them.
 ## What the human tap must capture
 
 The feed cannot see Reads 1 and 2 and sees Read 3 only as shot type. To test the intuition the tap record needs, for every call: the side, the receipt time, the reason tag (one of the three reads or "other") entered after the direction is locked, the score and last play shown, whether the market was visible, and calls at random prompts (including "no read") as the baseline. A read is supported only if tagged calls beat the same viewer's prompted calls on the next-eight margin measured from the first possession that starts after the tap.
+
+## The three reads measured from player tracking (experiment 004, 2015-16 SportVU, no market data)
+
+Full detail in `experiments/004/` (`protocol.md`, `exploration_log.md`, `results/summary.md`). Optical tracking is
+the ceiling for what a video detector could see. Outcome: next-eight margin (label C) at defensive rebounds and
+turnovers, adjusted for score, possession, clock, Elo, rest and bench time. Explore 346 games (63 looks, none
+flagged, about 3 expected from noise); confirm 284 games, 38 days, one run.
+
+| Read | Tracking definition (frozen) | Confirm slope, points per eight possessions | Gain over context | Verdict |
+| --- | --- | --- | --- | --- |
+| Read 1 | Share of the opponent's last 10 half-court possessions with a man in the weak-side corner 0.5 s or more and no defender within 6 ft; difference between teams, per SD | -0.003 [-0.098, +0.090] | -0.005% | Unsupported |
+| Read 2 | Neither of the team's top two front-court ball handlers from earlier games is on the floor | +0.231 [+0.064, +0.418] | +0.098% | Inconclusive (gain below the 0.2% hurdle) |
+| Read 3 | Trailing by 5+ with expected points per shot (zone by nearest defender) in the top fifth above the opponent's | +0.142 [-0.123, +0.394] | +0.018% | Inconclusive |
+
+Read 1 as a positional state is ordinary help defence (59% to 70% of half-court possessions) and is not a stable
+team trait. Read 2 needs line-ups, not vision. Read 3 lasts a median of two possessions.

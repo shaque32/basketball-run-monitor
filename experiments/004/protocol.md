@@ -177,3 +177,35 @@ small true effect, and a point estimate at or below zero is the only realistic r
 Changes to the code between the stage 1 commit and this freeze: shot cells distrust a release frame that
 contradicts the logged distance by more than 5 ft (made before any label was read); a stricter R1 look (3 s) was
 added for exploration only; the confirm run also reports the strict-game subset.
+
+## Stage 3: confirm result (one run, 2026-12-19, config hash `1b01be7bad2f3e4a`, `results/confirm.json`)
+
+CONFIRM: 284 games, 38 game days, 54,101 possessions, 27,913 decisions at defensive rebounds and turnovers, 26,828
+with a complete eight-possession label (standard deviation 3.32 points). Models for the gain were fitted on 346
+EXPLORE games (35,228 decisions). Bounds are one-sided at 0.99167.
+
+| Test | Slope (points per eight possessions) | Bounds | Relative gain over context | Counts | Verdict |
+|---|---|---|---|---|---|
+| R1 corner conceded, per SD | -0.003 | [-0.098, +0.090] | -0.005% [-0.058%, +0.046%] | 25,131 decisions, 284 games | **unsupported** (slope not above zero; upper bound below 0.10) |
+| R2 no creator, flagged minus unflagged | +0.231 | [+0.064, +0.418] | +0.098% [+0.014%, +0.181%] | 26,176 decisions; 12,986 team flags; one team flagged at 8,746 decisions in 260 games | **inconclusive** (slope and lower bound pass; the gain is below 0.2%) |
+| R3 better looks while behind, flagged minus unflagged | +0.142 | [-0.123, +0.394] | +0.018% [-0.033%, +0.070%] | 25,110 decisions; 2,949 flags in 243 games | **inconclusive** |
+
+Secondary, descriptive (two-sided 95% intervals): R1 is flat at every horizon (2: +0.012, 4: +0.006, 16: -0.021,
+quarter: -0.007). R2 grows with the horizon (2: +0.04 [0.00, 0.08]; 4: +0.10 [0.03, 0.18]; 16: +0.44 [0.18, 0.75];
+rest of quarter +0.43 [0.01, 0.83]). R3 is zero at 2 and 4 possessions and +0.39 [-0.00, +0.77] at 16.
+On the 186 CONFIRM games that pass the strict 10% rule: R1 +0.017 [-0.100, +0.135], R2 +0.250 [+0.050, +0.476]
+with gain +0.108%, R3 +0.041 [-0.398, +0.411]. The same picture.
+
+Incidents: none. The run completed at the first attempt; `access_log.jsonl` holds one line.
+
+After the run (nothing above was changed; `config.yaml` is byte-identical):
+
+- `adjusted_slope` now drops a bootstrap resample in which the read is constant instead of raising. This cannot
+  alter the confirm numbers, which ran without it.
+- A label-free split of the R2 flag was added (`results/r2_split_explore.json`): "neither creator played in the
+  game at all" accounts for 96 of 8,268 flagged team-decisions in EXPLORE and 1,615 of 13,598 in CONFIRM (12%), so
+  most of the CONFIRM flag is creators resting, not creators missing the game. With labels the split was run on
+  EXPLORE only (two more looks, neither flagged: absence +0.00 [-0.37, +0.35], bench stints +0.08 [-0.08, +0.26]).
+  No second read of CONFIRM labels was made.
+- The R2 flag is more common in CONFIRM (23% of team-decisions against 15%), because rankings from earlier games
+  go stale as rosters and injuries change.

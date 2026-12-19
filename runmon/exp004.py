@@ -473,7 +473,15 @@ def adjusted_slope(df: pd.DataFrame, ycol: str, col: str, scale: float = 1.0, n_
         w = rng.multinomial(len(days), np.full(len(days), 1.0 / len(days)), size=min(500, n_boot - lo)).astype(float)
         Ab = np.tensordot(w, A, axes=(1, 0)) + eps
         bb = w @ b
-        boots[lo:lo + len(w)] = np.linalg.solve(Ab, bb[:, :, None])[:, -1, 0]
+        try:
+            boots[lo:lo + len(w)] = np.linalg.solve(Ab, bb[:, :, None])[:, -1, 0]
+        except np.linalg.LinAlgError:       # a resample without a single flagged day (rare flags only): drop it
+            for j in range(len(w)):
+                try:
+                    boots[lo + j] = np.linalg.solve(Ab[j], bb[j])[-1]
+                except np.linalg.LinAlgError:
+                    boots[lo + j] = np.nan
+    boots = boots[np.isfinite(boots)]
     a = 1.0 - level
     return dict(n=int(len(d)), n_days=int(len(days)), n_games=int(d.gameid.nunique()), slope=point,
                 lo=float(np.quantile(boots, a)), hi=float(np.quantile(boots, 1 - a)),
@@ -880,3 +888,52 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# ------------------------------------------------------------------------------------------------ after the confirm run
+def r2_absent(cfg: dict) -> dict:
+    """{(gameid, 'home'|'away'): True when neither ranked creator set foot on the floor in that game}. Label-free.
+
+    Added after the confirm run to separate two things the R2 flag mixes: a creator who is out for the whole
+    game (known before tip-off) and a creator who is resting on the bench (the in-game read)."""
+    games = pd.read_csv(os.path.join(DERIVED, "games.csv"), dtype={"gameid": str})
+    games = games[games.block.notna()]
+    crea = creators(games, cfg)
+    out = {}
+    for r in games.itertuples():
+        pl = load_open(r.gameid)["players"]
+        played = set(pl[pl.floor_s > 0].player)
+        for side, tid in (("home", r.home_id), ("away", r.away_id)):
+            c = crea.get((r.gameid, tid))
+            out[(r.gameid, side)] = None if not c else not (set(c) & played)
+    return out
+
+
+def r2_split_explore(cfg: dict, n_boot: int = 4000) -> dict:
+    """EXPLORE only: the R2 coefficient split into whole-game absence and bench stints, and (label-free, both
+    blocks) how the flagged decisions divide between the two."""
+    ab = r2_absent(cfg)
+    df = pd.read_parquet(os.path.join(DERIVED, "decisions_explore.parquet"))
+    d = df[df.is_decision].copy()
+    for side in ("home", "away"):
+        a = d.gameid.map(lambda g: ab.get((g, side))).astype(float)
+        d[f"abs_{side}"] = np.where(d[f"r2f_{side}"].isna(), np.nan, a * (d[f"r2f_{side}"] == 1))
+        d[f"stint_{side}"] = np.where(d[f"r2f_{side}"].isna(), np.nan, (d[f"r2f_{side}"] == 1) * (1 - a))
+    d["r2_absent"] = d.abs_away - d.abs_home
+    d["r2_stint"] = d.stint_away - d.stint_home
+    out = dict(explore={k: {a: adjusted_slope(d, "y8", k, n_boot=n_boot).get(a)
+                            for a in ("n", "slope", "lo95", "hi95")} for k in ("r2_absent", "r2_stint")},
+               composition={})
+    out["composition"]["explore"] = dict(flagged_team_decisions=int((d.r2f_home == 1).sum() + (d.r2f_away == 1).sum()),
+                                         whole_game_absence=int((d.abs_home == 1).sum() + (d.abs_away == 1).sum()))
+    c = decisions(cfg, "confirm")                     # states only: no score, no label
+    c = c[c.is_decision]
+    tot = wg = 0
+    for side in ("home", "away"):
+        f = c[f"r2f_{side}"] == 1
+        a = c.gameid.map(lambda g: ab.get((g, side))).astype(float)
+        tot += int(f.sum()); wg += int((f & (a == 1)).sum())
+    out["composition"]["confirm"] = dict(flagged_team_decisions=tot, whole_game_absence=wg)
+    with open(os.path.join(EXP_DIR, "results", "r2_split_explore.json"), "w") as f:
+        json.dump(out, f, indent=1)
+    return out

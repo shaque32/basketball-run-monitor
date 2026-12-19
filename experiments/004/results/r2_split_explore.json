@@ -1,0 +1,26 @@
+{
+ "explore": {
+  "r2_absent": {
+   "n": 25343,
+   "slope": 0.0042174779092364004,
+   "lo95": -0.37274130443025943,
+   "hi95": 0.34622203357035325
+  },
+  "r2_stint": {
+   "n": 25343,
+   "slope": 0.07863874496913043,
+   "lo95": -0.08439739006385892,
+   "hi95": 0.25790017633201523
+  }
+ },
+ "composition": {
+  "explore": {
+   "flagged_team_decisions": 8268,
+   "whole_game_absence": 96
+  },
+  "confirm": {
+   "flagged_team_decisions": 13598,
+   "whole_game_absence": 1615
+  }
+ }
+}
