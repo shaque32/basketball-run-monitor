@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runmon"
+version = "0.1.0"
+description = "Read-only market data and local paper-trading research on NBA game-winner contracts. No orders are ever placed."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []          # the core (demo, replay, serve, record) is standard library only
+
+[project.optional-dependencies]
+research = ["numpy", "pandas", "scikit-learn", "pyarrow", "pyyaml", "scipy"]
+ws = ["websockets", "cryptography"]
+test = ["pytest"]
+
+[project.scripts]
+runmon = "runmon.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["runmon*"]
+
+[tool.setuptools.package-data]
+"runmon.web" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

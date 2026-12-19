@@ -1,0 +1,149 @@
+# runmon: basketball run monitor
+
+A research system that tests one intuition about how NBA games run: that a read of how the teams are playing
+forecasts the next eight possessions better than ordinary game context, and that enough of the price move is left
+on Kalshi game-winner contracts to matter after costs and delays. Prediction markets are the validation
+instrument, not a business.
+
+**What it is.** A read-only market-data recorder, a possession-level engine, frozen decision policies, a local paper
+broker, an evaluation library with pre-registered verdict rules, and a local web UI (tap screen, paper dashboard,
+synchronized timeline).
+
+**What it is not.**
+- It never places an order. There is no order code path: the only network client is a read-only allow-list, and the
+  "broker" is a local ledger that reads recorded liquidity.
+- It never claims live profit. Historical-price results are scenarios. Only the forward paper trial (001b), after its
+  minimum sample, could ever be called supported, and then only as paper evidence.
+- No data leaves your machine. `data/` is git-ignored and is private exchange data: do not share or redistribute it.
+
+Python 3.11+ (developed on 3.13). The demo, replay, serve and record commands use the standard library only.
+
+## Quick start (fresh checkout, no secrets, no network)
+
+```bash
+python -m runmon demo                      # 1. offline synthetic demo, then the test suite
+python -m runmon record --out data/live --hours 6   # 2. record authorized feeds with the paper engine (read-only)
+python -m runmon replay --event KXNBAGAME-26NOV01BKNIND --serve   # 3. replay one game (needs data/raw/kalshi)
+python -m runmon evaluate                  # 4. reproduce the frozen evaluation, rewrite docs/SCORECARD.md
+python -m runmon serve                     # 5. viewer + paper dashboard + timeline on the demo game
+```
+
+`make demo|test|record|replay|evaluate|serve` run the same commands. For a console script: `pip install -e .`
+(then `runmon demo`). Extras: `pip install -e .[research]` (numpy, pandas, scikit-learn, pyarrow, pyyaml, scipy:
+only the evaluation and dataset commands) and `.[ws]` (websockets, cryptography).
+
+| Command | What it does |
+| --- | --- |
+| `demo [--out out/demo] [--no-tests]` | Writes the synthetic demo log and replay outputs to `out/demo`, prints the report, then runs `python -m pytest -q`. Everything is labelled SYNTHETIC: a software test, not evidence. |
+| `record --out data/live --hours N [--no-paper] [--serve --host H --port P] [--once]` | Forward recorder. Writes `logs/<game>.jsonl` (hash-chained, receipt-ordered). With the paper engine on (default) every decision is appended at decision time to `decisions/<game>.jsonl`, outcomes to `outcomes/<game>.jsonl` when a game ends, and measured compute time plus play-by-play lag to `timing.jsonl`. `--serve` runs the viewer and dashboard in the same process so taps land in the same log. |
+| `replay --log PATH` or `--event KXNBAGAME-...` `[--out DIR] [--serve]` | Replays one game with the frozen policies and writes `decisions.jsonl`, `outcomes.jsonl`, `ledger.jsonl`, `summary.json` (default `out/replay/<game>`). `--event` builds the backfill log from `data/raw/kalshi` if needed. `--serve` opens the timeline. |
+| `evaluate [--rerun-dev]` | Prints the stored results in `experiments/001/results/` and re-renders `docs/SCORECARD.md`. `--rerun-dev` re-runs the development stages. Sealed stages are never re-run here (see below). |
+| `serve [--demo \| --log PATH ... \| --live-dir data/live] [--host H] [--port P]` | Viewer and paper dashboard. No arguments: the synthetic demo game. |
+| `backfill -- ARGS`, `dataset ARGS` | Pass-throughs to `scripts/backfill_kalshi.py` and `python -m runmon.dataset` (research extras). |
+| `lag --dir data/live` | Measured play-by-play lag (receipt minus source time) for recorded games. |
+
+## The frozen policies
+
+`runmon/policies.py` builds them from `experiments/001/models/*.json` and `selection_001s.json`: primary **VD**
+(forecaster FD, direct value model, frozen buffer), **VP** (path model), **never_trade**, and the human-assisted
+**E_tap** (decides at a viewer tap, enters only in the tapped direction). If the fitted files are not there yet,
+an **unfitted** placeholder set is used, with ids ending `_unfitted`, and the dashboard and the CLI say so. Those
+placeholders are not the frozen policies and mean nothing.
+
+## Viewing and tapping from a phone
+
+Same Wi-Fi as the computer running the recorder:
+
+```bash
+python -m runmon record --out data/live --hours 8 --serve --host 0.0.0.0 --port 8765
+```
+
+Open `http://<mac-ip>:8765/tap` on the phone (`ipconfig getifaddr en0` on a Mac). Pick the game, start a session
+(tick "blinded" to hide prices from the tap view and the dashboard), and tap HOME / AWAY / NO READ when you think a run is
+starting. Random prompts arrive on a seeded exponential clock (mean 6 minutes, never closer than 60 s) independent of
+the game; an unanswered prompt is logged as "skipped". Every tap is stamped with the computer's receipt time, never the phone's.
+There is no authentication: use `--host 0.0.0.0` only on a network you trust. The dashboard is `/dashboard`, the
+timeline `/timeline`. The timeline never shows anything after its cursor; a decision's outcome stays hidden until its
+eight-possession window and its simulated order have both resolved, unless you press Reveal.
+
+On a replayed game (`serve`, `replay --serve`) sessions and taps are practice only ("replay practice, not recorded"):
+stored logs are immutable.
+
+## Recording all season on a Mac
+
+Simple:
+
+```bash
+caffeinate -i python -m runmon record --out data/live --hours 24 --serve --host 0.0.0.0
+```
+
+Recording a game takes about 1.4 requests per second; the default budget is 4 per second (`--rate`). Restarting
+mid-game is safe: the log is appended, a gap is recorded, the engine rebuilds from the log and decisions already on
+disk are not repeated. To restart automatically, a launchd agent at `~/Library/LaunchAgents/local.runmon.plist`
+(replace `/Users/you/basketball-run-monitor`; load with `launchctl load ~/Library/LaunchAgents/local.runmon.plist`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>local.runmon</string>
+  <key>WorkingDirectory</key><string>/Users/you/basketball-run-monitor</string>
+  <key>ProgramArguments</key><array>
+    <string>/usr/bin/caffeinate</string><string>-i</string>
+    <string>/usr/bin/python3</string><string>-m</string><string>runmon</string>
+    <string>record</string><string>--out</string><string>data/live</string><string>--hours</string><string>24</string>
+    <string>--serve</string><string>--host</string><string>0.0.0.0</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardErrorPath</key><string>/tmp/runmon.err</string>
+</dict></plist>
+```
+
+## Where data lives
+
+`data/` is git-ignored and private (never commit or share it):
+
+| Path | Contents |
+| --- | --- |
+| `data/raw/kalshi/<event>/` | Historical downloads for backfill (`scripts/backfill_kalshi.py`) |
+| `data/derived/` | Datasets built from the raw files |
+| `data/logs/backfill/` | Logs rebuilt from raw downloads (`replay --event`) |
+| `data/live/logs/`, `decisions/`, `outcomes/`, `timing.jsonl` | Forward recording and the frozen forward paper decisions |
+
+`out/` (demo and replay outputs) is git-ignored too.
+
+Optional API key for WebSocket depth: set `KALSHI_API_KEY_ID` and `KALSHI_PRIVATE_KEY_PATH` in the environment
+(never commit them, never print them; keys are not needed for anything above). The adapter
+(`runmon/adapters/kalshi_ws.py`, extra `[ws]`) is read-only; `record` currently polls REST books.
+
+## Evidence tiers
+
+| Tier | Source | May support |
+| --- | --- | --- |
+| `book`, origin `live` | Self-recorded books and frozen forward decisions | Prospective paper evidence (001b) |
+| `prints`, origin `backfill` | Historical trade prints with taker side | Scenario analysis with stated assumptions. No profitability verdict |
+| `synthetic`, `fixture` | Generated | Software tests only. Refused by every empirical report |
+
+## Reproducing the frozen evaluation
+
+`python -m runmon evaluate` prints the stored results and rewrites `docs/SCORECARD.md`. Development stages can be
+re-run with `python -m runmon evaluate --rerun-dev` (research extras and `data/` needed). **Sealed stages are never
+re-run by this command.** A sealed period may be evaluated once per experiment id, enforced by
+`experiments/001/access_log.jsonl`: run it yourself with `python -m runmon.exp001 sealed-a` or `sealed-s`; a second run
+refuses, and re-evaluating needs a new experiment id (copy `experiments/001`, change `experiment_id` and the frozen
+dates, freeze before looking at anything).
+
+## Pointers
+
+- `docs/ARCHITECTURE.md`: modules, units, log record, provider contract
+- `docs/DATA_AUDIT.md`: what the historical data is and is not
+- `docs/DECISIONS.md`: design decisions and why
+- `experiments/001/protocol.md` and `config.yaml`: the frozen protocol and numbers
+- `docs/SCORECARD.md`: current verdicts per claim
+
+## Tests
+
+```bash
+python -m pytest -q
+```
