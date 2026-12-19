@@ -336,5 +336,9 @@ def test_fitted_set_uses_frozen_files(tmp_path):
 
 
 def test_mini_yaml_matches_pyyaml():
-    text = open("experiments/001/config.yaml").read()
-    assert mini_yaml(text) == load_config()[0]
+    import os
+
+    for d in ("experiments/001", "experiments/001r"):
+        p = f"{d}/config.yaml"
+        if os.path.exists(p):
+            assert mini_yaml(open(p).read()) == load_config(p)[0], p

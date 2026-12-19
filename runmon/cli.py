@@ -27,10 +27,11 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVAL_EPILOG = """\
 Sealed stages are never re-run by this command. They are protected by the access log
-(experiments/001/access_log.jsonl): a sealed period may be evaluated once per experiment id. To run one, call it
+(experiments/<id>/access_log.jsonl): a sealed period may be evaluated once per experiment id. To run one, call it
 yourself, once:
-    python -m runmon.exp001 sealed-a     (001a basketball forecast, sealed 2026-12-01..2026-12-18)
-    python -m runmon.exp001 sealed-s     (001s price scenario on historical prints)
+    python -m runmon.exp001 --exp experiments/001r sealed-a     (001r-a basketball forecast, label C)
+    python -m runmon.exp001 --exp experiments/001r sealed-s     (001r-s price scenario on historical prints)
+(experiment 001: 001a was run once; 001 is the historical record.)
 A second run refuses and needs a NEW experiment id: copy experiments/001 to experiments/002, change experiment_id
 and the frozen dates, and freeze it before looking at any result.
 """
@@ -155,7 +156,8 @@ def cmd_evaluate(a) -> int:
     from . import report
 
     rd = a.results
-    for p in sorted(glob.glob(os.path.join(rd, "*.json"))):
+    dirs = [rd] if rd else [d for d in ("experiments/001/results", "experiments/001r/results") if os.path.isdir(d)]
+    for p in sorted(p for d in dirs for p in glob.glob(os.path.join(d, "*.json"))):
         try:
             d = json.load(open(p, encoding="utf-8"))
         except (OSError, ValueError):
@@ -168,8 +170,10 @@ def cmd_evaluate(a) -> int:
               f"{', verdict ' + str(v) if v else ''}{extra}, config {d.get('config_hash')}")
     if a.rerun_dev:
         for stage in ("dev-a", "dev-s"):
-            print(f"\n== python -m runmon.exp001 {stage} (development stage, re-run) ==", flush=True)
-            r = subprocess.run([sys.executable, "-m", "runmon.exp001", stage], cwd=ROOT)
+            from .policies import current_experiment_dir
+            exp = current_experiment_dir()
+            print(f"\n== python -m runmon.exp001 --exp {exp} {stage} (development stage, re-run) ==", flush=True)
+            r = subprocess.run([sys.executable, "-m", "runmon.exp001", "--exp", exp, stage], cwd=ROOT)
             if r.returncode:
                 print(f"{stage} failed (exit {r.returncode}); the research extras and data/ are required")
                 return r.returncode
@@ -277,7 +281,7 @@ def build_parser() -> argparse.ArgumentParser:
     e = sub.add_parser("evaluate", help="print stored results and re-render the scorecard", epilog=EVAL_EPILOG,
                        formatter_class=argparse.RawDescriptionHelpFormatter)
     e.add_argument("--rerun-dev", action="store_true", help="re-run the development stages (dev-a, dev-s); needs [research]")
-    e.add_argument("--results", default="experiments/001/results")
+    e.add_argument("--results", default=None, help="one results folder (default: 001r current and 001 historical)")
     e.add_argument("--scorecard", default="docs/SCORECARD.md")
     e.set_defaults(fn=cmd_evaluate)
 

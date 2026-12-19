@@ -289,7 +289,7 @@ def test_decisions_carry_watermarks_versions_values_and_quotes(base):
     d = next(x for x in base.decisions if x.action == "ENTER")
     assert set(d.watermarks) >= {"record_n", "recv_ns", "last_pbp_recv_ns", "last_market_recv_ns", "n_plays",
                                  "n_confirmed_possessions"}
-    assert d.versions["features"] == "f1" and d.versions["code"]
+    assert d.versions["features"] == "f2" and d.versions["code"]
     ch = d.versions["config_hash"]
     assert isinstance(ch, str) and len(ch) == 16 and int(ch, 16) >= 0
     assert d.versions["forecaster"] == "prior_v1" and d.versions["value_model"] == "path_v1"

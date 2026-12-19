@@ -50,8 +50,8 @@ def test_render_all_four_claims():
     ]
     out = sc.render_scorecard(rows)
     lines = out.strip().splitlines()
-    assert len(lines) == 6 and lines[0].count("|") == 14
-    assert lines[0].startswith("| Claim | Verdict | Result | Strongest benchmark | Games | Independent days |")
+    assert len(lines) == 6 and lines[0].count("|") == 15
+    assert lines[0].startswith("| Claim | Verdict | Result | Strongest benchmark | Games | Independent days | Decisions |")
     assert "n/a" in lines[3] and "a\\|b" in lines[3]
     assert "| 0 |" in lines[2]
-    assert all(l.count("|") - l.count("\\|") == 14 for l in lines)
+    assert all(l.count("|") - l.count("\\|") == 15 for l in lines)

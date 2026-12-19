@@ -14,7 +14,7 @@ from multiprocessing import Pool
 from .backfill import build_records, compute_priors, iter_event_dirs, load_raw_game, ticker_date
 from .execution import ExecConfig, PaperBroker
 from .fees import KalshiTakerFee
-from .outcomes import adjudicated_possessions, basketball_outcome, visible_overlap
+from .outcomes import adjudicated_possessions, basketball_outcome, basketball_outcome_fresh, begun_after, visible_overlap
 from .state import GameState
 
 NS = 1_000_000_000
@@ -46,6 +46,7 @@ def game_rows(args) -> list[dict]:
                    shot_values=opt.get("shot_values"), print_match=opt.get("print_match", "first_after"))
     rows = []
     seen: list[tuple[int, int]] = []      # score shown at each decision (label bookkeeping only)
+    begun: list[int] = []                 # possessions after the trigger already under way at each decision
     for rec in records:
         trig = st.on_record(rec)
         if trig is None:
@@ -60,6 +61,7 @@ def game_rows(args) -> list[dict]:
             row[f"q_{side}_ask"], row[f"q_{side}_bid"], row[f"q_{side}_valid"] = q.ask, q.bid, q.valid
         rows.append(row)
         seen.append(st.score())
+        begun.append(begun_after(st.red.possessions, trig.idx))
     adj = adjudicated_possessions(records)
     last = records[-1].recv_ns
     st.tape.ended_ns = last
@@ -67,8 +69,17 @@ def game_rows(args) -> list[dict]:
     exec_cfg = ExecConfig(lot_centi=int(opt.get("lot", 10)) * 100, outbound_ns=int(opt.get("outbound_ms", 250)) * 1_000_000)
     fee = KalshiTakerFee(grid_micro=int(opt.get("grid_micro", 100)))
     compute_ns = int(opt.get("compute_ms", 50)) * 1_000_000
-    for row, (seen_h, seen_a) in zip(rows, seen):
+    for row, (seen_h, seen_a), n_begun in zip(rows, seen, begun):
         lab = basketball_outcome(adj, row["end_play_id"], row["end_seq"])
+        # label variant C (001r): window starts at the first possession not yet begun at the decision
+        labc = basketball_outcome_fresh(adj, lab["after_idx"], n_begun)
+        row["y_complete_c"] = labc["complete"]
+        row["y_margin_c"] = labc["margin"]
+        row["y_home6_c"] = labc["home_run6"]
+        row["y_away6_c"] = labc["away_run6"]
+        row["y_offset_c"] = labc["offset"]
+        row["y_first_hit_c"] = labc["first_hit"]
+        row["y_gave_back_c"] = labc["gave_back"]
         # points of the window already on the scoreboard at the decision (the confirming event was a score)
         ov = visible_overlap(adj, lab["after_idx"], seen_h, seen_a)
         row["y_seen_margin"], row["y_seen_points"] = ov["seen_margin"], ov["seen_points"]
@@ -149,11 +160,14 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="data/derived/dataset_001.parquet")
     ap.add_argument("--pbp-delay-s", type=float, default=0.0)
     ap.add_argument("--train-end", default="2026-11-09")
+    ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     t0 = time.time()
     sv = fit_shot_values(a.root, a.train_end)
     print("shot values (fitted before", a.train_end, "):", sv, flush=True)
-    df, errs = build_dataset(a.root, a.out, {"pbp_delay_s": a.pbp_delay_s, "shot_values": {k: sv[k] for k in ("fg2", "fg3", "ft")}})
+    df, errs = build_dataset(a.root, a.out, {"pbp_delay_s": a.pbp_delay_s, "shot_values": {k: sv[k] for k in ("fg2", "fg3", "ft")}},
+                             workers=a.workers)
     with open(a.out + ".meta.json", "w") as f:
-        json.dump({"shot_values": sv, "pbp_delay_s": a.pbp_delay_s, "rows": len(df), "games": int(df.game_id.nunique()), "errors": errs}, f, indent=1)
+        from .state import FEATURE_VERSION
+        json.dump({"shot_values": sv, "pbp_delay_s": a.pbp_delay_s, "feature_version": FEATURE_VERSION, "rows": len(df), "games": int(df.game_id.nunique()), "errors": errs}, f, indent=1)
     print(len(df), "rows", df.game_id.nunique(), "games", len(errs), "errors", round(time.time() - t0, 1), "s")

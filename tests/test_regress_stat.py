@@ -340,3 +340,21 @@ def test_paired_bootstrap_resamples_whole_days_with_the_same_days_for_both_arms(
     idx = np.random.default_rng(1).integers(0, len(days), size=(2000, len(days)))
     boot = S[idx].sum(axis=1) / N[idx].sum(axis=1)
     assert lo == pytest.approx(np.percentile(boot, 2.5)) and hi == pytest.approx(np.percentile(boot, 97.5))
+
+
+# ------------------------------------------------------------------ 001r accounting
+def test_001r_scenario_verdict_uses_the_best_case_upper_bound_and_never_supports():
+    from runmon import exp001s
+
+    assert exp001s.verdict_best_case(0.49, 0.50, -0.3, -0.6)["verdict"] == "unsupported"
+    assert exp001s.verdict_best_case(0.51, 0.50, -0.3, -0.6)["verdict"] == "inconclusive"
+    assert exp001s.verdict_best_case(9.0, 0.50, 5.0, 4.0)["verdict"] == "inconclusive"
+
+
+def test_001r_ids_and_selection_files_are_separate_from_001():
+    from runmon import exp001, exp001s
+
+    cfg_r = dict(CFG, experiment_id="001r", ids={"a": "001r-a", "s": "001r-s"})
+    assert exp001.part_id(CFG, "a") == "001a" and exp001.part_id(cfg_r, "s") == "001r-s"
+    assert exp001s.selection_path(cfg_r, "2026-11-22", ("2026-11-23", "2026-11-30")).endswith("selection_001r-s.json")
+    assert exp001s.selection_path(cfg_r, "2026-10-27", ("2026-10-28", "2026-10-30")).endswith("selection_001r-s_smoke.json")

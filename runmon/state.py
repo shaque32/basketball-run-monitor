@@ -28,7 +28,7 @@ from .possession import Possession, Reduction, effective_events, reduce_possessi
 
 REG_PERIOD_S = 720.0
 OT_PERIOD_S = 300.0
-FEATURE_VERSION = "f1"
+FEATURE_VERSION = "f2"   # f2: bonus flag excludes offensive fouls, a_pending_margin added
 
 # league-average points per attempt by shot type, used only to split points into a shot-type-mix
 # part and a residual ("luck"). The residual also contains everything a shot-type model cannot see

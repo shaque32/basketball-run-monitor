@@ -1,6 +1,7 @@
 """Frozen paper policies for live and replay use.
 
-`load_policies()` builds the four policies of experiment 001 from the frozen artifacts:
+`load_policies()` builds the four frozen paper policies from the artifacts of the current experiment: experiments/001r
+when its fitted models and frozen selection exist, otherwise experiments/001 (see `current_experiment_dir`):
 
   VD       primary. Forecaster FD, direct value model VD, frozen entry buffer from the selection file
   VP       secondary. Forecaster FD, path value model, its frozen buffer
@@ -29,10 +30,34 @@ from .models.forecast import PriorForecaster, load_forecaster
 from .models.value import PathValueModel, load_value_model
 
 NS = 1_000_000_000
+EXP_DIRS = ("experiments/001r", "experiments/001")      # preferred first
 EXP_DIR = "experiments/001"
 DEFAULT_MODELS = f"{EXP_DIR}/models"
 DEFAULT_SELECTION = f"{EXP_DIR}/selection_001s.json"
 DEFAULT_CONFIG = f"{EXP_DIR}/config.yaml"
+
+
+def experiment_paths(exp_dir: str) -> dict:
+    """models dir, frozen scenario selection file, config and dataset of one experiment directory."""
+    cfg_path = os.path.join(exp_dir, "config.yaml")
+    sid = "001s"
+    dataset = "data/derived/dataset_001.parquet"
+    if os.path.exists(cfg_path):
+        cfg, _ = load_config(cfg_path)
+        sid = (cfg.get("ids") or {}).get("s") or f"{cfg.get('experiment_id', '001')}s"
+        dataset = cfg.get("dataset") or dataset
+    return {"exp_dir": exp_dir, "models": os.path.join(exp_dir, "models"), "config": cfg_path,
+            "selection": os.path.join(exp_dir, f"selection_{sid}.json"), "dataset": dataset}
+
+
+def current_experiment_dir() -> str:
+    """experiments/001r once its fitted FD and VD models and its frozen selection exist, else experiments/001."""
+    for d in EXP_DIRS:
+        p = experiment_paths(d)
+        if all(os.path.exists(x) for x in (os.path.join(p["models"], "FD.json"), os.path.join(p["models"], "VD.json"),
+                                           p["selection"], p["config"])):
+            return d
+    return EXP_DIRS[-1]
 UNFITTED_BUFFER_DOLLARS = 0.50     # placeholder for the unfitted set only (middle of the frozen grid)
 PATH_DEFAULT = {"kind": "path", "model_id": "VP_path", "sigma": 13.0, "poss_per_hold": 3.0,
                 "game_sec_per_hold": 42.0, "pass_through": 1.0}
@@ -124,8 +149,11 @@ def mini_yaml(text: str) -> dict:
     return root
 
 
-def load_config(path: str = DEFAULT_CONFIG) -> tuple[dict, str]:
-    """(config dict, config hash). The hash is the first 16 hex of the sha256 of the file bytes, as in exp001."""
+def load_config(path: str | None = None) -> tuple[dict, str]:
+    """(config dict, config hash). The hash is the first 16 hex of the sha256 of the file bytes, as in exp001.
+    Default: the current experiment's config.yaml."""
+    if path is None:
+        path = experiment_paths(current_experiment_dir())["config"]
     with open(path, "rb") as f:
         raw = f.read()
     try:
@@ -154,11 +182,14 @@ def policy_cfg(cfg: dict, pid: str, buffer_dollars: float, never: bool = False, 
                         compute_ns=cfg["execution"]["compute_ms"] * 1_000_000, never_trade=never, **kw)
 
 
-def load_shot_values(models_dir: str = DEFAULT_MODELS) -> dict | None:
+def load_shot_values(models_dir: str | None = None, dataset: str | None = None) -> dict | None:
     """League shot values the frozen models were fitted with (feature builder input). Looked up in
     <models_dir>/shot_values.json, then in the dataset metadata. None if neither exists (defaults then apply)."""
+    p = experiment_paths(current_experiment_dir())
+    models_dir = models_dir or p["models"]
+    dataset = dataset or p["dataset"]
     for path, key in ((os.path.join(models_dir, "shot_values.json"), None),
-                      ("data/derived/dataset_001.parquet.meta.json", "shot_values")):
+                      (dataset + ".meta.json", "shot_values")):
         if os.path.exists(path):
             d = _read_json(path)
             d = d.get(key) if key else d
@@ -172,9 +203,13 @@ def _read_json(path: str):
         return json.load(f)
 
 
-def load_policies(models_dir: str = DEFAULT_MODELS, selection_path: str = DEFAULT_SELECTION,
-                  config_path: str = DEFAULT_CONFIG):
-    """Return (policies, exec_cfg, fee, info). See the module docstring."""
+def load_policies(models_dir: str | None = None, selection_path: str | None = None,
+                  config_path: str | None = None):
+    """Return (policies, exec_cfg, fee, info). See the module docstring. Paths default to the current experiment."""
+    cur = experiment_paths(current_experiment_dir())
+    models_dir = models_dir or cur["models"]
+    selection_path = selection_path or cur["selection"]
+    config_path = config_path or cur["config"]
     cfg, chash = load_config(config_path)
     ex = exec_cfg_from(cfg)
     fee = KalshiTakerFee(grid_micro=cfg["fees"]["grid_micro"])
@@ -193,15 +228,15 @@ def load_policies(models_dir: str = DEFAULT_MODELS, selection_path: str = DEFAUL
         buf = sel["chosen_buffer"]
         b_vd, b_vp = float(buf["VD"]), float(buf["VP"])
         suffix = ""
-        label = "FITTED: frozen paper policies of experiment 001"
+        label = f"FITTED: frozen paper policies of experiment {cfg.get('experiment_id', '001')}"
     else:
         fc = PriorForecaster()
         vd_model = vp_model = PathValueModel()
         b_vd = b_vp = UNFITTED_BUFFER_DOLLARS
         suffix = "_unfitted"
         label = ("UNFITTED: placeholder policies (prior forecaster + default path model). "
-                 "These are NOT the frozen experiment 001 policies")
-    sv = load_shot_values(models_dir) if fitted else None
+                 f"These are NOT the frozen experiment {cfg.get('experiment_id', '001')} policies")
+    sv = load_shot_values(models_dir, cfg.get("dataset") or "data/derived/dataset_001.parquet") if fitted else None
     if fitted and sv is None:
         warnings.append("shot values used to fit the models were not found; features use library defaults")
     ids = {k: k + suffix for k in ("VD", "VP", "never_trade", "E_tap")}

@@ -54,6 +54,31 @@ def visible_overlap(adj, after_idx: int, seen_home: int, seen_away: int) -> dict
     return {"seen_home": h, "seen_away": a, "seen_margin": h - a, "seen_points": h + a}
 
 
+def begun_after(live_possessions, trigger_idx: int) -> int:
+    """Possessions after the decision's trigger that had already begun at the decision instant.
+
+    Read from the live reduction (what the decision had received). The reducer keeps a possession only once it
+    has an action (shot, free throw, turnover) or points, so a possession merely handed over by a defensive
+    rebound or a turnover has not begun; one whose first shot, free throw or basket was received has.
+    """
+    return max(0, len(live_possessions) - 1 - trigger_idx)
+
+
+def basketball_outcome_fresh(adj, after_idx: int, n_begun: int, n: int = 8, swing: int = 6) -> dict:
+    """Label variant C (experiment 001r): the next `n` possessions that had not begun at the decision.
+
+    The window starts `n_begun` possessions later than the 001 window (`basketball_outcome`), so it never holds a
+    possession already under way: no point that was on the scoreboard at the decision, and no shot, free throw or
+    turnover that had been received, is inside it. `offset` is the number of possessions skipped.
+    """
+    start = after_idx + 1 + max(0, n_begun)
+    lab = window_label(adj.possessions, start - 1, n, swing).to_dict()
+    lab["start_idx"] = start
+    lab["offset"] = start - (after_idx + 1)
+    lab["window_end_seq"] = adj.possessions[start - 1 + n].end_seq if lab["complete"] else None
+    return lab
+
+
 def game_result(adj) -> dict:
     return {"final_home": adj.final_home, "final_away": adj.final_away, "reconciles": adj.reconciles(),
             "n_possessions": len(adj.possessions)}

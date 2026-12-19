@@ -80,11 +80,11 @@ def verdict_forecast(delta_point, delta_lo, delta_hi, n_games, n_days, min_games
     return dict(verdict="inconclusive", reasons=r)
 
 
-COLUMNS = ["Claim", "Verdict", "Result", "Strongest benchmark", "Games", "Independent days", "Calls",
+COLUMNS = ["Claim", "Verdict", "Result", "Strongest benchmark", "Games", "Independent days", "Decisions", "Calls",
            "Attempts", "Fills", "Missed exits", "Unresolved", "Evidence tier", "Notes"]
-_KEYS = ["claim", "verdict", "result", "benchmark", "games", "days", "calls", "attempts", "fills",
+_KEYS = ["claim", "verdict", "result", "benchmark", "games", "days", "decisions", "calls", "attempts", "fills",
          "missed_exits", "unresolved", "tier", "notes"]
-_COUNTS = {"games", "days", "calls", "attempts", "fills", "missed_exits", "unresolved"}
+_COUNTS = {"games", "days", "decisions", "calls", "attempts", "fills", "missed_exits", "unresolved"}
 
 
 def _cell(key, v):
@@ -94,7 +94,7 @@ def _cell(key, v):
 
 
 def render_scorecard(rows: list[dict]) -> str:
-    """Markdown table. Row keys: claim, verdict, result, benchmark, games, days, calls, attempts, fills,
+    """Markdown table. Row keys: claim, verdict, result, benchmark, games, days, decisions, calls, attempts, fills,
     missed_exits, unresolved, tier, notes. Missing or None values render as "n/a" (an explicit 0 renders 0)."""
     out = ["| " + " | ".join(COLUMNS) + " |", "|" + "|".join(["---"] * len(COLUMNS)) + "|"]
     for r in rows:

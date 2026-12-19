@@ -1,0 +1,100 @@
+# Experiment 001r: corrected re-run of experiment 001 (see protocol.md, "Why this exists").
+# Frozen and committed before any 001r model was fitted, any 001r development result was looked at and before
+# any 001r sealed run. Everything not named in protocol.md "What changed" is identical to experiments/001/config.yaml.
+# Changing a value means a new experiment id.
+experiment_id: "001r"
+ids:
+  a: "001r-a"
+  s: "001r-s"
+frozen_on: "2026-12-19"
+supersedes: "001"
+dataset: "data/derived/dataset_001r.parquet"   # rebuilt with the current code (feature version f2), receipt +1 s
+universe:
+  league: NBA
+  season_type: REG
+  source: "Kalshi milestones (type basketball_game) as downloaded 2026-12-19 06:20 UTC; home-market trade prints re-downloaded 2026-12-19"
+  first_game_date: "2026-10-20"
+  last_game_date: "2026-12-18"
+  eligibility_basketball: "mapped to one home and one away market; play-by-play has >= 4 periods and >= 300 plays; final score reconciles"
+  eligibility_market: "eligible_basketball; home-market trade prints present (>= 1000); per-second play timestamps (distinct wall_clock fraction >= 0.8); pre-game quote available"
+  note: "eligibility never uses the game result or total volume"
+splits:
+  train_initial: ["2026-10-20", "2026-11-08"]
+  dev_fold_starts: ["2026-11-09", "2026-11-16", "2026-11-23"]
+  dev_end: "2026-11-30"
+  value_fit_end: "2026-11-22"         # direct value models are fitted on games up to here
+  validation: ["2026-11-23", "2026-11-30"]   # buffer and benchmark selection
+  sealed: ["2026-12-01", "2026-12-18"]
+decision:
+  trigger: "once per newly confirmed possession end, at local receipt"
+  min_confirmed_possessions: 8
+basketball_target:
+  label: "C"                     # window starts at the first possession not yet begun at the decision
+  window_possessions: 8
+  swing_points: 6
+  interval: 0.80
+market_target:
+  hold_seconds: 120
+  lot_contracts: 10
+  sensitivity_lot_contracts: 1
+execution:
+  outbound_ms: 250
+  compute_ms: 50
+  human_reaction_ms: 0
+  pbp_extra_delay_s: 1          # base case: play timestamps are whole seconds
+  stress_pbp_extra_delay_s: [0, 3, 5, 10, 20]   # 0 = the optimistic 001 base, reported as a stress
+  print_window_s: 3
+  print_match: "first_after"    # frozen 001 rule
+  stress_print_match: ["two_sided"]   # reported next to every headline number
+  capital_dollars: 1000
+  max_open_positions: 8
+  one_attempt_per_game: true
+fees:
+  kind: kalshi_taker
+  taker_rate: 0.07
+  multiplier: 1
+  grid_micro: 100              # direct member, $0.0001
+  stress_grid_micro: 10000     # non-direct member, $0.01
+policy_filters:
+  max_spread_cents: 3
+  min_price_cents: 5
+  max_price_cents: 95
+  min_seconds_remaining: 150
+buffer_grid_dollars_per_lot: [0.05, 0.10, 0.20, 0.30, 0.50, 1.00]
+forecast_models:
+  F0: "no-momentum prior: Normal(mean from pre-game strength, fitted sd)"
+  FA: "ridge / logistic on a_ features (ordinary context)"
+  FC: "FA + c_ features (recent scoring and streaks)"
+  FD: "FC + d_ features (possession structure, opportunity vs luck)"
+  feature_sets: "identical to 001 (runmon.models.train.FEATURE_SETS); a_pending_margin is NOT added"
+  FG: "gradient-boosted trees on FD features (challenger, exploratory unless chosen on dev)"
+  primary_challenger: FD
+  benchmark_candidates: [F0, FA, FC]
+  primary_metric: "mean of the two six-point-run Brier scores"
+  secondary_metrics: [rmse_margin, mae_margin, calibration, interval_coverage_80, crps]
+value_models:
+  VB: "direct, b_ features only (market alone)"
+  VC: "direct, a_ + b_ + c_ features"
+  VD: "direct, a_ + b_ + c_ + d_ features (primary challenger)"
+  VP: "basketball path model on forecaster FD (secondary, compared with VD)"
+  benchmark_candidates: [never_trade, VB, VC]
+  primary_challenger: VD
+accounting:
+  main_metric: "mean net $ per eligible game from known outcomes; unresolved attempts count 0 here"
+  unresolved_bounds: true        # worst- and best-case totals always reported and bootstrapped
+  verdict_rule: "best_case_upper_bound"   # unsupported only if best-case one-sided 97.5% upper bound < hurdle
+  fill_minimum: "lot_equivalent"  # filled quantity / lot; raw fill count also reported
+hurdles:
+  net_dollars_per_eligible_game: 0.50
+  incremental_dollars_per_eligible_game: 0.20
+  forecast_relative_brier_improvement: 0.002
+minimum_sample_forward:
+  game_days: 60
+  eligible_games: 300
+  filled_attempts: 200
+bootstrap:
+  unit: game_day
+  n_boot: 10000
+  seed: 20261219
+  block_days_sensitivity: 3
+  one_sided_level: 0.975
