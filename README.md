@@ -171,6 +171,21 @@ dates, freeze before looking at anything).
 - `docs/DECISIONS.md`: design decisions and why
 - `experiments/001/protocol.md` and `config.yaml`: the frozen protocol and numbers
 - `docs/SCORECARD.md`: current verdicts per claim
+- `experiments/002/protocol.md`, `exploration_log.md`: the wider search (explore, one check, confirmation set)
+
+## Experiment 002: confirmation run
+
+```bash
+python -m runmon.exp002 confirm --dry-run    # asks the exchange how many games dated 2026-12-19+ are closed; downloads nothing
+python -m runmon.exp002 confirm              # downloads them (GET only, no key, 2.5 requests/s), rebuilds the
+                                             # confirmation dataset, evaluates the three frozen candidates
+```
+
+Needs the research extras, `data/raw/kalshi` (the season so far, for pre-game priors and player roles) and
+`data/derived/dataset_002_explore.parquet` (`python -m runmon.exp002 build --block explore` rebuilds it). It reports
+counts and day-block bounds every time and gives no verdict before 40 game days, 300 market-eligible games and 100
+filled attempts per design. The verdict is taken once, at the first run that meets that sample. Results are
+print-based scenarios: never a live result. `python -m runmon.exp002 check` has been run and refuses a second run.
 
 ## Tests
 

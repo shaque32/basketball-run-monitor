@@ -675,7 +675,11 @@ def render(res: dict) -> str:
           "  within 120 s and stay there; candle quotes taken from the first minute close after the decision move 0.0 to 0.2 cents; the",
           "  two-sided fill price is already 1.1 to 1.4 cents above the print mid. So that drift is the print mid being stale by a few",
           "  seconds, not a move that can be bought. Section 4E costs it.",
-          "- The creator-silence precision check was run three times (a bug in the on-floor truth for creators who did not play).", ""]
+          "- The creator-silence precision check was run three times (a bug in the on-floor truth for creators who did not play).",
+          "- By hand, 15 numbers: the boosted-tree rest-of-game row (+5.1%, three folds positive, not flagged) was split by cue group and",
+          "  fold. The gain is against a poor baseline: boosted trees on context have a squared error of 130.7, 105.4 and 104.6 in the three",
+          "  folds against 106.7, 101.2 and 97.3 for ridge on context, so trees with every cue are still worse than the ridge context",
+          "  model. No cue group is positive in all three folds by more than 2.6% of that weaker baseline. Not a signal.", ""]
     cp = res.get("creator_precision") or {}
     if cp:
         L += ["## H-A step 1: does `creator silent` mean `creator off the floor`?", "",

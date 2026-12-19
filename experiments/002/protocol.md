@@ -102,4 +102,25 @@ result. 3. `python -m runmon.exp002 confirm --dry-run` now (no game dated 2026-1
 
 ## Incidents
 
-None so far.
+None. The check ran once, without a crash.
+
+## Added after the check (2026-12-19; nothing above was changed, `config.yaml` is byte-identical)
+
+Check result, 2026-12-01 to 2026-12-18, 107 games, 106 market-eligible, 16 game days (`results/check.json`):
+
+| Id | Result | Counts | Verdict |
+|---|---|---|---|
+| H1 | -$0.212 per eligible game, bounds [-0.524, +0.066], hurdle +$0.03 | 798 qualifying decisions, 75 attempts, 61 filled (26.4 full lots), 14 entries without print evidence, 0 unresolved; 55 wins in 61 at a mean entry of 92.5 cents | fails check |
+| H2 | +$0.008 per eligible game, bounds [-0.162, +0.147], hurdle +$0.03 | 70 qualifying decisions, 42 attempts, 18 filled (7.7 full lots), 24 entries without print evidence, 0 unresolved; 11 wins in 18 at a mean entry of 76.6 cents | fails check |
+| H3 | +0.20% relative squared-error gain, bounds [+0.09%, +0.30%], hurdle 0.10% | 18,759 decisions, 107 games; trained on 44,030 exploration rows | survives check |
+
+Changes to code after the freeze, none of which touches a candidate rule, a filter, a fill or a verdict rule:
+`eval002.closed_confirmation_games` now dates a game by its ticker (an evening game of 2026-12-18 starts after 00:00 UTC
+on the 19th and was being counted as a confirmation game in the dry run's message); `confirm()` and `exp002.build()`
+take a temporary root and output path for tests; `report.py` renders the 002 block of the scorecard.
+
+One more look at the exploration block was made after the check and is recorded at the end of `exploration_log.md`
+(boosted trees on the rest-of-game margin, split by cue group: not a signal). It changed nothing.
+
+Confirmation dry run on 2026-12-19: the exchange lists 0 closed regular-season games dated 2026-12-19 or later, so
+nothing was downloaded or evaluated.
