@@ -213,3 +213,47 @@ a later game is read in this experiment, and season 2027 line-ups are built only
   (1 minus the share of the team's previous 10 games with the flag on at the same game minute) and for foul-trouble
   exits (leaving flagged player with 2+ fouls in Q1, 3+ in Q2, 4+ in Q3, 5+ in Q4); (f) the effect in cents against
   the taker round trip and the hold-to-settlement break-even. All descriptive, logged in the ledger.
+
+## Stage 2: exploration and freeze (committed before any CONFIRM-season point, score or label was read)
+
+Exploration is in `exploration_log.md` and `results/explore.json`: 13 seasons, 14,420 usable games, 2,078 game days,
+1,295,628 decisions (1,252,314 with a complete eight-possession label, SD 3.29 points). **100 looks, 45 flagged;
+about 5 are expected from noise.** At this sample size small real effects are flagged; every flag is positive,
+including the placebo.
+
+| Flag | Slope with Q [95%] | Seasons positive | Out-of-fold gain with Q |
+|---|---|---|---|
+| S stars off | +0.106 [+0.081, +0.131] | 12 of 13 | +0.023% [+0.012%, +0.034%] |
+| C creators off | +0.072 [+0.049, +0.095] | 12 of 13 | +0.011% |
+| C-pure | +0.039 [+0.013, +0.067] | 10 of 13 | +0.002% |
+| Both | +0.094 [+0.061, +0.127] | 12 of 13 | +0.010% |
+| S-only | +0.075 [+0.045, +0.103] | 11 of 13 | +0.007% |
+| Placebo | +0.072 [+0.049, +0.095] | 13 of 13 | +0.012% |
+| Q (per SD) | +0.096 [+0.085, +0.108] | | |
+
+Joint decomposition with Q: C-pure +0.070 [+0.042, +0.098], Both +0.132, S-only +0.111 [+0.080, +0.140].
+
+**Carried flag, by the stage-1 rule: S, "stars off"** (eligible: S, C, Both, S-only; C-pure fails the season rule at
+10 of 13; S has the largest out-of-fold gain). The confirm test is therefore of "the team's two minutes leaders are
+both off", not of the owner's creator read as such; whether creation adds anything is the decomposition, which is
+secondary.
+
+Two facts the owner should see before the confirm number:
+
+- **The effect shrinks over time.** S's slope by season: 2006 to 2011 between +0.11 and +0.20; 2012 to 2019 between
+  -0.00 and +0.09 (mean of 2014-2019 about +0.05). Rotations have become flatter (load management, deeper benches),
+  so the top two by minutes are less special. The confirm seasons are later still.
+- **The placebo works almost as well as the creator flag**, as the reviewer found on 004's block. Being without any
+  two of the team's main rotation players costs something beyond what Q captures; Q (shrunk on-court margins) is a
+  noisy measure of quality, so part of every flag is residual player quality.
+
+Power, stated before the run. On EXPLORE the bootstrap SD of S's slope is 0.0128 for 1.25 million decisions. CONFIRM
+has about 0.57 million, so about 0.019. At the 0.005 level (2.58 SD) "supported" needs an estimate of about 0.10 or
+more (the lower bound then clears zero), and "unsupported" through the upper bound needs an estimate below about
+0.05. If the confirm seasons look like 2014-2019 (+0.05), the likely word is "unsupported" or a borderline
+"inconclusive".
+
+Frozen in `config.yaml`: carried flag S; Q's explore SD 4.939; hurdles; Part 2 parameters (block, margin, mid band)
+and Part 1's explore slope +0.106 for Part 2's expected drift. Code changes between stage 1 and this freeze: the
+statistics and exploration functions were added; the persistence helper now fills missing clocks within a period
+(the explore ledger shows "nan" seconds in some seasons for that reason; label-free).
