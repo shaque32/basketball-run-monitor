@@ -81,4 +81,14 @@ bug is fixed, and the re-run says so in its result.
 
 ## Incidents
 
-None so far.
+None. Both sealed runs (001r-a, 001r-s) ran once, without a crash.
+
+## Clarification added after the sealed runs
+
+The table above says label C starts at the first possession of which "no play" had been received. The code frozen
+with this protocol (`runmon/outcomes.py` `begun_after` / `basketball_outcome_fresh`, `tests/test_label_c.py`, commit
+148ceb5) is more precise, and it is what ran: a possession has begun once one of its shots, free throws, turnovers
+or points has been received. A defensive rebound or a turnover only hands the ball over; the next possession has not
+begun at that decision and stays first in the window. This is the reviewers' variant C (window moved by one
+possession in about 40% of rows: 17% with visible points plus 22% with an action under way). No code or setting
+changed; only this wording is added.
