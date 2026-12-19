@@ -319,6 +319,10 @@ def decision_features(events: list[dict], red: Reduction, trig_idx: int, tables:
     f["a_next_off"] = s
     n_begun = max(0, len(poss) - 1 - trig_idx)
     f["a_n_begun"] = n_begun
+    # Who has the first FRESH possession (the first one in every 002 label window): the opponent of the team
+    # whose possession is the latest one received, whether that one is finished or still under way.
+    fresh = other(cur.team) if cur is not None and not (cur.status == "confirmed" and cur.end_reason == "period_end") else None
+    f["a_fresh_off"] = 0.0 if fresh is None else (1.0 if fresh == "home" else -1.0)
     # team fouls this period (offensive fouls are not team fouls) -> bonus
     tf = {"home": 0, "away": 0}
     for e in events:
