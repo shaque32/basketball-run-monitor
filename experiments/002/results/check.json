@@ -1,0 +1,96 @@
+{
+ "experiment": "002-check",
+ "config_hash": "cff4f1c5def40d14",
+ "block": [
+  "2026-12-01",
+  "2026-12-18"
+ ],
+ "games": 107,
+ "eligible_market_games": 106,
+ "days": 16,
+ "note": "This block was already used by 001a and 001r for other comparisons: a check, not a pristine test. Print-based scenario.",
+ "results": [
+  {
+   "candidate": "H1",
+   "kind": "design",
+   "metric": "mean net $ per eligible game (10 contracts)",
+   "hurdle": 0.03,
+   "point": -0.21225660377358496,
+   "lo": -0.5240799954545454,
+   "hi": 0.06611614034653461,
+   "level": 0.975,
+   "games": 106,
+   "days": 16,
+   "decisions": 798,
+   "attempts": 75,
+   "filled": 61,
+   "full_lot_fills": 26.44,
+   "entry_unknown": 14,
+   "unresolved": 0,
+   "wins": 55,
+   "net_per_filled_attempt": -0.36883934426229514,
+   "mean_entry_cents": 92.49180327868854,
+   "total_net": -22.499200000000005,
+   "without_best_day": {
+    "point": -0.2636052631578948,
+    "lo": -0.5868203950119476,
+    "hi": 0.03227893981481473,
+    "n_days": 15
+   },
+   "verdict": "fails check"
+  },
+  {
+   "candidate": "H2",
+   "kind": "design",
+   "metric": "mean net $ per eligible game (10 contracts)",
+   "hurdle": 0.03,
+   "point": 0.007869811320754717,
+   "lo": -0.16173195054945044,
+   "hi": 0.14734878949107727,
+   "level": 0.975,
+   "games": 106,
+   "days": 16,
+   "decisions": 70,
+   "attempts": 42,
+   "filled": 18,
+   "full_lot_fills": 7.68,
+   "entry_unknown": 24,
+   "unresolved": 0,
+   "wins": 11,
+   "net_per_filled_attempt": 0.04634444444444444,
+   "mean_entry_cents": 76.61111111111111,
+   "total_net": 0.8342000000000009,
+   "without_best_day": {
+    "point": -0.028643999999999992,
+    "lo": -0.20088659673659673,
+    "hi": 0.08203931646655231,
+    "n_days": 15
+   },
+   "verdict": "fails check"
+  },
+  {
+   "candidate": "H3",
+   "kind": "forecast",
+   "metric": "relative squared-error gain over context",
+   "hurdle": 0.001,
+   "point": 0.0020348432979239084,
+   "lo": 0.0009131660884525399,
+   "hi": 0.002981137540458654,
+   "level": 0.975,
+   "games": 107,
+   "days": 16,
+   "decisions": 18759,
+   "train_rows": 53241,
+   "train_games": 301,
+   "mse_context": 2.9726941624869747,
+   "mse_with_start_source": 2.966645195693661,
+   "coefficients_per_sd": {
+    "x_src_steal": 0.0661580158666425,
+    "x_src_deadtov": 0.018571733564493723,
+    "x_src_dreb": 0.05156980546980462,
+    "x_src_score": 0.08930940913789948
+   },
+   "verdict": "survives check"
+  }
+ ]
+}
