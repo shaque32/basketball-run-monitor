@@ -27,6 +27,16 @@ Definitions (frozen for experiment 001, see experiments/001/protocol.md):
     goes down is flagged `score_correction`.
   * Period ends close the possession in progress. A possession with no shot,
     free throw or turnover (for example a rebound at the horn) is discarded.
+  * An offensive foul is a turnover even when the feed sends no turnover event
+    with it: the possession counts and ends there.
+  * A rebound credited to the defence is overturned (flag `rebound_overturned`,
+    the shooting team's possession continues with an offensive rebound) when the
+    credited team does nothing and either the feed's own text called the rebound
+    offensive and the shooting team plays next, or the shooting team is sent to
+    the line (a loose-ball foul on the rebound: free throws are never awarded
+    for an offensive foul). A decision already taken at that rebound keeps its
+    record; its label is then found by sequence, not by play id.
+  * Offsetting technical fouls (one on each team) carry no free throw.
 
 End states:
   open         in progress
@@ -138,6 +148,8 @@ def reduce_possessions(events: list[dict]) -> Reduction:
     flagrant_for: str | None = None
     period: int | None = None
     ph = pa = 0                          # previous running score
+    # (possession closed by a defensive rebound, empty possession it opened, feed text said "offensive")
+    undo: tuple[Possession, Possession, bool] | None = None
 
     def open_(team: str, e: dict) -> Possession:
         nonlocal cur
@@ -168,11 +180,31 @@ def reduce_possessions(events: list[dict]) -> Reduction:
         cur.end_clock_s = e.get("clock_s")
         cur.n_actions += 1
 
+    def overturn_rebound(team: str, e: dict, need_text: bool) -> bool:
+        """Undo a defensive rebound whose team did nothing before `team` (the shooting team) acts again."""
+        nonlocal cur, undo
+        if undo is None or cur is None or undo[1] is not cur or cur.team == team:
+            return False
+        prev, _, text_offensive = undo
+        if (cur.n_actions or cur.flags or cur.pts_home or cur.pts_away or prev.team != team
+                or prev.period != e["period"] or (need_text and not text_offensive)):
+            return False
+        poss.pop()
+        cur = prev
+        cur.status = "open"
+        cur.end_reason = "open"
+        cur.confirm_seq = None
+        cur.orb += 1
+        cur.flag("rebound_overturned")
+        undo = None
+        return True
+
     def ensure_offense(team: str, e: dict) -> Possession:
         """Make `team` the offense for a live action, closing whatever preceded it."""
         nonlocal awaiting, awaiting_ft
         if cur is None:
             return open_(team, e)
+        overturn_rebound(team, e, need_text=True)
         if cur.team == team:
             if cur.status == "provisional":
                 close(cur.end_reason, e)
@@ -186,13 +218,16 @@ def reduce_possessions(events: list[dict]) -> Reduction:
                 awaiting_ft = False
             return cur
         reason = cur.end_reason if cur.status == "provisional" else "implicit"
+        if reason == "implicit" and "offensive_foul" in cur.flags and cur.tov == 0:
+            cur.tov += 1            # offensive foul with no turnover event in the feed
+            reason = "turnover"
         if reason == "implicit":
             cur.flag("implicit_change")
         close(reason, e)
         return open_(team, e)
 
     def apply_rebound(e: dict) -> None:
-        nonlocal awaiting, awaiting_ft
+        nonlocal awaiting, awaiting_ft, undo
         team = e.get("team")
         desc = (e.get("desc") or "").lower()
         if awaiting is None:
@@ -215,9 +250,11 @@ def reduce_possessions(events: list[dict]) -> Reduction:
             awaiting_ft = False
             return
         # defensive rebound: change of control, self-confirming
+        prev = cur
         if cur is not None:
             close("def_rebound", e)
-        open_(team, e)
+        opened = open_(team, e)
+        undo = (prev, opened, "offensive" in desc) if prev is not None and prev.status == "confirmed" else None
 
     for e in events:
         et = e["etype"]
@@ -314,6 +351,8 @@ def reduce_possessions(events: list[dict]) -> Reduction:
                 if cur is not None:
                     cur.flag("technical_ft")
             else:
+                if cur is not None and cur.team != team:
+                    overturn_rebound(team, e, need_text=False)
                 if cur is None:
                     p = open_(team, e)
                 elif cur.team == team:
@@ -349,7 +388,10 @@ def reduce_possessions(events: list[dict]) -> Reduction:
                         awaiting_ft = True
         elif et == "foul_technical":
             if team is not None:
-                tech[other(team)] += 1
+                if tech[team] > 0:
+                    tech[team] -= 1         # offsetting technicals: no free throw for either side
+                else:
+                    tech[other(team)] += 1
         elif et == "foul_flagrant":
             if team is not None:
                 flagrant_for = other(team)
@@ -360,6 +402,7 @@ def reduce_possessions(events: list[dict]) -> Reduction:
             if team is not None:
                 p = ensure_offense(team, e)
                 p.flag("offensive_foul")
+                touch(e)                    # the foul is the action that ends the trip
         elif et in ("foul_shooting", "foul_personal"):
             # A foul by the scoring team's opponent right after a made basket may be an and-one:
             # leave the provisional end alone. A foul by the team that just scored proves the
