@@ -1,0 +1,19 @@
+{
+ "category": "Sports",
+ "details": {
+  "away_team_id": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+  "home_team_id": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+  "league": "NBA",
+  "main_game_event_ticker": "KXNBAGAME-26DEC01ATLMIA",
+  "season_type": "REG",
+  "season_year": 2026,
+  "status": "scheduled"
+ },
+ "end_date": "2026-12-02T04:30:03Z",
+ "id": "6607eaac-ff37-50c0-a1ff-921356d9dc50",
+ "last_updated_ts": "2026-12-03T05:24:48.391595Z",
+ "notification_message": "The game is about to begin!",
+ "start_date": "2026-12-02T00:30:00Z",
+ "title": "ATL Hawks at MIA Heat",
+ "type": "basketball_game"
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div id="banner" class="banner">...</div>
+<header class="top"><h1 id="title">Timeline</h1><nav><a href="/">Games</a><a id="lt" href="#">Tap</a><a id="ld" href="#">Dashboard</a></nav></header>
+<main>
+<div id="err" class="error hidden"></div>
+<div class="card">
+  <div class="row2" style="margin:0 0 .4rem;align-items:center">
+    <button id="prev" aria-label="Back one record">&larr;</button>
+    <div style="flex:6"><input type="range" id="slider" min="0" max="0" value="0" aria-label="Cursor (record index)"></div>
+    <button id="nextbtn" aria-label="Forward one record">&rarr;</button>
+  </div>
+  <div id="cursorinfo" class="small muted"></div>
+  <div class="chartwrap"><canvas id="chart" width="900" height="340"></canvas></div>
+  <div class="legend" id="legend" style="margin-top:.4rem">
+    <span><b style="color:#1556c0">&#9472;</b> Home bid</span><span><b style="color:#7a2fb8">&#9472;</b> Home ask</span>
+    <span>| play (tall = scoring; blue Home, orange Away)</span>
+    <span>&#9650; ENTER</span><span>&#9675; PASS</span><span>&#9670; ABSTAIN</span>
+    <span>&#9632; viewer tap (H / A / - )</span><span>E / X simulated order entry / exit</span>
+  </div>
+  <p class="small muted">Everything to the right of the cursor is hidden: the server is only asked for records up to the cursor.</p>
+</div>
+<div class="sidecols">
+  <div class="card" id="detail"><h2>What the system knew</h2><p class="muted">Click a decision or tap marker, or pick one from the list.</p></div>
+  <div class="card"><h2>Decisions and taps</h2><div class="picklist" id="picklist"></div></div>
+</div>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/timeline.js"></script>
+</body></html>

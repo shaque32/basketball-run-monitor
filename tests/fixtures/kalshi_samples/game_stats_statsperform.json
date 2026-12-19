@@ -1,0 +1,125 @@
+{
+ "_note": "First 8 events (ascending sequence) of period 1 of KXNBAGAME-26NOV25MIAPHI, provider statsperform (note wall_clock_source=first_seen).",
+ "pbp": {
+  "periods": [
+   {
+    "period_number": 1,
+    "period_type": "quarter",
+    "events": [
+     {
+      "attribution": "",
+      "away_points": 0,
+      "clock": "12:00",
+      "description": "Start of the 1st Quarter",
+      "event_type": "startperiod",
+      "home_points": 0,
+      "play_id": "statsperform:3016677:1e97d04xrkwiw",
+      "possession": "",
+      "sequence": 1,
+      "type": "basketball_play",
+      "wall_clock": 1795644792,
+      "wall_clock_source": "first_seen"
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "12:00",
+      "description": "Jump Ball: Bam Adebayo vs. Jabari Walker -- Giannis Antetokounmpo gains possession.",
+      "event_type": "opentip",
+      "home_points": 0,
+      "play_id": "statsperform:3016677:2qrs471wkpre",
+      "possession": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "sequence": 2,
+      "type": "basketball_play",
+      "wall_clock": 1795644813,
+      "wall_clock_source": "first_seen"
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "11:41",
+      "description": "Bam Adebayo misses a driving floating bank jump shot from 3 feet out.",
+      "event_type": "twopointmiss",
+      "home_points": 0,
+      "play_id": "statsperform:3016677:57i0xin2b2cd",
+      "possession": "",
+      "sequence": 3,
+      "type": "basketball_play",
+      "wall_clock": 1795644813,
+      "wall_clock_source": "first_seen"
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 0,
+      "clock": "11:39",
+      "description": "Tyrese Maxey with a defensive rebound.",
+      "event_type": "rebound",
+      "home_points": 0,
+      "play_id": "statsperform:3016677:14rn4qcbe13lx",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 4,
+      "type": "basketball_play",
+      "wall_clock": 1795644813,
+      "wall_clock_source": "first_seen"
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 0,
+      "clock": "11:24",
+      "description": "LeBron James misses a driving layup.",
+      "event_type": "twopointmiss",
+      "home_points": 0,
+      "play_id": "statsperform:3016677:2m3axn5swdkq3",
+      "possession": "",
+      "sequence": 5,
+      "type": "basketball_play",
+      "wall_clock": 1795644813,
+      "wall_clock_source": "first_seen"
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "11:22",
+      "description": "Giannis Antetokounmpo with a defensive rebound.",
+      "event_type": "rebound",
+      "home_points": 0,
+      "play_id": "statsperform:3016677:2cix0wecf66ul",
+      "possession": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "sequence": 6,
+      "type": "basketball_play",
+      "wall_clock": 1795644813,
+      "wall_clock_source": "first_seen"
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 2,
+      "clock": "11:14",
+      "description": "Giannis Antetokounmpo makes a driving layup. Davion Mitchell with the assist.",
+      "event_type": "twopointmade",
+      "home_points": 0,
+      "play_id": "statsperform:3016677:27gygai3n2cs7",
+      "possession": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "sequence": 7,
+      "type": "basketball_play",
+      "wall_clock": 1795644813,
+      "wall_clock_source": "first_seen"
+     },
+     {
+      "attribution": "0554528d-586b-461f-827b-801cf93e8a8e",
+      "away_points": 2,
+      "clock": "10:53",
+      "description": "Jaylen Brown misses a driving finger roll layup.",
+      "event_type": "twopointmiss",
+      "home_points": 0,
+      "play_id": "statsperform:3016677:2u4pb8qtkw8ab",
+      "possession": "",
+      "sequence": 8,
+      "type": "basketball_play",
+      "wall_clock": 1795644813,
+      "wall_clock_source": "first_seen"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div id="banner" class="banner">...</div>
+<header class="top"><h1 id="title">Dashboard</h1><nav><a href="/">Games</a><a id="lt" href="#">Tap</a><a id="ll" href="#">Timeline</a></nav></header>
+<main>
+<div id="err" class="error hidden"></div>
+<div class="card">
+  <div id="scoreline" class="muted"></div>
+  <div id="headline" class="headline">...</div>
+  <div id="reasons"></div>
+</div>
+<div id="blind" class="blind hidden">Blinded session: model and prices hidden</div>
+<div id="modelblocks" class="grid">
+  <div class="card"><h2>Forecast</h2><div id="forecast"></div></div>
+  <div class="card"><h2>Price</h2><div id="price"></div></div>
+  <div class="card"><h2>Expected net result</h2><div id="values"></div></div>
+  <div class="card"><h2>Paper position</h2><div id="position"></div></div>
+</div>
+<div class="grid">
+  <div class="card"><h2>Feeds</h2><div id="feeds"></div></div>
+  <div id="evcard" class="card"><h2>Supporting plays</h2><div id="evidence"></div></div>
+</div>
+<p class="small muted">Outcomes are not shown here: they appear on the timeline only after their horizons close. Refreshes every 2 s.</p>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/dashboard.js"></script>
+</body></html>

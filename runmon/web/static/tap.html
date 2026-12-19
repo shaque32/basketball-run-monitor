@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tap</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="tap">
+<div id="banner" class="banner">...</div>
+<div class="scorebar">
+  <div class="score"><span class="h" id="sh">HOM 0</span><span id="sclock">-</span><span class="a" id="sa">0 AWY</span></div>
+  <div class="lp" id="lastplay">&nbsp;</div>
+</div>
+<div id="err" class="error hidden"></div>
+
+<form id="startform" class="hidden">
+  <h2>Start a session</h2>
+  <p><label for="gamesel">Game</label><select id="gamesel"></select></p>
+  <p><label for="viewer">Your name (optional)</label><input type="text" id="viewer" autocomplete="off"></p>
+  <label class="check"><input type="checkbox" id="blinded"> Blinded session (hide model and prices)</label>
+  <label class="check"><input type="checkbox" id="mkt"> I can see the market elsewhere</label>
+  <p><button class="primary" type="submit" style="width:100%;font-size:1.3rem">Start session</button></p>
+</form>
+
+<div id="session" style="display:none;flex-direction:column;flex:1">
+  <div id="armed">
+    <button class="bigbtn home" id="b-home">HOME<small id="code-home"></small></button>
+    <button class="bigbtn away" id="b-away">AWAY<small id="code-away"></small></button>
+    <button class="bigbtn none" id="b-none">NO READ</button>
+  </div>
+  <div id="locked" class="hidden"></div>
+  <div id="follow" class="hidden">
+    <h2>Optional: confidence</h2>
+    <div class="confrow" id="conf"></div>
+    <h2 style="margin-top:.8rem">Why? (pick any)</h2>
+    <div class="chips" id="chips"></div>
+    <textarea id="note" rows="2" placeholder="Note (optional)"></textarea>
+    <div class="row2"><button id="save">Save tags</button><button class="primary" id="next">Next call</button></div>
+    <div id="savemsg" class="small muted" style="margin-top:.4rem"></div>
+  </div>
+  <div style="padding:.6rem"><button id="end" style="width:100%">End session</button></div>
+</div>
+
+<div id="overlay" class="hidden">
+  <h2>PROMPT: do you see a shift right now?</h2>
+  <div id="countdown"></div>
+  <button class="bigbtn home" id="p-home">HOME<small class="pc"></small></button>
+  <button class="bigbtn away" id="p-away">AWAY<small class="pc"></small></button>
+  <button class="bigbtn none" id="p-none">NO READ</button>
+  <button class="skip" id="p-skip">SKIP</button>
+</div>
+<script src="/static/common.js"></script>
+<script src="/static/tap.js"></script>
+</body></html>

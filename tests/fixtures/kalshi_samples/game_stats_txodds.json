@@ -1,0 +1,169 @@
+{
+ "_note": "First 12 events (ascending sequence) of period 1 of KXNBAGAME-26DEC01ATLMIA, provider txodds; fetched via GET /live_data/milestone/{id}/game_stats; in the raw response events are listed newest first.",
+ "pbp": {
+  "periods": [
+   {
+    "period_number": 1,
+    "period_type": "quarter",
+    "events": [
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "12:00",
+      "description": "B.Adebayo wins the tip-off.",
+      "event_type": "opentip",
+      "home_points": 0,
+      "play_id": "txodds:29",
+      "possession": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "sequence": 20,
+      "type": "basketball_play",
+      "wall_clock": 1796172109
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "11:50",
+      "description": "MIA misses a three-point shot.",
+      "event_type": "threepointmiss",
+      "home_points": 0,
+      "play_id": "txodds:33",
+      "possession": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "sequence": 26,
+      "type": "basketball_play",
+      "wall_clock": 1796172121
+     },
+     {
+      "attribution": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "away_points": 0,
+      "clock": "11:47",
+      "description": "Defensive rebound by O.Okongwu.",
+      "event_type": "rebound",
+      "home_points": 0,
+      "play_id": "txodds:34",
+      "possession": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "sequence": 27,
+      "type": "basketball_play",
+      "wall_clock": 1796172122
+     },
+     {
+      "attribution": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "away_points": 0,
+      "clock": "11:27",
+      "description": "ATL misses a two-point shot.",
+      "event_type": "twopointmiss",
+      "home_points": 0,
+      "play_id": "txodds:35",
+      "possession": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "sequence": 29,
+      "type": "basketball_play",
+      "wall_clock": 1796172143
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "11:24",
+      "description": "Defensive rebound by B.Adebayo.",
+      "event_type": "rebound",
+      "home_points": 0,
+      "play_id": "txodds:36",
+      "possession": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "sequence": 30,
+      "type": "basketball_play",
+      "wall_clock": 1796172145
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "11:15",
+      "description": "K.Thompson makes a two-point shot (B.Adebayo assists).",
+      "event_type": "twopointmade",
+      "home_points": 2,
+      "play_id": "txodds:38",
+      "possession": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "sequence": 33,
+      "type": "basketball_play",
+      "wall_clock": 1796172155
+     },
+     {
+      "attribution": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "away_points": 0,
+      "clock": "10:45",
+      "description": "ATL turnover (violation).",
+      "event_type": "turnover",
+      "home_points": 2,
+      "play_id": "txodds:44",
+      "possession": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "sequence": 40,
+      "type": "basketball_play",
+      "wall_clock": 1796172184
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "10:32",
+      "description": "P.Larsson makes a two-point shot.",
+      "event_type": "twopointmade",
+      "home_points": 4,
+      "play_id": "txodds:47",
+      "possession": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "sequence": 44,
+      "type": "basketball_play",
+      "wall_clock": 1796172213
+     },
+     {
+      "attribution": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "away_points": 0,
+      "clock": "10:24",
+      "description": "ATL misses a two-point shot.",
+      "event_type": "twopointmiss",
+      "home_points": 4,
+      "play_id": "txodds:49",
+      "possession": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "sequence": 47,
+      "type": "basketball_play",
+      "wall_clock": 1796172220
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "10:22",
+      "description": "Defensive rebound by D.Mitchell.",
+      "event_type": "rebound",
+      "home_points": 4,
+      "play_id": "txodds:50",
+      "possession": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "sequence": 48,
+      "type": "basketball_play",
+      "wall_clock": 1796172221
+     },
+     {
+      "attribution": "a17e4a68-2999-4f60-b67e-3e80aa9e198b",
+      "away_points": 0,
+      "clock": "10:17",
+      "description": "G.Antetokounmpo makes a two-point shot.",
+      "event_type": "twopointmade",
+      "home_points": 6,
+      "play_id": "txodds:51",
+      "possession": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "sequence": 50,
+      "type": "basketball_play",
+      "wall_clock": 1796172227
+     },
+     {
+      "attribution": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "away_points": 0,
+      "clock": "10:02",
+      "description": "ATL misses a two-point shot.",
+      "event_type": "twopointmiss",
+      "home_points": 6,
+      "play_id": "txodds:54",
+      "possession": "e0729403-9c95-4ee2-b5d4-f704d8322570",
+      "sequence": 54,
+      "type": "basketball_play",
+      "wall_clock": 1796172243
+     }
+    ]
+   }
+  ]
+ }
+}

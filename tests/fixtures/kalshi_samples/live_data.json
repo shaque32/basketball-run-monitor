@@ -1,0 +1,27 @@
+{
+ "live_data": {
+  "details": {
+   "away_points": 100,
+   "home_points": 105,
+   "last_event_created_ts": 1796180800,
+   "last_event_is_timeout": false,
+   "last_play": "K.Thompson makes free throw.",
+   "last_updated_ts": 1796181457,
+   "live_data_delayed": false,
+   "period": 4,
+   "period_remaining_time": "0:00",
+   "period_type": "quarter",
+   "possession": "away",
+   "provider": "txodds",
+   "score_last_updated_ts": 1796180800,
+   "statsperform_play_cursor": 0,
+   "status": "closed",
+   "txodds_last_play_id": 1288,
+   "txodds_seq": 1613,
+   "widget_status": "finished",
+   "winner": "a17e4a68-2999-4f60-b67e-3e80aa9e198b"
+  },
+  "milestone_id": "6607eaac-ff37-50c0-a1ff-921356d9dc50",
+  "type": "basketball_game"
+ }
+}

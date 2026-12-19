@@ -1,0 +1,58 @@
+{
+ "_note": "Trimmed to the 6 best levels per side (price ascending, best last), fetched 2026-12-19 from GET /markets/{ticker}/orderbook, unauthenticated. Full response had 61 yes and 20 no levels.",
+ "_ticker": "KXNBAGAME-26DEC20SASNOP-SAS",
+ "orderbook_fp": {
+  "yes_dollars": [
+   [
+    "0.7200",
+    "58.00"
+   ],
+   [
+    "0.7400",
+    "175.00"
+   ],
+   [
+    "0.7500",
+    "8.33"
+   ],
+   [
+    "0.7600",
+    "263.00"
+   ],
+   [
+    "0.7700",
+    "505.53"
+   ],
+   [
+    "0.7800",
+    "318.00"
+   ]
+  ],
+  "no_dollars": [
+   [
+    "0.1500",
+    "109.00"
+   ],
+   [
+    "0.1600",
+    "140.00"
+   ],
+   [
+    "0.1700",
+    "1723.53"
+   ],
+   [
+    "0.1800",
+    "3355.55"
+   ],
+   [
+    "0.1900",
+    "2425.00"
+   ],
+   [
+    "0.2000",
+    "1384.45"
+   ]
+  ]
+ }
+}
