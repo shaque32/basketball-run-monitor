@@ -176,7 +176,8 @@ def test_tap_is_appended_with_server_time_and_triggers_E_tap(tmp_path):
     assert [x.payload["action"] for x in log if x.stream == "session"] == ["start", "end"]
     # the tap triggered the human-assisted policy at the tap's receipt time
     dec = [d for d in _lines(os.path.join(out, "decisions", f"{FX_GID}.jsonl")) if d["trigger"]["kind"] == "tap"]
-    assert len(dec) == 1 and dec[0]["policy_id"] == "E_tap_unfitted"
+    # fitted 001r policies once experiments/001r holds its models and frozen selection, otherwise the unfitted set
+    assert len(dec) == 1 and dec[0]["policy_id"] in ("E_tap", "E_tap_unfitted")
     assert dec[0]["watermarks"]["record_n"] == tap.n and dec[0]["watermarks"]["recv_ns"] == tap.recv_ns
     st = prov.state(FX_GID)
     assert st["taps"][0]["tap_id"] == r["tap_id"] and st["taps"][0]["tags"][0]["confidence"] == 4

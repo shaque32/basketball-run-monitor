@@ -147,8 +147,8 @@ def build_scorecard(results_dir: str = RESULTS_DIR, live_dir: str = LIVE_DIR) ->
         note = f"Hurdle: relative gain >= 0.2 percent. Practically relevant: {a.get('practically_relevant')}"
         if lab == "C":
             note += (". Label C (window starts at the first possession not begun at the decision). Corrected re-run, not a "
-                     f"pristine test: the sealed period was already evaluated once in 001a; {a.get('sealed_days')} day blocks "
-                     "(< 20) mean the best verdict available is inconclusive")
+                     f"pristine test: the sealed period was already evaluated once in 001a; with {a.get('sealed_days')} day blocks "
+                     "(< 20) 'supported' was impossible (best positive verdict: inconclusive); 'unsupported' does not depend on that rule")
         elif a.get("experiment") == "001a":
             note += ". Superseded: the 001 label window overlapped points already visible at the decision"
         rows.append({"claim": "Automatic basketball forecasts beat ordinary context", "verdict": _verdict(a.get("verdict")),
@@ -171,7 +171,8 @@ def build_scorecard(results_dir: str = RESULTS_DIR, live_dir: str = LIVE_DIR) ->
                                 f"{_num(c.get('relative'), '+.2%')}), bounds [{_num(c.get('lo975'), '+.3g')}, {_num(c.get('hi975'), '+.3g')}]"),
                      "benchmark": "VB (market features alone)", "games": c.get("n_games"), "days": c.get("n_days"),
                      "decisions": pp.get("rows"),
-                     "tier": "prints, print resolution (scenario)", "notes": "Context and structure added to the market's own features"})
+                     "tier": "prints, print resolution (scenario)",
+                     "notes": "Context and structure added to the market's own features. A positive result is capped at inconclusive at print resolution"})
     else:
         rows.append({"claim": "Incremental price prediction (120 s)", "verdict": "not yet run",
                      "tier": "prints, print resolution (scenario)", "notes": "001s_sealed.json not found or without price_prediction"})
@@ -199,6 +200,10 @@ def build_scorecard(results_dir: str = RESULTS_DIR, live_dir: str = LIVE_DIR) ->
                         f"{_num(z.get('hi975'), '+.3f')}], best-case upper {_num(_g(st, 'best_case', 'hi975'), '+.3f')}")
             notes += (". Play receipt +1 s base. Unsupported only if the best-case upper bound (every unresolved attempt at "
                       "its best outcome) is below the hurdle")
+            if (_int(sm.get("attempts")) or 0) == 0:
+                notes += (f". The frozen {chal} policy, at the buffer chosen on the validation block "
+                          f"(${_num(_g(s, 'buffers', chal), '.2f')} per lot), made no attempt in any sealed game: the value models "
+                          "saw no edge above the buffer, so the result is $0 and cannot reach the hurdle")
         rows.append({"claim": "Net paper profitability (scenario)", "verdict": _verdict(s.get("verdict")), "result": res,
                      "benchmark": s.get("benchmark") or "never_trade", "games": _int(sm.get("games")) or s.get("sealed_games"),
                      "days": _int(sm.get("days")), "decisions": _int(sm.get("decisions")), "attempts": _int(sm.get("attempts")),
