@@ -1,0 +1,16 @@
+{
+ "chosen_buffer": {
+  "VB": 1.0,
+  "VC": 1.0,
+  "VD": 1.0,
+  "VP": 1.0
+ },
+ "benchmark": "never_trade",
+ "challenger": "VD",
+ "config_hash": "44e8a124f2db9440",
+ "fit_end": "2026-11-22",
+ "validation": [
+  "2026-11-23",
+  "2026-11-30"
+ ]
+}
