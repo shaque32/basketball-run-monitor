@@ -98,7 +98,7 @@ class KalshiRest:
                 last = e
                 if e.code == 429:
                     self.n_429 += 1
-                    time.sleep(min(30.0, 1.0 + 2.0 * attempt))
+                    time.sleep(min(60.0, 1.0 * (2 ** attempt)))   # exponential backoff, as the API terms require
                     continue
                 if e.code >= 500:
                     time.sleep(min(30.0, 1.0 + 2.0 * attempt))
