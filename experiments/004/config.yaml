@@ -1,0 +1,23 @@
+# Experiment 004 working configuration (NOT yet frozen: thresholds below marked "candidates" are chosen on EXPLORE).
+experiment_id: "004"
+frozen_flag: false
+blocks:
+  explore: ["2015-10-27", "2015-12-13"]
+  confirm: ["2015-12-14", "2016-01-23"]
+table_fit_before: "2015-11-20"
+gate: {max_misaligned_share: 0.10, max_missing_share: 0.40, min_possessions: 150, min_periods: 4, min_usable_games: 500}
+states: {min_available: 5, stale_factor: 3}     # lookback of 10 (or 5) half-court possessions, usable after 5, all inside the team's last 30 (15)
+r2: {min_earlier_games: 5, top_n: 2, min_floor_min: 60, handler_max_dist_ft: 3.0, handler_max_ball_height_ft: 8.0}
+r3: {trail: 5, top_quantile: 0.8, min_shots: 3, shrink_n: 50}
+context:
+  elo_k: 20
+  elo_home_adv: 100
+  rest_cap: 4
+  bench: {late_first_third_s: 180, early_second_fourth_s: 480}
+  ridge_alpha: 10.0
+explore_folds:
+  - ["2015-10-27", "2015-11-07"]
+  - ["2015-11-08", "2015-11-19"]
+  - ["2015-11-20", "2015-12-01"]
+  - ["2015-12-02", "2015-12-13"]
+hurdles: {min_slope: 0.10, min_rel_gain: 0.002, alpha_one_sided: 0.025, n_primary: 3}
