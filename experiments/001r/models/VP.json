@@ -1,0 +1,8 @@
+{
+ "kind": "path",
+ "model_id": "VP_path",
+ "sigma": 13.0,
+ "poss_per_hold": 3.0,
+ "game_sec_per_hold": 42.0,
+ "pass_through": 1.0
+}
