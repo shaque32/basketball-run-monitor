@@ -1,0 +1,107 @@
+{
+ "experiment": "002-confirm",
+ "config_hash": "cff4f1c5def40d14",
+ "time": "2026-12-20T15:02:02.313854+00:00",
+ "from": "2026-12-19",
+ "closed_on_exchange": 4,
+ "local_games": 4,
+ "dry_run": false,
+ "minimum_sample": {
+  "game_days": 40,
+  "eligible_games": 300,
+  "filled_attempts": 100
+ },
+ "games": 4,
+ "days": 1,
+ "all_games": 4,
+ "first_date": "2026-12-19",
+ "last_date": "2026-12-19",
+ "results": [
+  {
+   "candidate": "H1",
+   "kind": "design",
+   "metric": "mean net $ per eligible game (10 contracts)",
+   "hurdle": 0.03,
+   "point": 0.006225,
+   "lo": null,
+   "hi": null,
+   "level": 0.991667,
+   "games": 4,
+   "days": 1,
+   "decisions": 26,
+   "attempts": 2,
+   "filled": 2,
+   "full_lot_fills": 0.05,
+   "entry_unknown": 0,
+   "unresolved": 0,
+   "wins": 2,
+   "net_per_filled_attempt": 0.01245,
+   "mean_entry_cents": 94.5,
+   "total_net": 0.0249,
+   "without_best_day": null,
+   "verdict": "no verdict yet (minimum sample not met)",
+   "shortfalls": [
+    "game days 1 < 40",
+    "eligible games 4 < 300",
+    "filled attempts 2 < 100"
+   ]
+  },
+  {
+   "candidate": "H2",
+   "kind": "design",
+   "metric": "mean net $ per eligible game (10 contracts)",
+   "hurdle": 0.03,
+   "point": 0.0,
+   "lo": null,
+   "hi": null,
+   "level": 0.991667,
+   "games": 4,
+   "days": 1,
+   "decisions": 0,
+   "attempts": 0,
+   "filled": 0,
+   "full_lot_fills": 0.0,
+   "entry_unknown": 0,
+   "unresolved": 0,
+   "wins": 0,
+   "net_per_filled_attempt": null,
+   "mean_entry_cents": null,
+   "total_net": 0.0,
+   "without_best_day": null,
+   "verdict": "no verdict yet (minimum sample not met)",
+   "shortfalls": [
+    "game days 1 < 40",
+    "eligible games 4 < 300",
+    "filled attempts 0 < 100"
+   ]
+  },
+  {
+   "candidate": "H3",
+   "kind": "forecast",
+   "metric": "relative squared-error gain over context",
+   "hurdle": 0.001,
+   "point": 0.0019459159393769962,
+   "lo": 0.0019459159393769962,
+   "hi": 0.0019459159393769962,
+   "level": 0.991667,
+   "games": 4,
+   "days": 1,
+   "decisions": 720,
+   "train_rows": 53241,
+   "train_games": 301,
+   "mse_context": 2.742599628948459,
+   "mse_with_start_source": 2.7372627606151587,
+   "coefficients_per_sd": {
+    "x_src_steal": 0.0661580158666425,
+    "x_src_deadtov": 0.018571733564493723,
+    "x_src_dreb": 0.05156980546980462,
+    "x_src_score": 0.08930940913789948
+   },
+   "verdict": "no verdict yet (minimum sample not met)",
+   "shortfalls": [
+    "game days 1 < 40",
+    "eligible games 4 < 300"
+   ]
+  }
+ ]
+}
