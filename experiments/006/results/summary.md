@@ -98,3 +98,16 @@ answer; the recorded order books could.
 - Only the home team's market was read. The away team's market trades too, so real volume is larger.
 - The feed times are the exchange's own play times. The Mac recorder saw plays about 6 seconds later than that, 28 or
   more for the slowest tenth. Waiting 30 seconds longer did not change the search result.
+
+## Notes added after review (2026-12-31)
+
+- **L1 and L2 are worth about zero, and this sample cannot settle it.** L1's "fails" rests on one lost game (range -$6.70 to
+  +$2.21) and L2's "inconclusive" on ten wins. The words follow the rule frozen beforehand, so they stay. Settling L2 from
+  results would take about 14,000 games. We recommend cancelling the extra look at 90 nights and 700 games.
+- **The model against the price.** The weight of 0.19 (-0.36 to 0.70) is too wide to say the price already contains everything the
+  model knows. A better test: when the two differ by 5 cents or more, the price moves 0.33 cents (-0.38 to 0.95) toward the model in
+  the next 10 minutes. Buying costs 1.99 cents. Whatever the model adds is too small to pay for.
+- **The rule kept buying after the lead had shrunk below the table.** On the search games this affected 24 of 112 loose-table fills
+  (11 of them entirely) and 25 of 43 middle-table fills (23 entirely). Buying only while the lead still qualified: +$1.74 a game (106 fills)
+  and +$0.40 (23 fills) with no losses in the sample; -$0.04 and -$0.12 once history's loss rate is charged. Same answer.
+- Script and numbers: `experiments/notes/review_006/`.

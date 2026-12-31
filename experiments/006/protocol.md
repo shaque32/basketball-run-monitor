@@ -159,3 +159,12 @@ outcomes is about $6.60 (L1) and $3.70 (L2) per game.
 
 The market also subsumes the model in the fourth quarter here (model -0.72 [-1.97, +0.73]); over all minutes 11 days are too
 few to say (+0.51 [-1.46, +1.91]).
+
+## Post-review note (2026-12-31; nothing above was changed)
+
+"The market subsumes the model" above is the label of the rule in the stage 2 plan. It claims more than a weight of +0.19 [-0.36, +0.70] can
+show. Read it as: any edge from the model is below a taker's cost (price move toward the model in 10 minutes, gaps of 5c
+or more: +0.33c [-0.38, +0.95], against 1.99c to buy). The verdict words for L1 and L2 follow the frozen rule; both have an expected
+value of about zero that this sample cannot settle. We recommend cancelling the accrual look (about 14,000 games would be needed for L2).
+LOCK also bought after the lead had fallen below the table (24 of 112 L1 fills in part, 25 of 43 L2 fills in part, 23 of those entirely). See
+`results/summary.md` and `experiments/notes/review_006/`.

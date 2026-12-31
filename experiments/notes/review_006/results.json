@@ -1,0 +1,181 @@
+{
+ "convergence": {
+  "10min": {
+   "gap_3c": {
+    "entry_half_spread_plus_fee_c": 1.9595727953510664,
+    "games": 201,
+    "minutes": 8346,
+    "move_toward_model_c": [
+     0.20351066379103763,
+     -0.46671194983930203,
+     0.8026809574580073
+    ],
+    "round_trip_c": 3.817184061226935
+   },
+   "gap_5c": {
+    "entry_half_spread_plus_fee_c": 1.9896471102497848,
+    "games": 187,
+    "minutes": 5805,
+    "move_toward_model_c": [
+     0.33092161929371233,
+     -0.37596355478096277,
+     0.9479445054550945
+    ],
+    "round_trip_c": 3.87118970714901
+   },
+   "minutes": 12352,
+   "slope_c_per_c": [
+    0.039065743755878714,
+    -0.034311005176807324,
+    0.10102028670269765
+   ]
+  },
+  "20min": {
+   "gap_3c": {
+    "entry_half_spread_plus_fee_c": 1.9645529111988789,
+    "games": 201,
+    "minutes": 7849,
+    "move_toward_model_c": [
+     0.467639189705695,
+     -0.6379823590117487,
+     1.4792394098453654
+    ],
+    "round_trip_c": 3.7673189227927124
+   },
+   "gap_5c": {
+    "entry_half_spread_plus_fee_c": 1.9930392733564015,
+    "games": 186,
+    "minutes": 5491,
+    "move_toward_model_c": [
+     0.42924786013476596,
+     -0.8126472867838258,
+     1.4652446474947687
+    ],
+    "round_trip_c": 3.806378710617374
+   },
+   "minutes": 11560,
+   "slope_c_per_c": [
+    0.05641152690527048,
+    -0.07397716392537107,
+    0.16231049267119355
+   ]
+  },
+  "5min": {
+   "gap_3c": {
+    "entry_half_spread_plus_fee_c": 1.9584867723004695,
+    "games": 201,
+    "minutes": 8520,
+    "move_toward_model_c": [
+     0.06402582159624413,
+     -0.3145759849032009,
+     0.39992345220417536
+    ],
+    "round_trip_c": 3.855783629694836
+   },
+   "gap_5c": {
+    "entry_half_spread_plus_fee_c": 1.9883554899645808,
+    "games": 188,
+    "minutes": 5929,
+    "move_toward_model_c": [
+     0.16621689998313374,
+     -0.23293062008843152,
+     0.50951192308753
+    ],
+    "round_trip_c": 3.907454161747343
+   },
+   "minutes": 12636,
+   "slope_c_per_c": [
+    0.01977054755273706,
+    -0.023574329147676737,
+    0.05752035987061632
+   ]
+  },
+  "days": 30,
+  "games": 204,
+  "minutes": 25695
+ },
+ "days": 30,
+ "games": 205,
+ "lock": {
+  "L1 (1.0% table)": {
+   "as_run": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.7465664838121876,
+    "games": 205,
+    "hi": 2.4753325280858682,
+    "lo": 1.413784057059745,
+    "mean": 1.8593595121951214,
+    "per_day": 12.70562333333333
+   },
+   "contract_share_below_the_table": 0.16214202247191012,
+   "fills": 112,
+   "fills_bought_entirely_below_the_table": 11,
+   "fills_with_any_contract_bought_below_the_table": 24,
+   "games": 205,
+   "still_locked_contracts": 20860.66,
+   "still_locked_fills": 106,
+   "still_locked_lost": 0,
+   "still_locked_mean_price_c": 98.17082345429147,
+   "still_locked_only": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.7416893006948098,
+    "games": 205,
+    "hi": 2.344406994992978,
+    "lo": 1.2997146595168207,
+    "mean": 1.7365907317073175,
+    "per_day": 11.866703333333335
+   },
+   "still_locked_with_history_losses": {
+    "expected_losses": 1.8214377959535084,
+    "hi": 0.5823870070920538,
+    "history_loss_rate": 0.011106328024106759,
+    "lo": -0.5625748088545954,
+    "mean": -0.04042175214976451,
+    "stressed_mean": -0.3183315004414973
+   },
+   "triggers": 164
+  },
+  "L2 (0.5% table)": {
+   "as_run": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.6191217695676857,
+    "games": 205,
+    "hi": 1.111150673112341,
+    "lo": 0.2615985312011372,
+    "mean": 0.5851658536585367,
+    "per_day": 3.9986333333333337
+   },
+   "contract_share_below_the_table": 0.529429589585707,
+   "fills": 43,
+   "fills_bought_entirely_below_the_table": 23,
+   "fills_with_any_contract_bought_below_the_table": 25,
+   "games": 205,
+   "still_locked_contracts": 4554.12,
+   "still_locked_fills": 23,
+   "still_locked_lost": 0,
+   "still_locked_mean_price_c": 98.08978024294485,
+   "still_locked_only": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.6085151531444546,
+    "games": 205,
+    "hi": 0.9223061631016045,
+    "lo": 0.11522362068965517,
+    "mean": 0.39781951219512196,
+    "per_day": 2.718433333333333
+   },
+   "still_locked_with_history_losses": {
+    "expected_losses": 0.5278076434366142,
+    "hi": 0.4116858523165111,
+    "history_loss_rate": 0.0035187176229107614,
+    "lo": -0.49215420116068886,
+    "mean": -0.1171147740845016,
+    "stressed_mean": -0.33388780487804876
+   },
+   "triggers": 150
+  }
+ }
+}

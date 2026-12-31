@@ -131,6 +131,34 @@ def test_scorecard_from_results(tmp_path):
     assert md.count("\n") >= 7
 
 
+def test_regenerating_the_scorecard_keeps_hand_written_sections(tmp_path):
+    live = str(tmp_path / "nolive")
+    p = tmp_path / "S.md"
+    report.write_scorecard(str(p), live_dir=live)
+    first = p.read_text()
+    assert "## Experiment 006" not in first and "never traded" in first and "includes zero" in first
+    extra = ("\n## Experiment 006: x\n\n| a |\n|---|\n| 1 |\n\n### detail\n\ntext\n\n## Experiment 010: later\n\nb\n\n"
+             "## Post-review notes (2026-12-31)\n\n1. c\n")
+    p.write_text(first + extra)
+    for _ in range(2):                                   # stable when repeated
+        report.write_scorecard(str(p), live_dir=live)
+        assert p.read_text() == first + extra
+    # an old copy of a generated section is replaced, not kept twice
+    p.write_text(p.read_text().replace("## Experiment 003: the owner's live read", "## Experiment 003: older wording"))
+    report.write_scorecard(str(p), live_dir=live)
+    assert p.read_text() == first + extra
+
+
+def test_repository_scorecard_survives_regeneration(tmp_path):
+    src = open("docs/SCORECARD.md", encoding="utf-8").read()
+    p = tmp_path / "S.md"
+    p.write_text(src)
+    report.write_scorecard(str(p), live_dir=str(tmp_path / "nolive"))
+    out = p.read_text()
+    keep = [t.strip() for k, t in report._sections(src) if k not in report.OWNED]
+    assert len(keep) >= 3 and all(t in out for t in keep)
+
+
 def test_scorecard_tolerates_missing_and_garbage(tmp_path):
     rd = tmp_path / "res"
     rd.mkdir()

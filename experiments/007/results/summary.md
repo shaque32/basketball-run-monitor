@@ -60,3 +60,8 @@ cent and gone within a minute. Between venues, the gaps are mostly one venue cat
 fee and the bid-ask spread cost more than the gap. One question stays open: how long the seconds-long gaps last and how
 much size is behind them. Only quotes recorded at the same moment can answer it. A recorder for that is written,
 tested on fixtures and tried for one live cycle, but not running (`runmon/xmkt/ladder_recorder.py`), and these numbers do not suggest it would find much.
+
+## Note added after review (2026-12-31)
+
+F2 in one line: **it loses to costs; which venue moves first is unknown.** Polymarket's times are blockchain settlement times with an unknown
+delay, so "Kalshi moves 1 second before Polymarket's recorded time" says nothing about the true order.
