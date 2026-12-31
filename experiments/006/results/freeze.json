@@ -3,6 +3,8 @@
   "L1",
   "L2"
  ],
- "config_hash": "239a59db769b3236",
- "frozen_at": "2026-12-31T09:55:16.962737+00:00"
+ "config_hash": "4f6008ab8d3dc645",
+ "frozen_at": "2026-12-31T09:55:16.962737+00:00",
+ "hash_at_first_confirm": "239a59db769b3236",
+ "hash_note": "After the confirm run a solver keyword was dropped from the fitting code in wp006.py (same default solver) to satisfy the repository's network-safety test. Refitting gives byte-identical model, tables and results; only this hash changes."
 }
