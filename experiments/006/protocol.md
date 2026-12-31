@@ -99,3 +99,45 @@ pass on the point estimate, but only the 99.5+ interval is narrow enough to prov
 
 The 0.2% table has no usable lead above 270 seconds: fewer than about 1,500 games per time point have such leads, so
 even a perfect record cannot prove 0.2%. A value of 46 in the table means "never".
+
+## Stage 2 result and freeze (committed before any game dated 2026-12-19 or later was opened)
+
+Explore, 21 looks: 205 games on 30 game days, 2026-11-16 to 2026-12-18. The 197 games from 2026-10-20 to 11-15 have no
+market record on disk: the exchange has moved them behind its historical cutoff, and the download script does not
+fetch them from there. Eight more dropped out (6 with no trades file, 2 with short play-by-play).
+
+- **The market subsumes the model.** Model coefficient +0.19 [-0.36, +0.70] beside the price; the interval includes 0
+  and the estimate is below 0.25. The price alone has the better log loss (0.553 against 0.563).
+- **GAP: no candidate.** Fourth quarter and first half were at or below zero. The third-quarter rule at 1.5c and 2.0c
+  won all 20 and 16 trades, but 1.0c included a loss that wiped most of it out, 20 straight wins at 92.6c happens about
+  one time in five at a fair price, and the model it depends on adds nothing to the price.
+- **LOCK qualifies on the letter of the rule** (no lost trigger in explore), with the caveat below.
+
+**Why "no losses" proves little here, and a correction to the stress line.** The plan subtracted the loss bound from
+each contract bought. That is too kind. A leader who loses always trades down through 99c, so a losing game is
+always filled in full, while many winning games offer nothing for sale. The cost of losses is loss rate x triggers x
+200 contracts. With history's own loss rate charged that way (look 21):
+
+| Table | Triggers | Triggers with a print at 99c or less | Net per game, no losses | Losses history expects | Net with history's losses | Net at the loss bound |
+|---|---|---|---|---|---|---|
+| 0.2% | 121 | 6 | +$0.045 | 0.01 | +$0.032 [-0.036, +0.081] | -$0.191 |
+| 0.5% | 150 | 43 | +$0.585 | 0.5 | +$0.070 [-0.322, +0.601] | -$0.147 |
+| 1.0% | 164 | 112 | +$1.859 | 1.8 | +$0.082 [-0.446, +0.713] | -$0.196 |
+| 1.0%, 98c or less | 164 | 71 | +$1.736 | 1.8 | -$0.041 [-0.583, +0.580] | -$0.319 |
+
+**Frozen:** L1 (primary, alpha 0.02) is LOCK with the 1.0% table; L2 (secondary, alpha 0.01) is LOCK with the 0.5%
+table. The 0.2% table is reported but not a candidate: contracts were for sale in 6 of 121 triggers. The 98c version is not
+a candidate because it buys only when the leader is slipping.
+
+**Verdict rule, made stricter than planned:** the stressed mean that must be above zero is the lower of the planned
+stress line and the corrected one (last column). On explore, neither candidate would pass it. They are frozen because the
+explore rule admits them and the question deserves an unseen test, not because an edge is expected.
+
+**Looks:** the first confirm run now, and one accrual look at 90 game days and 700 games. Each candidate's alpha is split
+equally between the two.
+
+**Power, stated before the data.** One loss costs about $200 and pays back about 60 wins. If history's loss rate holds, the
+spread per game is about $19 for L1 and $10 for L2, so seeing +$0.25 per game from outcomes alone (80% power at 2%)
+needs about 48,000 games for L1 and 14,000 for L2. A confirm block of about 90 games will most likely show zero or one
+loss, and that alone decides the sign. A resampling interval on a sample without a loss cannot see the risk; the
+history-adjusted line is the one to read.

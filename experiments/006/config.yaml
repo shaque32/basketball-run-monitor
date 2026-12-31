@@ -1,0 +1,32 @@
+# Experiment 006, frozen before any game dated 2026-12-19 or later was opened. See protocol.md.
+experiment_id: "006"
+explore: {from: "2026-10-20", to: "2026-12-18"}
+confirm: {from: "2026-12-19"}
+min_prints: 1000
+min_plays: 300
+lock_rule:
+  hold_s: 20              # lead at or above d*(s) on every play received in the hold window
+  arrive_s: 5             # first print that can count is this long after the trigger
+  max_price_c: 99
+  conservative_share: 0.10
+  cap_contracts: 200
+  exit: settlement
+candidates:
+  - id: L1
+    role: primary
+    kind: lock
+    table: "1.0"
+    alpha: 0.02
+    alpha_look: [0.01, 0.01]
+    hurdle: 0.25          # dollars per eligible game
+  - id: L2
+    role: secondary
+    kind: lock
+    table: "0.5"
+    alpha: 0.01
+    alpha_look: [0.005, 0.005]
+    hurdle: 0.25
+accrual_looks:
+  - {look: 1, min_days: 90, min_games: 700}
+verdict: {min_days: 8, min_games: 40}
+bootstrap: {n_boot: 10000, seed: 6}

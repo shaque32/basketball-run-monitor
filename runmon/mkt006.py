@@ -356,6 +356,35 @@ def lock_summary(rows: list[dict], games: list[Game], bound: float, alpha: float
     return out
 
 
+def history_view(rows: list[dict], games: list[Game], replay: dict, bound: float, alpha: float, seed: int = 6, n_boot: int = 10_000) -> dict:
+    """The same fills with the loss rate taken from ESPN history instead of the few losses a short sample can show.
+
+    A leader who loses always trades down through 99c, so a losing game is always filled in full, while many winning
+    games offer nothing. The expected cost of losses is therefore loss rate x triggers x 200 contracts, not loss rate x
+    contracts filled. Interval: game days resampled for the fills, a beta draw for the historical loss rate."""
+    d = pd.DataFrame(rows)
+    d["w"] = 0.0
+    k = d.trig
+    win = d.loc[k, "win"].astype(bool)
+    d.loc[k, "w"] = d.loc[k, "con_net"] + np.where(win, 0.0, d.loc[k, "con_n"])      # what the fills would earn if the leader won
+    lost, fired = replay["lost"], replay["fired"]
+    days, inv = np.unique(d.day, return_inverse=True)
+    A = np.column_stack([np.bincount(inv, weights=v, minlength=len(days)) for v in (d.w, k.astype(float), np.ones(len(d)))])
+    rng = np.random.default_rng(seed)
+    S = A[rng.integers(0, len(days), size=(n_boot, len(days)))].sum(1)
+    r = rng.beta(lost + 0.5, fired - lost + 0.5, n_boot)
+    b = (S[:, 0] - r * CAP_CONTRACTS * S[:, 1]) / S[:, 2]
+    n, trig = len(d), float(k.mean())
+    from scipy.stats import norm
+    sd = CAP_CONTRACTS * math.sqrt(lost / fired * trig)
+    return dict(net_if_no_losses=float(d.w.mean()), history_loss_rate=lost / fired, history_games=fired, expected_losses=lost / fired * int(k.sum()),
+                chance_of_no_loss=float((1 - lost / fired) ** int(k.sum())), mean=float(d.w.mean() - lost / fired * CAP_CONTRACTS * trig),
+                lo=float(np.quantile(b, alpha)), hi=float(np.quantile(b, 1 - alpha)), alpha=alpha,
+                stressed_mean=float(d.w.mean() - bound * CAP_CONTRACTS * trig),
+                detectable_from_outcomes=float((norm.ppf(1 - alpha) + norm.ppf(0.8)) * sd / math.sqrt(n)),
+                games_to_detect_hurdle=int(((norm.ppf(1 - alpha) + norm.ppf(0.8)) * sd / 0.25) ** 2))
+
+
 def gap_summary(f: pd.DataFrame, games: list[Game], alpha: float) -> dict:
     x = f[f.filled]
     return dict(signals=len(f), filled=len(x), no_fill=int((~f.filled).sum()), wins=int(x.win.sum()), signal_days=int(f.day.nunique()),
@@ -366,8 +395,10 @@ def gap_summary(f: pd.DataFrame, games: list[Game], alpha: float) -> dict:
 
 # ------------------------------------------------------------------------------------------------ explore
 class Looks:
-    def __init__(self, path: str, cap: int = LOOK_CAP):
-        self.path, self.cap, self.n = path, cap, 0
+    def __init__(self, path: str, cap: int = LOOK_CAP, start: int = 0):
+        self.path, self.cap, self.n = path, cap, start
+        if start:
+            return
         with open(path, "a") as f:
             f.write("# Experiment 006 exploration log\n\nKalshi games 2026-10-20 to 2026-12-18. At most 30 looks. Money is dollars per eligible game "
                     "unless stated; print scenario, never a live result.\n\n| # | Look | Result |\n|---|---|---|\n")
@@ -390,6 +421,16 @@ def lock_text(s: dict) -> str:
     return (f"{s['triggers']} triggers in {s['games']} games, {s['days']} days, {s['lost_triggers']} lost; {s['with_print']} with a print at 99c or less; "
             f"conservative {_b(c['net'])}, stressed {_b(c['stressed'])}, {c['fills']} fills, {c['contracts']:.0f} contracts at {c['mean_price_c'] or 0:.2f}c, "
             f"{c['lost_fills']} lost fills; optimistic {_b(o['net'])}, {o['fills']} fills")
+
+
+def history_look(games: list[Game], tabs: dict, out: dict, L: Looks) -> None:
+    out["history_view"], txt = {}, []
+    for k, tab, mx in (("0.2", "0.2", 9900), ("0.5", "0.5", 9900), ("1.0", "1.0", 9900), ("1.0_max98", "1.0", 9800)):
+        t = tabs[tab]
+        h = history_view([lock_game(g, t, max_px=mx) for g in games], games, t["replay"]["fit_and_holdout"], t["stress_loss_bound"], 0.02)
+        out["history_view"][k] = h
+        txt.append(f"{k}: {_b(h)}, stressed {h['stressed_mean']:+.3f}, {h['expected_losses']:.1f} losses expected, 0 seen")
+    L.add("LOCK with the loss rate from ESPN history charged to every trigger", "; ".join(txt))
 
 
 def explore() -> None:
@@ -438,6 +479,7 @@ def explore() -> None:
         out["passive"][str(bid)] = dict(triggers=len(t), filled=int((t.n > 0).sum()), contracts=float(t.n.sum()), median_at_level=float(t.at_level.median()), net=b,
                                         lost_fills=int(((t.n > 0) & ~t.win.astype(bool)).sum()))
         L.add(f"Passive bid at {bid // 100}c, 0.2% table", f"{(t.n > 0).sum()} of {len(t)} triggers filled strictly through, {t.n.sum():.0f} contracts; {_b(b)}; median volume printed exactly at the bid {t.at_level.median():.0f}")
+    history_look(games, tabs, out, L)
     out["looks"] = L.n
     W.dump(out, f"{RES}/explore.json")
     pd.DataFrame([dict(r, table=k) for k in frames for r in frames[k]]).to_csv("data/derived/exp006/lock_explore.csv", index=False)
@@ -529,7 +571,9 @@ def confirm(look: int = 0) -> None:
         alpha = c["alpha_look"][look]
         if c["kind"] == "lock":
             s = lock_summary([lock_game(g, tabs[c["table"]]) for g in games], games, tabs[c["table"]]["stress_loss_bound"], alpha)
-            b, stressed = s["con"]["net"], s["con"]["stressed"]["mean"]
+            t = tabs[c["table"]]
+            s["history_view"] = h = history_view([lock_game(g, t) for g in games], games, t["replay"]["fit_and_holdout"], t["stress_loss_bound"], alpha)
+            b, stressed = s["con"]["net"], min(s["con"]["stressed"]["mean"], h["stressed_mean"])
         else:
             s = gap_summary(gap_trades(rows, c["region"], c["theta_c"]), games, alpha)
             b = s["net"]

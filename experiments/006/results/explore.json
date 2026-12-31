@@ -1,0 +1,1216 @@
+{
+ "days": 30,
+ "encompassing": {
+  "all minutes": {
+   "ci_model": [
+    -0.35928118262504716,
+    0.6970373387254796
+   ],
+   "ci_price": [
+    0.17094223202080827,
+    1.2644628537233618
+   ],
+   "coef_model": 0.19182702635886184,
+   "coef_price": 0.6846680793594592,
+   "days": 30,
+   "games": 204,
+   "logloss_model": 0.5628493566533062,
+   "logloss_price": 0.5533614683153605,
+   "minutes": 25695,
+   "subsumed": true
+  },
+  "fourth quarter and overtime": {
+   "ci_model": [
+    -0.3597635864454901,
+    1.1516427202881483
+   ],
+   "ci_price": [
+    0.012638156457074905,
+    1.7222711647806035
+   ],
+   "coef_model": 0.2701912189268608,
+   "coef_price": 0.8715512002458002,
+   "days": 30,
+   "games": 183,
+   "logloss_model": 0.4132136193279374,
+   "logloss_price": 0.4083386336771852,
+   "minutes": 4546,
+   "subsumed": false
+  }
+ },
+ "excluded": {
+  "no market record": 197,
+  "no trades file": 6,
+  "short play-by-play": 2
+ },
+ "first": "2026-11-16",
+ "games": 205,
+ "gap": {
+  "h1_lead15_1.0": {
+   "filled": 32,
+   "losses": [
+    {
+     "entry": 8700.0,
+     "ev": "KXNBAGAME-26DEC01UTAGSW",
+     "m": 16.0,
+     "net": -21.948,
+     "p_l": 0.9122126919827274,
+     "per": 1.0,
+     "s": 2161.0
+    },
+    {
+     "entry": 8400.0,
+     "ev": "KXNBAGAME-26DEC02MINLAC",
+     "m": 20.0,
+     "net": -21.2352,
+     "p_l": 0.8600464123262006,
+     "per": 2.0,
+     "s": 1526.0
+    },
+    {
+     "entry": 8600.0,
+     "ev": "KXNBAGAME-26DEC02ORLDAL",
+     "m": 17.0,
+     "net": -21.7107,
+     "p_l": 0.8830544506653728,
+     "per": 2.0,
+     "s": 1828.0
+    },
+    {
+     "entry": 6100.0,
+     "ev": "KXNBAGAME-26DEC03UTAPOR",
+     "m": -18.0,
+     "net": -15.6664,
+     "p_l": 0.632201365457228,
+     "per": 2.0,
+     "s": 2036.0
+    },
+    {
+     "entry": 8100.0,
+     "ev": "KXNBAGAME-26DEC12ATLPOR",
+     "m": 15.0,
+     "net": -20.5194,
+     "p_l": 0.8401997146275312,
+     "per": 1.0,
+     "s": 2160.0
+    },
+    {
+     "entry": 9100.0,
+     "ev": "KXNBAGAME-26DEC12CHAWAS",
+     "m": 23.0,
+     "net": -22.8934,
+     "p_l": 0.928457252064107,
+     "per": 2.0,
+     "s": 1810.0
+    },
+    {
+     "entry": 7500.0,
+     "ev": "KXNBAGAME-26DEC13LACSAS",
+     "m": -24.0,
+     "net": -19.0782,
+     "p_l": 0.8233399769779692,
+     "per": 2.0,
+     "s": 1666.0
+    },
+    {
+     "entry": 8300.0,
+     "ev": "KXNBAGAME-26NOV18BOSDEN",
+     "m": -15.0,
+     "net": -20.997,
+     "p_l": 0.8744868279794544,
+     "per": 2.0,
+     "s": 1721.0
+    },
+    {
+     "entry": 6500.0,
+     "ev": "KXNBAGAME-26NOV27LALSAS",
+     "m": -15.0,
+     "net": -16.6482,
+     "p_l": 0.6675061945481378,
+     "per": 2.0,
+     "s": 2121.0
+    },
+    {
+     "entry": 6500.0,
+     "ev": "KXNBAGAME-26NOV30OKCBKN",
+     "m": 15.0,
+     "net": -16.6482,
+     "p_l": 0.6840089806766023,
+     "per": 2.0,
+     "s": 1721.0
+    }
+   ],
+   "mean_entry_c": 80.5,
+   "mean_model_c": 85.49609185980229,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.8715699411288864,
+    "games": 205,
+    "hi": 0.08675399289099554,
+    "lo": -1.1436369392705303,
+    "mean": -0.49842341463414636,
+    "per_day": -3.405893333333333
+   },
+   "net_cent_grid": -0.49907317073170726,
+   "no_fill": 0,
+   "signal_days": 20,
+   "signals": 32,
+   "total_net": -102.1768,
+   "wins": 22
+  },
+  "h1_lead15_1.5": {
+   "filled": 27,
+   "losses": [
+    {
+     "entry": 8700.0,
+     "ev": "KXNBAGAME-26DEC01UTAGSW",
+     "m": 16.0,
+     "net": -21.948,
+     "p_l": 0.9122126919827274,
+     "per": 1.0,
+     "s": 2161.0
+    },
+    {
+     "entry": 8800.0,
+     "ev": "KXNBAGAME-26DEC02MINLAC",
+     "m": 21.0,
+     "net": -22.1848,
+     "p_l": 0.8778768752560439,
+     "per": 2.0,
+     "s": 1507.0
+    },
+    {
+     "entry": 6100.0,
+     "ev": "KXNBAGAME-26DEC03UTAPOR",
+     "m": -18.0,
+     "net": -15.6664,
+     "p_l": 0.632201365457228,
+     "per": 2.0,
+     "s": 2036.0
+    },
+    {
+     "entry": 8100.0,
+     "ev": "KXNBAGAME-26DEC12ATLPOR",
+     "m": 15.0,
+     "net": -20.5194,
+     "p_l": 0.8401997146275312,
+     "per": 1.0,
+     "s": 2160.0
+    },
+    {
+     "entry": 9000.0,
+     "ev": "KXNBAGAME-26DEC12CHAWAS",
+     "m": 21.0,
+     "net": -22.6575,
+     "p_l": 0.9233021832307535,
+     "per": 2.0,
+     "s": 1629.0
+    },
+    {
+     "entry": 7500.0,
+     "ev": "KXNBAGAME-26DEC13LACSAS",
+     "m": -24.0,
+     "net": -19.0782,
+     "p_l": 0.8233399769779692,
+     "per": 2.0,
+     "s": 1666.0
+    },
+    {
+     "entry": 8300.0,
+     "ev": "KXNBAGAME-26NOV18BOSDEN",
+     "m": -15.0,
+     "net": -20.997,
+     "p_l": 0.8744868279794544,
+     "per": 2.0,
+     "s": 1721.0
+    },
+    {
+     "entry": 7500.0,
+     "ev": "KXNBAGAME-26NOV27LALSAS",
+     "m": -18.0,
+     "net": -19.0782,
+     "p_l": 0.7777400801497221,
+     "per": 2.0,
+     "s": 1817.0
+    },
+    {
+     "entry": 6500.0,
+     "ev": "KXNBAGAME-26NOV30OKCBKN",
+     "m": 15.0,
+     "net": -16.6482,
+     "p_l": 0.6840089806766023,
+     "per": 2.0,
+     "s": 1721.0
+    }
+   ],
+   "mean_entry_c": 79.92592592592592,
+   "mean_model_c": 85.51927863791074,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.8406244822196624,
+    "games": 205,
+    "hi": 0.08200586140900845,
+    "lo": -1.0990884157804461,
+    "mean": -0.4711668292682926,
+    "per_day": -3.2196399999999996
+   },
+   "net_cent_grid": -0.47165853658536583,
+   "no_fill": 0,
+   "signal_days": 19,
+   "signals": 27,
+   "total_net": -96.5892,
+   "wins": 18
+  },
+  "h1_lead15_2.0": {
+   "filled": 23,
+   "losses": [
+    {
+     "entry": 8700.0,
+     "ev": "KXNBAGAME-26DEC01UTAGSW",
+     "m": 16.0,
+     "net": -21.948,
+     "p_l": 0.9122126919827274,
+     "per": 1.0,
+     "s": 2161.0
+    },
+    {
+     "entry": 6100.0,
+     "ev": "KXNBAGAME-26DEC03UTAPOR",
+     "m": -18.0,
+     "net": -15.6664,
+     "p_l": 0.632201365457228,
+     "per": 2.0,
+     "s": 2036.0
+    },
+    {
+     "entry": 8100.0,
+     "ev": "KXNBAGAME-26DEC12ATLPOR",
+     "m": 15.0,
+     "net": -20.5194,
+     "p_l": 0.8401997146275312,
+     "per": 1.0,
+     "s": 2160.0
+    },
+    {
+     "entry": 7500.0,
+     "ev": "KXNBAGAME-26DEC13LACSAS",
+     "m": -24.0,
+     "net": -19.0782,
+     "p_l": 0.8233399769779692,
+     "per": 2.0,
+     "s": 1666.0
+    },
+    {
+     "entry": 8300.0,
+     "ev": "KXNBAGAME-26NOV18BOSDEN",
+     "m": -15.0,
+     "net": -20.997,
+     "p_l": 0.8744868279794544,
+     "per": 2.0,
+     "s": 1721.0
+    },
+    {
+     "entry": 7500.0,
+     "ev": "KXNBAGAME-26NOV27LALSAS",
+     "m": -18.0,
+     "net": -19.0782,
+     "p_l": 0.7777400801497221,
+     "per": 2.0,
+     "s": 1817.0
+    },
+    {
+     "entry": 6500.0,
+     "ev": "KXNBAGAME-26NOV30OKCBKN",
+     "m": 15.0,
+     "net": -16.6482,
+     "p_l": 0.6840089806766023,
+     "per": 2.0,
+     "s": 1721.0
+    }
+   ],
+   "mean_entry_c": 77.95652173913044,
+   "mean_model_c": 84.34304800693661,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.7214254139378745,
+    "games": 205,
+    "hi": 0.20681930439882765,
+    "lo": -0.8049690584580333,
+    "mean": -0.26724000000000003,
+    "per_day": -1.82614
+   },
+   "net_cent_grid": -0.2676585365853658,
+   "no_fill": 0,
+   "signal_days": 18,
+   "signals": 23,
+   "total_net": -54.784199999999984,
+   "wins": 16
+  },
+  "q3_1.0": {
+   "filled": 26,
+   "losses": [
+    {
+     "entry": 9800.0,
+     "ev": "KXNBAGAME-26NOV27DALPHX",
+     "m": 19.0,
+     "net": -24.5343,
+     "p_l": 0.9822343350063026,
+     "per": 3.0,
+     "s": 753.0
+    }
+   ],
+   "mean_entry_c": 93.46153846153845,
+   "mean_model_c": 95.51241736208671,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.39861158267766794,
+    "games": 205,
+    "hi": 0.2961785182865,
+    "lo": -0.25173666428238217,
+    "mean": 0.07194097560975608,
+    "per_day": 0.4915966666666665
+   },
+   "net_cent_grid": 0.07141463414634144,
+   "no_fill": 0,
+   "signal_days": 12,
+   "signals": 26,
+   "total_net": 14.747899999999998,
+   "wins": 25
+  },
+  "q3_1.5": {
+   "filled": 20,
+   "losses": [],
+   "mean_entry_c": 92.55,
+   "mean_model_c": 94.9864335769105,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.14403977269529689,
+    "games": 205,
+    "hi": 0.27792505846153864,
+    "lo": 0.07611139451586249,
+    "mean": 0.16999609756097558,
+    "per_day": 1.1616399999999998
+   },
+   "net_cent_grid": 0.169609756097561,
+   "no_fill": 0,
+   "signal_days": 11,
+   "signals": 20,
+   "total_net": 34.849199999999996,
+   "wins": 20
+  },
+  "q3_2.0": {
+   "filled": 16,
+   "losses": [],
+   "mean_entry_c": 92.875,
+   "mean_model_c": 95.50565987430043,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.11281322494011564,
+    "games": 205,
+    "hi": 0.21897366905140445,
+    "lo": 0.060009539823008856,
+    "mean": 0.13004341463414634,
+    "per_day": 0.8886299999999999
+   },
+   "net_cent_grid": 0.12975609756097561,
+   "no_fill": 0,
+   "signal_days": 11,
+   "signals": 16,
+   "total_net": 26.6589,
+   "wins": 16
+  },
+  "q4_1.0": {
+   "filled": 38,
+   "losses": [
+    {
+     "entry": 9200.0,
+     "ev": "KXNBAGAME-26NOV17CHALAL",
+     "m": -4.0,
+     "net": -23.1288,
+     "p_l": 0.9291608795249748,
+     "per": 4.0,
+     "s": 33.0
+    },
+    {
+     "entry": 9600.0,
+     "ev": "KXNBAGAME-26NOV27DALPHX",
+     "m": 13.0,
+     "net": -24.0672,
+     "p_l": 0.9579394403910909,
+     "per": 4.0,
+     "s": 504.0
+    }
+   ],
+   "mean_entry_c": 94.47368421052632,
+   "mean_model_c": 96.1706547053927,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.4842026280012182,
+    "games": 205,
+    "hi": 0.27087530839373397,
+    "lo": -0.40182952483860807,
+    "mean": -0.004553658536585355,
+    "per_day": -0.03111666666666659
+   },
+   "net_cent_grid": -0.005219512195121933,
+   "no_fill": 6,
+   "signal_days": 21,
+   "signals": 44,
+   "total_net": -0.9334999999999996,
+   "wins": 36
+  },
+  "q4_1.5": {
+   "filled": 33,
+   "losses": [
+    {
+     "entry": 9800.0,
+     "ev": "KXNBAGAME-26NOV17CHALAL",
+     "m": -4.0,
+     "net": -24.5343,
+     "p_l": 0.9661649616244051,
+     "per": 4.0,
+     "s": 27.0
+    },
+    {
+     "entry": 9500.0,
+     "ev": "KXNBAGAME-26NOV27DALPHX",
+     "m": 13.0,
+     "net": -23.8332,
+     "p_l": 0.9606069119680537,
+     "per": 4.0,
+     "s": 482.0
+    }
+   ],
+   "mean_entry_c": 94.6969696969697,
+   "mean_model_c": 96.47022612747233,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.48962169889757845,
+    "games": 205,
+    "hi": 0.2313067634642323,
+    "lo": -0.4429761499606919,
+    "mean": -0.04446000000000002,
+    "per_day": -0.30381000000000014
+   },
+   "net_cent_grid": -0.04512195121951219,
+   "no_fill": 4,
+   "signal_days": 19,
+   "signals": 37,
+   "total_net": -9.114300000000007,
+   "wins": 31
+  },
+  "q4_2.0": {
+   "filled": 25,
+   "losses": [
+    {
+     "entry": 9800.0,
+     "ev": "KXNBAGAME-26NOV17CHALAL",
+     "m": -4.0,
+     "net": -24.5343,
+     "p_l": 0.9661649616244051,
+     "per": 4.0,
+     "s": 27.0
+    }
+   ],
+   "mean_entry_c": 94.8,
+   "mean_model_c": 96.5381785953023,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.37545969881807273,
+    "games": 205,
+    "hi": 0.19678970999458778,
+    "lo": -0.3005700601954068,
+    "mean": 0.02619268292682927,
+    "per_day": 0.17898333333333336
+   },
+   "net_cent_grid": 0.025756097560975626,
+   "no_fill": 4,
+   "signal_days": 16,
+   "signals": 29,
+   "total_net": 5.369499999999999,
+   "wins": 24
+  }
+ },
+ "history_view": {
+  "0.2": {
+   "alpha": 0.02,
+   "chance_of_no_loss": 0.9859907366909192,
+   "detectable_from_outcomes": 0.33550979724962166,
+   "expected_losses": 0.014107496793750727,
+   "games_to_detect_hurdle": 369,
+   "hi": 0.08137419209633662,
+   "history_games": 8577,
+   "history_loss_rate": 0.00011659088259298122,
+   "lo": -0.03551875920443102,
+   "mean": 0.03164292995731636,
+   "net_if_no_losses": 0.04540634146341463,
+   "stressed_mean": -0.19069121951219511
+  },
+  "0.5": {
+   "alpha": 0.02,
+   "chance_of_no_loss": 0.5893480043180573,
+   "detectable_from_outcomes": 2.052192348442162,
+   "expected_losses": 0.5278076434366142,
+   "games_to_detect_hurdle": 13813,
+   "hi": 0.6005848534053463,
+   "history_games": 10231,
+   "history_loss_rate": 0.0035187176229107614,
+   "lo": -0.3224679464281257,
+   "mean": 0.070231567378913,
+   "net_if_no_losses": 0.5851658536585366,
+   "stressed_mean": -0.14654146341463414
+  },
+  "1.0": {
+   "alpha": 0.02,
+   "chance_of_no_loss": 0.1601526173469242,
+   "detectable_from_outcomes": 3.812302891958188,
+   "expected_losses": 1.8214377959535084,
+   "games_to_detect_hurdle": 47670,
+   "hi": 0.713136439499615,
+   "history_games": 11615,
+   "history_loss_rate": 0.011106328024106759,
+   "lo": -0.4459175254814544,
+   "mean": 0.0823470283380403,
+   "net_if_no_losses": 1.8593595121951219,
+   "stressed_mean": -0.19556271995369245
+  },
+  "1.0_max98": {
+   "alpha": 0.02,
+   "chance_of_no_loss": 0.1601526173469242,
+   "detectable_from_outcomes": 3.812302891958188,
+   "expected_losses": 1.8214377959535084,
+   "games_to_detect_hurdle": 47670,
+   "hi": 0.5803643502368869,
+   "history_games": 11615,
+   "history_loss_rate": 0.011106328024106759,
+   "lo": -0.583081582681984,
+   "mean": -0.04115102044244723,
+   "net_if_no_losses": 1.7358614634146343,
+   "stressed_mean": -0.31906076873418
+  }
+ },
+ "last": "2026-12-18",
+ "lock": {
+  "0.2": {
+   "con": {
+    "break_even_loss_rate": 0.009306438712257547,
+    "contracts": 1000.2,
+    "fills": 6,
+    "full_fills": 5,
+    "lost_fills": 0,
+    "max_day_cost": 396.2774,
+    "mean_price_c": 99.0,
+    "median_fill_s": 1.1462705,
+    "median_lock_s": 640.1980206887499,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.06466010126193199,
+     "games": 205,
+     "hi": 0.09695208333333333,
+     "lo": 0.008288444444444444,
+     "mean": 0.04540634146341463,
+     "per_day": 0.31027666666666665
+    },
+    "net_cent_grid": 0.04321951219512195,
+    "return_on_cost": 0.009393862114295638,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.05076444057959518,
+     "games": 205,
+     "hi": 0.07611666666666667,
+     "lo": 0.006507111111111112,
+     "mean": 0.03564829268292683,
+     "per_day": 0.24359666666666666
+    },
+    "total_cost": 990.8916999999999,
+    "total_net": 9.3083
+   },
+   "days": 30,
+   "games": 205,
+   "loss_bound": 0.002,
+   "loss_rate_upper95": 0.024454149490199535,
+   "losses": [],
+   "lost_triggers": 0,
+   "median_avail": 0.0,
+   "median_avail_le98": 0.0,
+   "median_lead": 16.0,
+   "median_s_left": 166.0,
+   "median_span_s": 0.0,
+   "median_vwap": 99.0,
+   "opt": {
+    "break_even_loss_rate": 0.009306693545972593,
+    "contracts": 1002.01,
+    "fills": 6,
+    "full_fills": 5,
+    "lost_fills": 0,
+    "max_day_cost": 396.27729999999997,
+    "mean_price_c": 99.0,
+    "median_fill_s": 1.076141,
+    "median_lock_s": 640.2465058625,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.06462934958934548,
+     "games": 205,
+     "hi": 0.09704166666666665,
+     "lo": 0.008438503198804183,
+     "mean": 0.04548975609756098,
+     "per_day": 0.31084666666666666
+    },
+    "net_cent_grid": 0.04536585365853658,
+    "return_on_cost": 0.009394121758310746,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.05074058703722672,
+     "games": 205,
+     "hi": 0.07618739583333334,
+     "lo": 0.006625027332336819,
+     "mean": 0.035714048780487805,
+     "per_day": 0.24404599999999999
+    },
+    "total_cost": 992.6845999999999,
+    "total_net": 9.325399999999998
+   },
+   "share_with_print": 0.049586776859504134,
+   "triggers": 121,
+   "with_print": 6
+  },
+  "0.2_delay30": {
+   "con": {
+    "break_even_loss_rate": 0.009306423394151461,
+    "contracts": 800.2,
+    "fills": 5,
+    "full_fills": 4,
+    "lost_fills": 0,
+    "max_day_cost": 396.2774,
+    "mean_price_c": 99.0,
+    "median_fill_s": 0.432389,
+    "median_lock_s": 631.6114869725,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.06080437120977412,
+     "games": 205,
+     "hi": 0.08539724770642201,
+     "lo": 9.090909090909091e-06,
+     "mean": 0.036326829268292685,
+     "per_day": 0.24823333333333333
+    },
+    "net_cent_grid": 0.03629268292682927,
+    "return_on_cost": 0.009393846507045701,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.047737317394395816,
+     "games": 205,
+     "hi": 0.06704495412844037,
+     "lo": 7.0707070707070704e-06,
+     "mean": 0.028520000000000004,
+     "per_day": 0.19488666666666668
+    },
+    "total_cost": 792.7529999999999,
+    "total_net": 7.447
+   },
+   "days": 30,
+   "games": 205,
+   "loss_bound": 0.002,
+   "loss_rate_upper95": 0.024454149490199535,
+   "losses": [],
+   "lost_triggers": 0,
+   "median_avail": 0.0,
+   "median_avail_le98": 0.0,
+   "median_lead": 16.0,
+   "median_s_left": 166.0,
+   "median_span_s": 0.0,
+   "median_vwap": 99.0,
+   "opt": {
+    "break_even_loss_rate": 0.009306741811199361,
+    "contracts": 802.01,
+    "fills": 5,
+    "full_fills": 4,
+    "lost_fills": 0,
+    "max_day_cost": 396.27729999999997,
+    "mean_price_c": 99.00000000000001,
+    "median_fill_s": 0.432389,
+    "median_lock_s": 631.6212157250001,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.0607779623620206,
+     "games": 205,
+     "hi": 0.0854705917431193,
+     "lo": 9.444444444444328e-05,
+     "mean": 0.03641024390243902,
+     "per_day": 0.24880333333333332
+    },
+    "net_cent_grid": 0.036341463414634144,
+    "return_on_cost": 0.009394170934618126,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.04771690648064461,
+     "games": 205,
+     "hi": 0.06710288165137618,
+     "lo": 7.414141414141298e-05,
+     "mean": 0.028585756097560977,
+     "per_day": 0.195336
+    },
+    "total_cost": 794.5459,
+    "total_net": 7.464099999999999
+   },
+   "share_with_print": 0.04132231404958678,
+   "triggers": 121,
+   "with_print": 5
+  },
+  "0.5": {
+   "con": {
+    "break_even_loss_rate": 0.014540132360427624,
+    "contracts": 8250.2,
+    "fills": 43,
+    "full_fills": 41,
+    "lost_fills": 0,
+    "max_day_cost": 1385.2005,
+    "mean_price_c": 98.44543889845094,
+    "median_fill_s": 4.014916,
+    "median_lock_s": 757.50740002675,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.6191217695676857,
+     "games": 205,
+     "hi": 1.111150673112341,
+     "lo": 0.2615985312011372,
+     "mean": 0.5851658536585367,
+     "per_day": 3.9986333333333337
+    },
+    "net_cent_grid": 0.5818536585365853,
+    "return_on_cost": 0.014754667174072698,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.5630097405156144,
+     "games": 205,
+     "hi": 0.863532209113857,
+     "lo": 0.12718132592143014,
+     "mean": 0.3839414634146342,
+     "per_day": 2.6236000000000006
+    },
+    "total_cost": 8130.241000000001,
+    "total_net": 119.959
+   },
+   "days": 30,
+   "games": 205,
+   "loss_bound": 0.005,
+   "loss_rate_upper95": 0.01977343816450844,
+   "losses": [],
+   "lost_triggers": 0,
+   "median_avail": 0.0,
+   "median_avail_le98": 0.0,
+   "median_lead": 14.0,
+   "median_s_left": 202.5,
+   "median_span_s": 0.0,
+   "median_vwap": 99.0,
+   "opt": {
+    "break_even_loss_rate": 0.014139378553465181,
+    "contracts": 8402.01,
+    "fills": 43,
+    "full_fills": 42,
+    "lost_fills": 0,
+    "max_day_cost": 1386.0471,
+    "mean_price_c": 98.48832719789668,
+    "median_fill_s": 0.121113,
+    "median_lock_s": 759.812414946,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.6164710047725385,
+     "games": 205,
+     "hi": 1.101489748457712,
+     "lo": 0.25611726066350704,
+     "mean": 0.5795082926829269,
+     "per_day": 3.9599733333333336
+    },
+    "net_cent_grid": 0.5790731707317074,
+    "return_on_cost": 0.014342167894604348,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.5609380333738749,
+     "games": 205,
+     "hi": 0.8521583832293833,
+     "lo": 0.11995170839735615,
+     "mean": 0.3745812195121952,
+     "per_day": 2.559638333333334
+    },
+    "total_cost": 8283.210799999999,
+    "total_net": 118.79919999999998
+   },
+   "share_with_print": 0.2866666666666667,
+   "triggers": 150,
+   "with_print": 43
+  },
+  "1.0": {
+   "con": {
+    "break_even_loss_rate": 0.017131177528089885,
+    "contracts": 22250.0,
+    "fills": 112,
+    "full_fills": 111,
+    "lost_fills": 0,
+    "max_day_cost": 1572.5955,
+    "mean_price_c": 98.16369213483148,
+    "median_fill_s": 6.044473999999999,
+    "median_lock_s": 1226.0805946718501,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.7465664838121876,
+     "games": 205,
+     "hi": 2.4753325280858682,
+     "lo": 1.413784057059745,
+     "mean": 1.8593595121951214,
+     "per_day": 12.70562333333333
+    },
+    "net_cent_grid": 1.8556585365853662,
+    "return_on_cost": 0.01742977001244689,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.5536128478998802,
+     "games": 205,
+     "hi": 0.9394016922341482,
+     "lo": 0.16859455428406803,
+     "mean": 0.4653954980088075,
+     "per_day": 3.180202569726851
+    },
+    "total_cost": 21868.831299999998,
+    "total_net": 381.16869999999994
+   },
+   "days": 30,
+   "games": 205,
+   "loss_bound": 0.012843263950930089,
+   "loss_rate_upper95": 0.018100835987050624,
+   "losses": [],
+   "lost_triggers": 0,
+   "median_avail": 80453.235,
+   "median_avail_le98": 0.0,
+   "median_lead": 14.0,
+   "median_s_left": 301.0,
+   "median_span_s": 105.92700099999999,
+   "median_vwap": 98.77862806454712,
+   "opt": {
+    "break_even_loss_rate": 0.01650108482142857,
+    "contracts": 22400.0,
+    "fills": 112,
+    "full_fills": 112,
+    "lost_fills": 0,
+    "max_day_cost": 1573.9159,
+    "mean_price_c": 98.23117723214287,
+    "median_fill_s": 0.8941205000000001,
+    "median_lock_s": 1227.1098524957251,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.7478005311150446,
+     "games": 205,
+     "hi": 2.4175498996428053,
+     "lo": 1.357211022384175,
+     "mean": 1.8030453658536585,
+     "per_day": 12.32081
+    },
+    "net_cent_grid": 1.8014634146341464,
+    "return_on_cost": 0.016777939016264707,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.5577086402746063,
+     "games": 205,
+     "hi": 0.8809042406840906,
+     "lo": 0.102754290834311,
+     "mean": 0.3996838414593464,
+     "per_day": 2.731172916638867
+    },
+    "total_cost": 22030.3757,
+    "total_net": 369.62429999999995
+   },
+   "share_with_print": 0.6829268292682927,
+   "triggers": 164,
+   "with_print": 112
+  },
+  "1.0_delay30": {
+   "con": {
+    "break_even_loss_rate": 0.018754167865707435,
+    "contracts": 20850.0,
+    "fills": 105,
+    "full_fills": 104,
+    "lost_fills": 0,
+    "max_day_cost": 1572.1882,
+    "mean_price_c": 97.99082973621104,
+    "median_fill_s": 7.466837,
+    "median_lock_s": 1196.9565135021003,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.8235132432038946,
+     "games": 205,
+     "hi": 2.561260947368422,
+     "lo": 1.38743822171019,
+     "mean": 1.9074360975609754,
+     "per_day": 13.034146666666665
+    },
+    "net_cent_grid": 1.9041951219512196,
+    "return_on_cost": 0.019112608942160332,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.6196560341538145,
+     "games": 205,
+     "hi": 1.0990697338003985,
+     "lo": 0.22094896896548308,
+     "mean": 0.6011821786493056,
+     "per_day": 4.108078220770255
+    },
+    "total_cost": 20458.975599999998,
+    "total_net": 391.0244
+   },
+   "days": 30,
+   "games": 205,
+   "loss_bound": 0.012843263950930089,
+   "loss_rate_upper95": 0.018100835987050624,
+   "losses": [],
+   "lost_triggers": 0,
+   "median_avail": 51674.275,
+   "median_avail_le98": 0.0,
+   "median_lead": 14.0,
+   "median_s_left": 301.0,
+   "median_span_s": 72.5136425,
+   "median_vwap": 98.82068260619047,
+   "opt": {
+    "break_even_loss_rate": 0.019025104761904763,
+    "contracts": 21000.0,
+    "fills": 105,
+    "full_fills": 105,
+    "lost_fills": 0,
+    "max_day_cost": 1573.9159,
+    "mean_price_c": 97.96178714285715,
+    "median_fill_s": 1.248324,
+    "median_lock_s": 1198.599963547,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.8341650105975694,
+     "games": 205,
+     "hi": 2.608230517916003,
+     "lo": 1.4229898593137256,
+     "mean": 1.9489131707317076,
+     "per_day": 13.317573333333335
+    },
+    "net_cent_grid": 1.947609756097561,
+    "return_on_cost": 0.019394079149484378,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.6352854886571355,
+     "games": 205,
+     "hi": 1.141221542699679,
+     "lo": 0.24062736905224585,
+     "mean": 0.6332617416120399,
+     "per_day": 4.327288567682272
+    },
+    "total_cost": 20600.472799999996,
+    "total_net": 399.5272
+   },
+   "share_with_print": 0.6402439024390244,
+   "triggers": 164,
+   "with_print": 105
+  },
+  "1.0_max98": {
+   "con": {
+    "break_even_loss_rate": 0.025704428928675135,
+    "contracts": 13843.98,
+    "fills": 71,
+    "full_fills": 69,
+    "lost_fills": 0,
+    "max_day_cost": 1368.565,
+    "mean_price_c": 97.24612286351179,
+    "median_fill_s": 5.1565,
+    "median_lock_s": 1170.7687807342,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.7514450685882742,
+     "games": 205,
+     "hi": 2.3356723868834384,
+     "lo": 1.2756463709167545,
+     "mean": 1.7358614634146343,
+     "per_day": 11.86172
+    },
+    "net_cent_grid": 1.7338536585365854,
+    "return_on_cost": 0.026382578030618394,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.5693928745967289,
+     "games": 205,
+     "hi": 1.3483197506960591,
+     "lo": 0.5481214897460205,
+     "mean": 0.8685351742858676,
+     "per_day": 5.934990357620095
+    },
+    "total_cost": 13488.128399999998,
+    "total_net": 355.85159999999996
+   },
+   "days": 30,
+   "games": 205,
+   "loss_bound": 0.012843263950930089,
+   "loss_rate_upper95": 0.018100835987050624,
+   "losses": [],
+   "lost_triggers": 0,
+   "median_avail": 0.0,
+   "median_avail_le98": 0.0,
+   "median_lead": 14.0,
+   "median_s_left": 301.0,
+   "median_span_s": 0.0,
+   "median_vwap": 97.57526576411428,
+   "opt": {
+    "break_even_loss_rate": 0.024600828671494792,
+    "contracts": 14102.09,
+    "fills": 71,
+    "full_fills": 70,
+    "lost_fills": 0,
+    "max_day_cost": 1370.1846,
+    "mean_price_c": 97.36413467790945,
+    "median_fill_s": 0.276192,
+    "median_lock_s": 1178.38163468125,
+    "net": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.730686886904605,
+     "games": 205,
+     "hi": 2.2773942409674532,
+     "lo": 1.2463719285714288,
+     "mean": 1.6923078048780487,
+     "per_day": 11.564103333333332
+    },
+    "net_cent_grid": 1.6905365853658536,
+    "return_on_cost": 0.025221293389031868,
+    "stressed": {
+     "alpha": 0.02,
+     "days": 30,
+     "detectable": 0.5563067808862773,
+     "games": 205,
+     "hi": 1.2790210972441547,
+     "lo": 0.5064469448283355,
+     "mean": 0.8088109066840407,
+     "per_day": 5.526874529007611
+    },
+    "total_cost": 13755.1669,
+    "total_net": 346.9231
+   },
+   "share_with_print": 0.4329268292682927,
+   "triggers": 164,
+   "with_print": 71
+  }
+ },
+ "looks": 21,
+ "passive": {
+  "9800": {
+   "contracts": 400.0,
+   "filled": 2,
+   "lost_fills": 0,
+   "median_at_level": 0.0,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.07669287119637161,
+    "games": 205,
+    "hi": 0.1008051282051283,
+    "lo": 0.0,
+    "mean": 0.03835512195121955,
+    "per_day": 0.26209333333333357
+   },
+   "triggers": 121
+  },
+  "9900": {
+   "contracts": 1200.0,
+   "filled": 6,
+   "lost_fills": 0,
+   "median_at_level": 12774.59,
+   "net": {
+    "alpha": 0.02,
+    "days": 30,
+    "detectable": 0.06942478836706864,
+    "games": 205,
+    "hi": 0.11125004930947305,
+    "lo": 0.010681250000000008,
+    "mean": 0.05752243902439028,
+    "per_day": 0.3930700000000003
+   },
+   "triggers": 121
+  }
+ },
+ "price_calibration": [
+  {
+   "band": "80-90c",
+   "ci": [
+    -13.053165287733018,
+    0.5381185451337667
+   ],
+   "games": 198,
+   "minutes": 4805,
+   "win_minus_price_c": -6.133402705515088
+  },
+  {
+   "band": "90-95c",
+   "ci": [
+    -5.658435242641595,
+    5.763281396339084
+   ],
+   "games": 189,
+   "minutes": 2206,
+   "win_minus_price_c": 0.9882139619220308
+  },
+  {
+   "band": "95-97c",
+   "ci": [
+    -5.169844101532902,
+    3.593318356374808
+   ],
+   "games": 145,
+   "minutes": 894,
+   "win_minus_price_c": -0.5201342281879194
+  },
+  {
+   "band": "97-98.5c",
+   "ci": [
+    0.7536261641955282,
+    2.5049751243781095
+   ],
+   "games": 127,
+   "minutes": 582,
+   "win_minus_price_c": 1.986254295532646
+  },
+  {
+   "band": "98.5-99.6c",
+   "ci": [
+    -0.8438416960093896,
+    1.5
+   ],
+   "games": 136,
+   "minutes": 678,
+   "win_minus_price_c": 0.7625368731563422
+  }
+ ],
+ "score_mismatch": 0
+}
