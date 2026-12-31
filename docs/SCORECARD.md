@@ -49,3 +49,16 @@ bonus-flag fixes. The 001s scenario was never run on the sealed period. See `exp
 | Automatic basketball forecasts beat ordinary context | unsupported | FD vs FC: Brier gain -5.43e-05 (relative -0.10%), one-sided 97.5% bounds [-1.26e-04, +2.33e-05] | FC | 107 | 16 | 18180 | n/a | n/a | n/a | n/a | n/a | backfill, play-by-play (sealed period) | Hurdle: relative gain >= 0.2 percent. Practically relevant: False. Superseded: the 001 label window overlapped points already visible at the decision |
 | Incremental price prediction (120 s) | not yet run | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | prints, print resolution (scenario) | 001s_sealed.json not found or without price_prediction |
 | Net paper profitability (scenario) | not yet run | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | SCENARIO: historical prints, no depth | 001s_sealed.json not found |
+
+## Experiment 006: is a near-certain winner still for sale below its true value?
+
+Buy the leader once the lead is historically safe, up to 200 contracts at 99c or less, hold to the end. Scenario on historical
+prints, never a live result. Confirm: 86 games on 11 game days, 2026-12-19 to 2026-12-30, one logged run. Details:
+`experiments/006/results/summary.md`. (This block is appended by hand; `runmon evaluate` rewrites this file without it.)
+
+| Claim | Verdict | Result per eligible game | With the loss rate from ESPN history | Triggers | Fills | Lost | Notes |
+|---|---|---|---|---|---|---|---|
+| L1. Leader past the 1% safe-lead table | fails | -$0.47 [-6.70, +2.21], hurdle +$0.25 | -$0.01 [-0.65, +0.60] | 72 | 44 | 1 | Explore +$1.86 with no loss in 164 triggers; +$0.08 once history's loss rate is charged |
+| L2. Leader past the 0.5% table | inconclusive, keep accruing | +$0.25 [+0.05, +0.48], hurdle +$0.25 | -$0.26 [-0.60, +0.04] | 62 | 10 | 0 | Would have scraped through the first-planned rule; the stricter risk charge, frozen before these games were opened, is not met |
+| Win-probability model adds to the Kalshi price | no evidence | weight +0.19 [-0.36, +0.70] on 205 explore games | n/a | n/a | n/a | n/a | The market subsumes the model |
+| Bill James safe-lead rule | n/a (history) | 2 losses in 16,564 "safe" leads, 2010 to 2026 | n/a | n/a | n/a | n/a | Median first call 82 s before the end |

@@ -141,3 +141,21 @@ spread per game is about $19 for L1 and $10 for L2, so seeing +$0.25 per game fr
 needs about 48,000 games for L1 and 14,000 for L2. A confirm block of about 90 games will most likely show zero or one
 loss, and that alone decides the sign. A resampling interval on a sample without a loss cannot see the risk; the
 history-adjusted line is the one to read.
+
+## Stage 3 result (one logged run, 2026-12-31; nothing above was changed)
+
+86 games on 11 game days, 2026-12-19 to 2026-12-30, every closed game in that range. `results/confirm.json`.
+
+| | Triggers | Filled | Lost | Net per game | One-sided bounds | Planned stress | Corrected stress | History-adjusted | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| L1 (1.0% table) | 72 | 44 | 1 | -$0.474 | [-6.70, +2.21] at 1% | -$1.79 | -$0.30 | -$0.01 [-0.65, +0.60] | fails |
+| L2 (0.5% table) | 62 | 10 | 0 | +$0.250 | [+0.05, +0.48] at 0.5% | +$0.13 | -$0.47 | -$0.26 [-0.60, +0.04] | inconclusive, keep accruing |
+
+L1 fails because its mean is below zero with the sample met. That rests on one lost game (LAC at IND, 29 December, 20 up
+with 11:45 left); the interval is wide and the result alone does not show that the true mean is negative. L2 meets every
+condition of the rule as first planned, the hurdle by $0.0001 and on ten fills. It is held back only by the corrected
+stress line that was added in the freeze commit, before these games were opened. The smallest effect detectable from
+outcomes is about $6.60 (L1) and $3.70 (L2) per game.
+
+The market also subsumes the model in the fourth quarter here (model -0.72 [-1.97, +0.73]); over all minutes 11 days are too
+few to say (+0.51 [-1.46, +1.91]).
