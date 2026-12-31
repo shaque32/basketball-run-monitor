@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 
 from runmon.xmkt.ladders import PatientRest, list_markets
 
@@ -12,6 +13,7 @@ from .brackets import SERIES, event_ticker
 ROOT = "data/raw/weather/kalshi"
 CONFIRM_FROM = dt.date(2026, 11, 1)
 FORWARD_FROM = dt.date(2026, 12, 31)
+ARCHIVED_BEFORE = dt.date(2026, 11, 20)      # well inside the exchange's historical cutoff of 2026-11-25
 
 
 class Sealed(PermissionError):
@@ -46,7 +48,10 @@ def fetch_event(k, city: str, day: dt.date, root: str = ROOT, confirm_unlocked: 
     if os.path.exists(p):
         return json.load(open(p))
     os.makedirs(root, exist_ok=True)
-    ms, src = list_markets(k, ev)
+    if day < ARCHIVED_BEFORE:       # skips a call that is known to return an empty list
+        ms, src = list(k.paginate("/historical/markets", "markets", event_ticker=ev, limit=1000)), "historical"
+    else:
+        ms, src = list_markets(k, ev)
     rec = {"event": ev, "src": src, "markets": ms, "candles": {}}
     if ms:
         lo, hi = min(_ts(m["open_time"]) for m in ms), max(_ts(m["close_time"]) for m in ms) + 3600
@@ -64,10 +69,13 @@ def fetch_event(k, city: str, day: dt.date, root: str = ROOT, confirm_unlocked: 
     return rec
 
 
-def download(days, cities=tuple(SERIES), per_second: float = 1.8, log=print, confirm_unlocked: bool = False) -> None:
+def download(days, cities=tuple(SERIES), per_second: float = 1.9, log=print, confirm_unlocked: bool = False,
+             workers: int = 3) -> None:
+    """All events of the given days; the workers share one request cap."""
     for d in days:
         check_open(d, confirm_unlocked)
     k = PatientRest(per_second=per_second)
-    for i, d in enumerate(days):
-        n = [len(fetch_event(k, c, d, confirm_unlocked=confirm_unlocked)["markets"]) for c in cities]
-        log(f"{d} {n} req={k.n_requests} 429={k.n_429}")
+    with ThreadPoolExecutor(workers) as ex:
+        for d in days:
+            n = list(ex.map(lambda c: len(fetch_event(k, c, d, confirm_unlocked=confirm_unlocked)["markets"]), cities))
+            log(f"{d} {n} req={k.n_requests} 429={k.n_429}")

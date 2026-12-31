@@ -216,3 +216,15 @@ Cervone, D'Amour, Bornn, Goldsberry, "A Multiresolution Stochastic Process Model
   in `data/raw/kalshi`, and the script still prints "ok". Six more games failed on 429. Experiment 007 fetched what it
   needed into `data/raw/kalshi_x`; the script itself is unchanged.
 - Polymarket taker fee: 0 for games up to 2026-10-31, 0.05 x P x (1-P) from 2026-11-01 (`feeSchedule`).
+
+## 14. Added 2026-12-31 for experiment 008: weather brackets and public forecasts
+
+| Source / endpoint | Coverage | Timestamps | Precision | Auth / cost | Historical | Missing |
+|---|---|---|---|---|---|---|
+| NOAA National Blend of Models text bulletins, `https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.YYYYMMDD/HH/text/blend_{nbptx,nbhtx,nbstx}.tHHz` | 9,591 stations; every 07Z and 13Z percentile file and 13Z hourly file from 2026-02-28 to 10-31 present (738 files) | S3 `LastModified` is the only publication time and is used as such. Median delay after the nominal hour: 75 min (07Z percentiles), 65 min (13Z percentiles), 64 min (13Z hourly); 99% within 116 min | whole degrees F; 10, 25, 50, 75, 90% points | none, free; US government data | yes | five late files: both 13Z files of 2026-05-04 (29 h, re-uploaded or late) and 05-05 (version change), 13Z hourly 08-31, 07Z 09-24. Late files are not used |
+| Same, layout | version 4.3 until the 07Z run of 2026-05-05, version 5.0 from the 13Z run that day; column layout differs, row names do not | issue time in each station header | n/a | | | the percentile and short-range files of 13Z no longer hold the same day's maximum; the 07Z percentile file does |
+| NWS daily climate reports through the Iowa Environmental Mesonet, `https://mesonet.agron.iastate.edu/geojson/cli.py?dt=YYYY-MM-DD` | all 7 stations, 2026-03-01 to 10-31 | product id carries the issue time of the text used; may be a corrected later issue | whole degrees F | none; used at 1 request per second | yes | KMIA one day in the warm-up |
+| Kalshi `KXHIGH*` events and hourly candles | see `experiments/008/results/settlement.json` | as section 1 and 13 | cents | as section 13 | yes, from `/historical/markets` | no size, nothing inside the hour. `rules_primary` names the station and the settlement source; `expiration_value` holds the settled temperature |
+
+- The public allowance (600 tokens, about 200 a second) was often drained by others behind the same address on 2026-12-31:
+  about 4 in 10 requests were refused with nothing else of ours running. We backed off and did not use a second host name.
