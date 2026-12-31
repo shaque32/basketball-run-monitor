@@ -1,0 +1,168 @@
+{
+ "games": 242,
+ "game_days": 55,
+ "game_ladders": 484,
+ "minutes": 124510,
+ "rules": {
+  "a_spread": {
+   "episodes_at_one_close": 3,
+   "persistent_episodes": 0,
+   "net_cents_at_that_close": [
+    0.10199999999999966,
+    0.3980000000000001,
+    0.6059999999999999,
+    0.6579999999999998
+   ],
+   "dollars_per_game_10ct_if_filled_at_that_close": 0.0004479338842975205,
+   "episodes_crossed_before_fees": 20,
+   "persistent_pregame": 0,
+   "persistent_ingame": 0,
+   "games_with_persistent": 0,
+   "share_of_games": 0.0,
+   "net_cents": null,
+   "minutes_persisting": null,
+   "pool_dollars_per_game_10ct": 0.0,
+   "pool_dollars_per_game_day_10ct": 0.0,
+   "boot": {
+    "mean_per_game": 0.0,
+    "lo975": 0.0,
+    "hi975": 0.0,
+    "games": 242,
+    "days": 55
+   }
+  },
+  "a_total": {
+   "episodes_at_one_close": 7,
+   "persistent_episodes": 0,
+   "net_cents_at_that_close": [
+    0.027999999999999553,
+    0.14900000000000085,
+    0.5794000000000001,
+    0.6579999999999998
+   ],
+   "dollars_per_game_10ct_if_filled_at_that_close": 0.0007504132231404957,
+   "episodes_crossed_before_fees": 23,
+   "persistent_pregame": 0,
+   "persistent_ingame": 0,
+   "games_with_persistent": 0,
+   "share_of_games": 0.0,
+   "net_cents": null,
+   "minutes_persisting": null,
+   "pool_dollars_per_game_10ct": 0.0,
+   "pool_dollars_per_game_day_10ct": 0.0,
+   "boot": {
+    "mean_per_game": 0.0,
+    "lo975": 0.0,
+    "hi975": 0.0,
+    "games": 242,
+    "days": 55
+   }
+  },
+  "b": {
+   "episodes_at_one_close": 2,
+   "persistent_episodes": 0,
+   "net_cents_at_that_close": [
+    0.21329999999999089,
+    0.47049999999999537,
+    0.7276999999999999,
+    0.792000000000001
+   ],
+   "dollars_per_game_10ct_if_filled_at_that_close": 0.0003888429752066077,
+   "episodes_crossed_before_fees": 55,
+   "persistent_pregame": 0,
+   "persistent_ingame": 0,
+   "games_with_persistent": 0,
+   "share_of_games": 0.0,
+   "net_cents": null,
+   "minutes_persisting": null,
+   "pool_dollars_per_game_10ct": 0.0,
+   "pool_dollars_per_game_day_10ct": 0.0,
+   "boot": {
+    "mean_per_game": 0.0,
+    "lo975": 0.0,
+    "hi975": 0.0,
+    "games": 242,
+    "days": 55
+   }
+  },
+  "c": {
+   "episodes_at_one_close": 3,
+   "persistent_episodes": 0,
+   "net_cents_at_that_close": [
+    0.052199999999999816,
+    0.1489999999999953,
+    0.5561999999999998,
+    0.6580000000000009
+   ],
+   "dollars_per_game_10ct_if_filled_at_that_close": 0.0003450413223140484,
+   "episodes_crossed_before_fees": 53,
+   "persistent_pregame": 0,
+   "persistent_ingame": 0,
+   "games_with_persistent": 0,
+   "share_of_games": 0.0,
+   "net_cents": null,
+   "minutes_persisting": null,
+   "pool_dollars_per_game_10ct": 0.0,
+   "pool_dollars_per_game_day_10ct": 0.0,
+   "boot": {
+    "mean_per_game": 0.0,
+    "lo975": 0.0,
+    "hi975": 0.0,
+    "games": 242,
+    "days": 55
+   }
+  },
+  "d": {
+   "episodes_at_one_close": 0,
+   "persistent_episodes": 0,
+   "net_cents_at_that_close": null,
+   "dollars_per_game_10ct_if_filled_at_that_close": 0.0,
+   "episodes_crossed_before_fees": 129,
+   "persistent_pregame": 0,
+   "persistent_ingame": 0,
+   "games_with_persistent": 0,
+   "share_of_games": 0.0,
+   "net_cents": null,
+   "minutes_persisting": null,
+   "pool_dollars_per_game_10ct": 0.0,
+   "pool_dollars_per_game_day_10ct": 0.0,
+   "boot": {
+    "mean_per_game": 0.0,
+    "lo975": 0.0,
+    "hi975": 0.0,
+    "games": 242,
+    "days": 55
+   }
+  },
+  "all": {
+   "episodes_at_one_close": 15,
+   "persistent_episodes": 0,
+   "net_cents_at_that_close": [
+    0.027999999999999553,
+    0.14900000000000085,
+    0.6580000000000005,
+    0.792000000000001
+   ],
+   "dollars_per_game_10ct_if_filled_at_that_close": 0.0019322314049586722,
+   "episodes_crossed_before_fees": 280,
+   "persistent_pregame": 0,
+   "persistent_ingame": 0,
+   "games_with_persistent": 0,
+   "share_of_games": 0.0,
+   "net_cents": null,
+   "minutes_persisting": null,
+   "pool_dollars_per_game_10ct": 0.0,
+   "pool_dollars_per_game_day_10ct": 0.0,
+   "boot": {
+    "mean_per_game": 0.0,
+    "lo975": 0.0,
+    "hi975": 0.0,
+    "games": 242,
+    "days": 55
+   }
+  }
+ },
+ "games_with_any_pair_crossed_before_fees": 117,
+ "best_net_cents_any_game": -0.4019999999999954,
+ "share_of_game_ladders": 0.0
+}

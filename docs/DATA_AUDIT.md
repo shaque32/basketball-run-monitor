@@ -197,3 +197,22 @@ Cervone, D'Amour, Bornn, Goldsberry, "A Multiresolution Stochastic Process Model
 - The Schilling and Cervone et al. summaries (general knowledge).
 - Inspection of the 2 non-truncated continuity-violation games (26NOV11BKNNOP, 26OCT20OKCSAS).
 - Lead-lag: single-market last-print proxy, 40 games, 1 s time resolution; no quote-based or statsperform comparison.
+
+## 13. Added 2026-12-31 for experiment 007: Kalshi ladders and Polymarket
+
+| Source / endpoint | Coverage | Timestamps | Precision | Auth / cost | Historical | Missing |
+|---|---|---|---|---|---|---|
+| Kalshi series `KXNBASPREAD`, `KXNBATOTAL` | about 33 spread and 29 total strikes per game; earliest market created 2026-10-16 (for 26OCT20BOSDET). Earlier seasons not checked | as KXNBAGAME | cents | same fee type and multiplier (1) as KXNBAGAME | yes | strikes are added during play around the running score, so filter on `created_time` before choosing any |
+| Kalshi `GET /markets/candlesticks` (batch, up to 100 tickers, 10,000 periods) | markets settled after the cutoff | `end_period_ts` | 4 dp | 50 tokens however many tickers | no | minutes with no quote change are left out: carry forward (211 gaps, 0 mismatches in one file); no size |
+| Kalshi `GET /historical/markets`, `/historical/markets/{t}/candlesticks`, `/historical/trades` | markets settled before the cutoff, 2026-11-25 on this date | same | fields without the `_dollars` suffix in candles | 100, 50 and 10 tokens | yes | one request per market |
+| Polymarket `GET gamma-api.polymarket.com/events?slug=nba-{away}-{home}-{date}` | 410 of 410 explore games; date is US Eastern; team codes equal Kalshi's; away team is outcome 0 | `gameStartTime` | n/a | none | yes | live best bid and ask only |
+| Polymarket `GET data-api.polymarket.com/v2/trades?condition=` | winner prints, 1,177,253 in 410 games from 6 h before the start | `timestamp` = settlement **block** time, later than the match by an unmeasured delay | 1 s; price 0.001 | none; the documented limit is 300 per 10 s, we use at most 2 per s | yes | no historical quotes. v1 is retired (HTTP 410). Rows carry wallet addresses and names, which we drop |
+
+- **The public Kalshi allowance is a token bucket** (seen in the 429 headers: limit 600, refilling about 200 a second,
+  shared by everyone behind one address). `/markets` costs 100, `/events/{t}` with nested markets costs too little to be
+  reported. This answers part of the "exact unauthenticated rate limit" item in section 12.
+- **Hole in the shared winner download (2026-12-31).** `scripts/backfill_kalshi.py` reads markets from `/events/{t}`, which
+  returns an empty list for games settled before the cutoff. 197 of 410 explore games therefore have no candles or trades
+  in `data/raw/kalshi`, and the script still prints "ok". Six more games failed on 429. Experiment 007 fetched what it
+  needed into `data/raw/kalshi_x`; the script itself is unchanged.
+- Polymarket taker fee: 0 for games up to 2026-10-31, 0.05 x P x (1-P) from 2026-11-01 (`feeSchedule`).

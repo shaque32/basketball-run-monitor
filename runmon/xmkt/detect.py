@@ -115,8 +115,9 @@ def rule_of(lo: Contract, hi: Contract) -> str:
     return "a_spread" if lo.kind == hi.kind else "b"
 
 
-def hard_arbs(g: Game, lot: int = LOT) -> list[dict]:
-    """Every (minute, pair) whose net edge at the minute close is positive, with the edge that survives to t+1."""
+def hard_arbs(g: Game, lot: int = LOT, before_fees: bool = False) -> list[dict]:
+    """Every (minute, pair) whose net edge at the minute close is positive, with the edge that survives to t+1.
+    before_fees=True returns every pair out of order before fees (a crossed pair that costs may eat)."""
     out = []
     worst = [next_minute_worst(c) for c in g.contracts]
     fee_b = [taker_fee(c.bid, lot) for c in g.contracts]
@@ -128,7 +129,7 @@ def hard_arbs(g: Game, lot: int = LOT) -> list[dict]:
             with np.errstate(invalid="ignore"):
                 gross = hi.bid - lo.ask
                 net0 = gross - fee_b[j] - fee_a[i]
-                k = np.flatnonzero(net0 > 1e-9)
+                k = np.flatnonzero((gross if before_fees else net0) > 1e-9)
             if not len(k):
                 continue
             sb, ba = worst[j][0][k], worst[i][1][k]

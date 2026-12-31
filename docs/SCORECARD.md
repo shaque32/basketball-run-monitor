@@ -62,3 +62,15 @@ prints, never a live result. Confirm: 86 games on 11 game days, 2026-12-19 to 20
 | L2. Leader past the 0.5% table | inconclusive, keep accruing | +$0.25 [+0.05, +0.48], hurdle +$0.25 | -$0.26 [-0.60, +0.04] | 62 | 10 | 0 | Would have scraped through the first-planned rule; the stricter risk charge, frozen before these games were opened, is not met |
 | Win-probability model adds to the Kalshi price | no evidence | weight +0.19 [-0.36, +0.70] on 205 explore games | n/a | n/a | n/a | n/a | The market subsumes the model |
 | Bill James safe-lead rule | n/a (history) | 2 losses in 16,564 "safe" leads, 2010 to 2026 | n/a | n/a | n/a | n/a | Median first call 82 s before the end |
+
+## Experiment 007: do Kalshi's markets contradict each other, or Polymarket, by more than costs?
+
+Explore only: 2026-10-20 to 2026-12-18, 36 looks. Scenario on minute quotes and prints, no depth, never a live result.
+Nothing was frozen and the confirm games were not opened. Details: `experiments/007/results/summary.md`. (This block is
+appended by hand; `runmon evaluate` rewrites this file without it.)
+
+| Family | Verdict | Result | Games | Game days | Bar |
+|---|---|---|---|---|---|
+| F1. Kalshi winner, spread and total quotes against each other | closed (no opportunity) | 0 persistent contradictions after fees in 484 game-ladders; 15 at a single minute close, median 0.15c | 242 | 55 | 1 in 50 game-ladders and $0.03 per game |
+| F2. Kalshi following Polymarket's winner price | closed (no opportunity) | Kalshi moves about 1 s before Polymarket's recorded time; 3c gap sold after 120 s: -$2.30 per game [-2.89, -1.79], 1,592 fills | 283 | 55 | Kalshi later by at least 2 s |
+| F3. A strike left behind by its neighbours, held to the end | closed (no opportunity) | -$0.02 to -$0.66 per game over four versions, 343 trades, no positive lower bound | 242 | 55 | lower bound above zero |

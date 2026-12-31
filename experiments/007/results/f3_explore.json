@@ -1,0 +1,67 @@
+{
+ "games": 242,
+ "game_days": 55,
+ "signals_minutes": 2044,
+ "looks": [
+  {
+   "kind": "spread",
+   "phase": "pregame",
+   "signal_minutes": 145,
+   "trades": 18,
+   "mean_net_cents": -7.496888888888889,
+   "mean_edge_vs_fit_cents": 3.0570767195767212,
+   "per_game_10ct": {
+    "mean_per_game": -0.05576198347107437,
+    "lo975": -0.2238033261324954,
+    "hi975": 0.10682804827158404,
+    "games": 242,
+    "days": 55
+   }
+  },
+  {
+   "kind": "spread",
+   "phase": "ingame",
+   "signal_minutes": 780,
+   "trades": 139,
+   "mean_net_cents": -2.5361366906474827,
+   "mean_edge_vs_fit_cents": -3.2127969053328758,
+   "per_game_10ct": {
+    "mean_per_game": -0.14567066115702482,
+    "lo975": -0.5652223084465413,
+    "hi975": 0.3111394112007403,
+    "games": 242,
+    "days": 55
+   }
+  },
+  {
+   "kind": "total",
+   "phase": "pregame",
+   "signal_minutes": 1,
+   "trades": 1,
+   "mean_net_cents": -38.632,
+   "mean_edge_vs_fit_cents": 2.749999999999997,
+   "per_game_10ct": {
+    "mean_per_game": -0.015963636363636364,
+    "lo975": -0.048695798319327736,
+    "hi975": 0.0,
+    "games": 242,
+    "days": 55
+   }
+  },
+  {
+   "kind": "total",
+   "phase": "ingame",
+   "signal_minutes": 1118,
+   "trades": 185,
+   "mean_net_cents": -8.625794594594595,
+   "mean_edge_vs_fit_cents": -1.8681209781209782,
+   "per_game_10ct": {
+    "mean_per_game": -0.6594099173553719,
+    "lo975": -1.0783742987085798,
+    "hi975": -0.22672192191844304,
+    "games": 242,
+    "days": 55
+   }
+  }
+ ]
+}

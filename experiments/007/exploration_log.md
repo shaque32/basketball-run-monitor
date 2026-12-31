@@ -1,5 +1,7 @@
 # Experiment 007 exploration log (explore block 2026-10-20 to 2026-12-18 only)
 
+Status: 36 of 40 looks used, all three families closed, nothing frozen.
+
 Cap: 40 looks. The first 28 were listed here, with their kill rules, before any price from two markets was compared.
 "Closed" = stopped by its own rule. Numbers are filled in by `python -m runmon.exp007 explore` (results/*.json).
 
@@ -34,3 +36,22 @@ strike. Rule: every explore game dated 2026-11-25 or later, plus every third old
 games only if the request allowance leaves time. Strikes: the 9 nearest the main line among those LISTED BEFORE THE TIP
 (Kalshi adds strikes around the running score during play). Spread line = the line implied by the last Polymarket
 winner price before the scheduled start (normal, sd 12.5 points); totals = the middle of the listed ladder.
+
+## Results
+
+| # | Result | Status |
+|---|---|---|
+| 1-5 | persistent net-positive violations: 0, 0, 0, 0, 0 in 242 games (at one minute close: 3, 7, 2, 3, 0) | closed |
+| 6 | 0 of 484 game-ladders, $0.00 per game; $0.002 per game if filled at that close without delay | closed (bars: 1 in 50, $0.03) |
+| 7 | peak correlation 0.19 at lag -1 s: Kalshi first | closed (bar: Kalshi later by 2 s or more) |
+| 8 | peak 0.05 at lag 0 | closed |
+| 9 | peak 0.27 at lag -1 s | closed |
+| 10-21 | all 12 negative, -$0.95 to -$3.98 per game; the best upper bound is +$0.55 | closed |
+| 22-24 | -$0.07, -$0.08, -$0.10 per game on 46, 11 and 9 fills | closed |
+| 25-28 | -$0.06, -$0.15, -$0.02, -$0.66 per game; no lower bound above zero | closed |
+| 29-34 | all 6 negative: -$2.53, -$1.20, -$1.88, -$1.32, -$1.11, -$0.40 per game | closed |
+| 35-36 | locks one second later: -1.3c and -2.2c a contract on average | closed |
+
+F1 was also run on 23, 147 and 148 games while the download was going, F2 on 21 and 154 games, F3 on 23 and 148. The same
+looks were repeated on more data; no threshold was changed after any of them. Looks 29-36 were added after the 154-game
+pass, to give Polymarket a better chance, not to rescue a result. The same-second pool in f2_explore.json is descriptive.

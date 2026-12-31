@@ -1,0 +1,14 @@
+experiment: "007"
+explore: {from: 2026-10-20, to: 2026-12-18}
+confirm: {from: 2026-12-19, exclude: [26DEC30HOUGSW, 26DEC30PHIPHX]}
+error_budget_one_sided: 0.02
+max_candidates: 2
+candidates: []            # exploration closed F1, F2 and F3: nothing frozen, no confirm run
+minimum_sample: {game_days: 30, filled_signals: 50}
+lot_contracts: 10
+fees: {kalshi_taker_rate: 0.07, kalshi_grid_dollars: 0.0001, polymarket_taker_rate: "per game, 0.00 before 2026-11-01, 0.05 after"}
+ladder: {strikes_per_ladder: 9, listed_before: scheduled start, hours_before: 6, margin_sd_points: 12.5}
+F1: {persist: next minute, fill: worse of close and worst quote of next minute, kill_share_of_game_ladders: 0.02, kill_pool_dollars_per_game: 0.03}
+F2: {gaps_dollars: [0.02, 0.03, 0.04], delays_s: [1, 2], bracket_s: 3, hold_s: 120, lock_s: 120, exit_wait_s: 60, pregame_window_s: 1800, clock_shift_s: [2, 3, 4], kill_lag_s: 2, kill_share_of_minutes: 0.005}
+F3: {margin_dollars: 0.01, max_reference_spread: 0.03, min_references: 3}
+bootstrap: {unit: game day, resamples: 10000, seed: 7}

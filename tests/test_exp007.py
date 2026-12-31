@@ -184,3 +184,21 @@ def test_strike_choice_uses_only_strikes_listed_before_the_tip():
     c = LD.choose({"winner": [], "spread": sp, "total": to + late}, "H", .5 + .5 * .6826894921, "2026-11-02T00")   # 1 sd: line 12.5
     assert sorted(LD.signed_x(m, "H") for m in c["spread"]) == [8.5 + i for i in range(9)]
     assert sorted(int(m["ticker"]) for m in c["total"]) == list(range(212, 230, 2))
+
+
+def test_confirm_gate_and_access_log(tmp_path, monkeypatch):
+    from runmon.eval.guards import SealedTestReused
+    monkeypatch.setattr(exp007, "EXP", str(tmp_path))
+    with pytest.raises(SystemExit):                      # no committed protocol and config: refused
+        exp007.confirm()
+    monkeypatch.setattr(exp007, "frozen_config", lambda: {"candidates": []})
+    assert "nothing was frozen" in exp007.confirm() and not (tmp_path / "access_log.jsonl").exists()
+    for f in ("config.yaml", "protocol.md"):
+        (tmp_path / f).write_text("x")
+    monkeypatch.setattr(exp007, "frozen_config", lambda: {"candidates": [{"id": "X"}]})
+    exp007.ExperimentAccessLog(f"{tmp_path}/access_log.jsonl").record("007-confirm", "h", "first run")
+    with pytest.raises(SealedTestReused):
+        exp007.confirm()
+    monkeypatch.setattr(exp007, "frozen_config", lambda: {"candidates": [{}, {}, {}]})
+    with pytest.raises(SystemExit):
+        exp007.confirm()

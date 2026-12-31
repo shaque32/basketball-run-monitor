@@ -8,7 +8,10 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from statistics import NormalDist
+
+from runmon.adapters.kalshi_rest import KalshiRest
 
 N_STRIKES = 9
 MARGIN_SD = 12.5          # points; only used to turn a winner price into a central spread line for choosing strikes
@@ -37,11 +40,28 @@ def choose(markets: dict, home_id: str, home_prob: float, before: str | None = N
     return {"winner": list(markets["winner"]), "spread": sp, "total": to}
 
 
+class PatientRest(KalshiRest):
+    """Same read-only client and request cap; exponential backoff on 429 of 1, 2, 4, 8 s and then every 8 s. The public
+    bucket (600 tokens, about 200 a second, shared by everyone behind one address) refills within 3 s, so waiting a
+    minute gains nothing. Costs seen on 2026-12-31: /markets and /historical/markets 100, candles 50, trades 50
+    (historical 10), /events with nested markets too low to be reported."""
+
+    def get(self, path, retries: int = 25, **params):
+        for i in range(retries):
+            try:
+                return super().get(path, retries=1, **params)
+            except RuntimeError as e:
+                if i == retries - 1:
+                    raise
+                time.sleep(min(8.0, 2.0 ** i) if "429" in str(e) else 0.0)
+
+
 def list_markets(k, event_ticker: str) -> tuple[list, str]:
-    """(markets, 'live' or 'historical'). The live list is empty for markets settled before the historical cutoff."""
-    r = list(k.paginate("/markets", "markets", event_ticker=event_ticker, limit=1000))
-    if r:
-        return r, "live"
+    """(markets, 'live' or 'historical'). The nested list is empty for markets settled before the historical cutoff."""
+    r = k.get(f"/events/{event_ticker}", with_nested_markets="true")
+    ms = (r.get("event") or {}).get("markets") or r.get("markets") or []
+    if ms:
+        return ms, "live"
     return list(k.paginate("/historical/markets", "markets", event_ticker=event_ticker, limit=1000)), "historical"
 
 

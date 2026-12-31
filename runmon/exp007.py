@@ -107,10 +107,9 @@ def backfill_running() -> bool:
 
 
 def fetch_kalshi(block: str) -> None:
-    from runmon.adapters.kalshi_rest import KalshiRest
     if backfill_running():
         raise SystemExit("the shared Kalshi download is still running: it needs the whole request allowance")
-    k = KalshiRest(per_second=1.2)
+    k = LD.PatientRest(per_second=1.8)
 
     def one(g):
         p = load_pm(g["ev"])
@@ -212,10 +211,11 @@ def run_f1(block="explore") -> dict:
         games.append(g)
         mins += int(sum(np.isfinite(c.bid) | np.isfinite(c.ask) for c in x.contracts).astype(bool).sum())
         ladders |= {(g["ev"], c.kind) for c in x.contracts if c.kind != "winner"}
-        rows += D.hard_arbs(x)
+        rows += D.hard_arbs(x, before_fees=True)
     days = {g["ev"]: g["date"] for g in games}
     ep_close = D.episodes(rows, field_="net_close")
     ep = D.episodes(rows)
+    ep_gross = D.episodes(rows, field_="gross")
     out = {"games": len(games), "game_days": len(set(days.values())), "game_ladders": len(ladders), "minutes": mins, "rules": {}}
     rules = ["a_spread", "a_total", "b", "c", "d"]
     for r in rules + ["all"]:
@@ -224,7 +224,10 @@ def run_f1(block="explore") -> dict:
         v = {k: 0.0 for k in days}
         for z in e:
             v[z["ev"]] += 10 * z["net_exec"]
-        out["rules"][r] = {"episodes_at_one_close": len(c), "persistent_episodes": len(e), "persistent_pregame": sum(not z["ingame"] for z in e),
+        out["rules"][r] = {"episodes_at_one_close": len(c), "persistent_episodes": len(e),
+                           "net_cents_at_that_close": np.percentile([100 * z["net_close"] for z in c], [10, 50, 90, 100]).tolist() if c else None,
+                           "dollars_per_game_10ct_if_filled_at_that_close": 10 * sum(z["net_close"] for z in c) / max(1, len(days)),
+                           "episodes_crossed_before_fees": sum(r in ("all", z["rule"]) for z in ep_gross), "persistent_pregame": sum(not z["ingame"] for z in e),
                            "persistent_ingame": sum(z["ingame"] for z in e),
                            "games_with_persistent": len({z["ev"] for z in e}), "share_of_games": len({z["ev"] for z in e}) / max(1, len(days)),
                            "net_cents": np.percentile([100 * z["net_exec"] for z in e], [10, 50, 90, 100]).tolist() if e else None,
@@ -232,9 +235,12 @@ def run_f1(block="explore") -> dict:
                            "pool_dollars_per_game_10ct": sum(v.values()) / max(1, len(v)), "pool_dollars_per_game_day_10ct": sum(v.values()) / max(1, len(set(days.values()))),
                            **({"boot": boot(v, days)} if v else {})}
     lad = {(z["ev"], "total" if z["rule"] == "a_total" else "spread") for z in ep if z["rule"] != "d"}
+    best = {k: max((z["net_exec"] for z in rows if z["ev"] == k and np.isfinite(z["net_exec"])), default=None) for k in days}
+    out["games_with_any_pair_crossed_before_fees"] = sum(v is not None for v in best.values())
+    out["best_net_cents_any_game"] = 100 * max((v for v in best.values() if v is not None), default=float("nan"))
     out["share_of_game_ladders"] = len(lad) / max(1, len(ladders))
     save(f"f1_{block}", out)
-    save(f"f1_{block}_episodes", ep)
+    save(f"f1_{block}_episodes", {"at_one_close": ep_close, "persistent": ep})
     return out
 
 
@@ -389,17 +395,19 @@ def frozen_config() -> dict:
     return yaml.safe_load(open(fs[1]))
 
 
-def confirm() -> None:
-    cfg = frozen_config()
-    cands = cfg.get("candidates") or []
+def confirm() -> str:
+    """One run, only for frozen candidates, only after the commit check, only once (access log)."""
+    cands = frozen_config().get("candidates") or []
     if len(cands) > 2:
         raise SystemExit("at most two frozen candidates")
     if not cands:
-        print("nothing was frozen: there is no confirmation to run, and the confirm block stays closed")
-        return
-    log = ExperimentAccessLog(f"{EXP}/access_log.jsonl")
-    log.require_first_access("007-confirm", config_hash())
-    raise SystemExit("a frozen candidate needs its confirm evaluator")   # replaced when a candidate is frozen
+        msg = "nothing was frozen: there is no confirmation to run, and the confirm block stays unopened"
+        print(msg)
+        return msg
+    h, log = config_hash(), ExperimentAccessLog(f"{EXP}/access_log.jsonl")
+    log.require_first_access("007-confirm", h)
+    # Exploration closed all three families, so no evaluator was needed. Adding one means a new experiment id.
+    raise SystemExit("experiment 007 froze no candidate; a new candidate needs a new experiment id and its own evaluator")
 
 
 def main() -> None:
