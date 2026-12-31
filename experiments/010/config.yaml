@@ -1,0 +1,20 @@
+# Experiment 010. Changing this file after the freeze blocks confirm.
+blocks:                       # US Eastern dates of the scheduled close (A), expected expiration (B), scheduled start (mentions)
+  fav_explore: [2026-11-25, 2026-12-14]
+  fav_confirm: [2026-12-15, 2026-12-30]
+  mention_explore: [2026-08-18, 2026-10-31]
+  mention_confirm: [2026-11-01, 2026-12-30]
+discovery_hour_utc: [2026-11-28T00:00:00Z, 2026-11-28T01:00:00Z]     # seen by us, never used in a test
+a_exclude: [KXCRYPTOLEAD15M, KXKPOWMID15M]                            # not up/down markets
+b_series: [KXNCAAMBGAME, KXNFLGAME, KXATPMATCH, KXNHLGAME]
+a_offsets_s: [600, 300, 120]
+b_hours_before_expected_expiration: 5
+fav_bands: [[0.85, 0.97], [0.90, 0.97], [0.90, 0.98]]
+mention_bands: [[0.20, 0.50], [0.20, 0.70], [0.40, 0.70]]
+mention_lead_s: 3600
+max_spread: {fav: 0.10, mention: 0.06}
+contracts: 10
+draws: 20000
+max_looks: 40
+min_mention_confirm_events: 150
+alpha: {H-FAV: 0.01, H-MENTION: 0.01}
