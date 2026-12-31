@@ -132,6 +132,14 @@ def test_follow_trade_up_and_down():
     assert t[0]["dir"] == -1 and t[0]["entry"] == .47 and t[0]["net_settle"] == pytest.approx(1 - .53 - float(D.taker_fee(.47)))
 
 
+def test_cross_venue_lock_nets_both_fees():
+    k, p = pr([(10, .50, 1), (12, .51, 1)]), pr([(10, .60, -1), (12, .58, -1)])
+    r = L.cross_venue_locks(k, p, 1.0, 0, 20, .05)
+    assert len(r) == 1 and r[0]["seen"] == pytest.approx(.10 - float(D.taker_fee(.50)) - .05 * .6 * .4)
+    assert r[0]["net"] == pytest.approx(.58 - .51 - float(D.taker_fee(.51)) - .05 * .58 * .42)
+    assert L.cross_venue_locks(k, pr([(10, .52, -1)]), 1.0, 0, 20, .05) == []
+
+
 def test_polymarket_client_is_read_only_and_slugs():
     with pytest.raises(ReadOnlyViolation):
         P.PolymarketPublic.check("https://clob.polymarket.com", "/order")

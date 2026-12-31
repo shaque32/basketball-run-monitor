@@ -1,0 +1,101 @@
+"""Kalshi winner, spread and total markets of one game: market lists, strike choice and one-minute candles.
+
+Stored under data/raw/kalshi_x/<KXNBAGAME event>/ so the shared data/raw/kalshi tree is never modified:
+  markets.json (three market lists), candles.json {ticker: [candles]}, trades_<home ticker>.csv only where the shared
+  tree has none (games settled before Kalshi's historical cutoff).
+"""
+from __future__ import annotations
+
+import json
+import os
+from statistics import NormalDist
+
+N_STRIKES = 9
+MARGIN_SD = 12.5          # points; only used to turn a winner price into a central spread line for choosing strikes
+SERIES = {"winner": "KXNBAGAME", "spread": "KXNBASPREAD", "total": "KXNBATOTAL"}
+KEEP = ("ticker", "event_ticker", "floor_strike", "strike_type", "custom_strike", "created_time", "open_time", "close_time",
+        "settlement_ts", "result", "status", "volume_fp", "volume", "price_level_structure", "title")
+
+
+def signed_x(m: dict, home_id: str) -> float:
+    k = float(m["floor_strike"])
+    return k if (m.get("custom_strike") or {}).get("basketball_team") == home_id else -k
+
+
+def choose(markets: dict, home_id: str, home_prob: float, n: int = N_STRIKES) -> dict:
+    """The n strikes nearest the main line, chosen from what was known before the tip: the spread line implied by the
+    pregame home win price (normal, sd 12.5) and, for totals, the middle of the listed ladder (Kalshi lists it
+    symmetrically around its opening line)."""
+    line = MARGIN_SD * NormalDist().inv_cdf(min(max(home_prob, 0.02), 0.98))
+    sp = sorted(markets["spread"], key=lambda m: (abs(signed_x(m, home_id) - line), signed_x(m, home_id)))[:n]
+    tot = sorted(markets["total"], key=lambda m: float(m["floor_strike"]))
+    mid = float(tot[len(tot) // 2]["floor_strike"]) if tot else 0.0
+    to = sorted(tot, key=lambda m: (abs(float(m["floor_strike"]) - mid), float(m["floor_strike"])))[:n]
+    return {"winner": list(markets["winner"]), "spread": sp, "total": to}
+
+
+def list_markets(k, event_ticker: str) -> tuple[list, str]:
+    """(markets, 'live' or 'historical'). The live list is empty for markets settled before the historical cutoff."""
+    r = list(k.paginate("/markets", "markets", event_ticker=event_ticker, limit=1000))
+    if r:
+        return r, "live"
+    return list(k.paginate("/historical/markets", "markets", event_ticker=event_ticker, limit=1000)), "historical"
+
+
+def candles(k, ms: list, src: str, lo: int, hi: int) -> dict:
+    out = {}
+    if src == "live":
+        n = max(1, 9900 // max(1, (hi - lo) // 60))
+        for i in range(0, len(ms), n):
+            part = [m["ticker"] for m in ms[i: i + n]]
+            r = k.get("/markets/candlesticks", market_tickers=",".join(part), start_ts=lo, end_ts=hi, period_interval=1)
+            for x in r.get("markets") or []:
+                out[x.get("market_ticker") or x.get("ticker")] = x.get("candlesticks") or []
+        return out
+    for m in ms:
+        out[m["ticker"]] = k.get(f"/historical/markets/{m['ticker']}/candlesticks", start_ts=lo, end_ts=hi,
+                                 period_interval=1).get("candlesticks") or []
+    return out
+
+
+def slim(c: dict) -> dict:
+    """Quote closes and extremes only."""
+    f = lambda s: {n: (s or {}).get(n + "_dollars", (s or {}).get(n)) for n in ("open", "high", "low", "close")}
+    return {"end_period_ts": c["end_period_ts"], "yes_bid": f(c.get("yes_bid")), "yes_ask": f(c.get("yes_ask")),
+            "volume": c.get("volume_fp", c.get("volume"))}
+
+
+def fetch_game(k, g: dict, home_prob: float, root: str, shared: str, hours_before: float = 6.0) -> str:
+    d = os.path.join(root, g["ev"])
+    done = os.path.join(d, "candles.json")
+    if os.path.exists(done):
+        return "ok"
+    os.makedirs(d, exist_ok=True)
+    mk, src = {}, {}
+    for kind, s in SERIES.items():
+        ms, src[kind] = list_markets(k, f"{s}-{g['suffix']}")
+        mk[kind] = [{f: m.get(f) for f in KEEP} for m in ms]
+    if not mk["winner"]:
+        return "no_winner_markets"
+    pick = choose(mk, g["home_id"], home_prob)
+    from runmon.exp007 import iso_ts
+    lo = int(g["start"] - hours_before * 3600)
+    hi = max(iso_ts(m["close_time"]) for ms in pick.values() for m in ms) // 60 * 60 + 60
+    hi = min(hi, g["start"] + 6 * 3600)
+    cd = {}
+    for s in ("live", "historical"):
+        ms = [m for kind in pick for m in pick[kind] if src[kind] == s]
+        if ms:
+            cd.update({t: [slim(c) for c in v] for t, v in candles(k, ms, s, lo, hi).items()})
+    home = next(m for m in mk["winner"] if (m.get("custom_strike") or {}).get("basketball_team") == g["home_id"])
+    if not os.path.exists(os.path.join(shared, g["ev"], f"trades_{home['ticker']}.csv")):
+        rows = list(k.paginate("/historical/trades" if src["winner"] == "historical" else "/markets/trades", "trades",
+                               ticker=home["ticker"], min_ts=g["start"] - 1800, max_ts=hi, limit=1000))
+        with open(os.path.join(d, f"trades_{home['ticker']}.csv"), "w") as f:
+            f.write("created_time,yes_price_dollars,count_fp,taker_outcome_side,is_block_trade\n")
+            for r in sorted(rows, key=lambda r: r["created_time"]):
+                f.write(f"{r['created_time']},{r['yes_price_dollars']},{r['count_fp']},{r.get('taker_outcome_side') or r.get('taker_side')},{int(bool(r.get('is_block_trade')))}\n")
+    json.dump({"src": src, "markets": mk, "window": [lo, hi], "home_prob": home_prob}, open(os.path.join(d, "markets.json"), "w"))
+    json.dump(cd, open(done + ".tmp", "w"))
+    os.replace(done + ".tmp", done)
+    return "ok"

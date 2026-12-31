@@ -118,3 +118,32 @@ def follow_trades(k: Prints, p: Prints, g: float, delay: float, t0: float, t1: f
         r["exit"] = float(ex)
         r["net_hold"] = r["net_settle"] if np.isnan(ex) else (ex if s > 0 else 1 - ex) - float(taker_fee(ex, lot)) - cost
     return out
+
+
+def cross_venue_locks(k: Prints, p: Prints, delay: float, t0: float, t1: float, pm_rate: float, lock: float = 60.0,
+                      lot: int = LOT) -> list[dict]:
+    """Buy the home team on the venue where it is cheap and sell it where it is dear, both as taker, so that $1 is paid
+    either way. Seen when the last prints on the two sides (each at most 3 s old) leave a profit after both fees; both
+    legs then fill `delay` s later at the worst bracketing print. net is locked in at settlement, nan if a leg is unknown."""
+    out = []
+    pfee = lambda x: pm_rate * x * (1 - x)
+    for s in (1, -1):                       # +1: buy home on Kalshi (its ask print), sell home on Polymarket (its bid print)
+        ks, ps = k.of(s), p.of(-s)
+        t = np.unique(np.concatenate([ks.ts, ps.ts]))
+        t = t[(t >= t0) & (t <= t1)]
+        i, j = np.searchsorted(ks.ts, t, side="right") - 1, np.searchsorted(ps.ts, t, side="right") - 1
+        ok = (i >= 0) & (j >= 0)
+        t, i, j = t[ok], i[ok], j[ok]
+        ok = (t - ks.ts[i] <= 3) & (t - ps.ts[j] <= 3)
+        a, b = ks.px[i], ps.px[j]
+        hit = np.flatnonzero(ok & (s * (b - a) - taker_fee(a, lot) - pfee(b) > 1e-9))
+        free = -np.inf
+        for h in hit:
+            if t[h] < free:
+                continue
+            free = t[h] + lock
+            x, n = worst_bracket(ks, t[h] + delay, s)
+            y, m = worst_bracket(ps, t[h] + delay, -s)
+            seen = float(s * (b[h] - a[h]) - taker_fee(a[h], lot) - pfee(b[h]))
+            out.append(dict(ts=float(t[h]), dir=s, seen=seen, net=float(s * (y - x) - taker_fee(x, lot) - pfee(y)) if n and m else np.nan))
+    return out

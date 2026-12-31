@@ -16,6 +16,9 @@ Cap: 40 looks. The first 28 were listed here, with their kill rules, before any 
 | 22-24 | F2 | follow trade before the tip: gap 2, 3, 4 cents, delay 1 s, settlement |
 | 25-28 | F3 | stale ladder quote, bought and held: spreads and totals, before the tip and in play |
 
+| 29-34 | F2 | added after a first pass on the 154 games then on disk: follow trade in play, gap 3 cents, delay 1 s, Polymarket clock moved 2, 3, 4 s earlier x both exits |
+| 35-36 | F2 | added at the same time: cross-venue lock (buy the home team on one venue, sell it on the other, both fees, both legs 1 s later), Polymarket clock moved 0 and 2 s |
+
 Kill rules (fixed by the task): F1 closed if persistent net-positive violations occur in fewer than 1 in 50 game-ladders
 or the pool is below $0.03 per game. F2 closed if Kalshi follows Polymarket by under 2 s or qualifying gaps occur in
 under 0.5% of minutes. F3 closed if no one-sided 97.5% lower bound is above zero.
