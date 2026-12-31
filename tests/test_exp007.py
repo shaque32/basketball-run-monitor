@@ -174,3 +174,13 @@ def test_recorder_cycle_times_errors_and_budget():
     assert len(rec[3]["data"]) == 1
     assert R.period_s({}, 0) is None and R.period_s({"a": 100}, 0) == 60 and R.period_s({"a": 100}, 100) == 10
     assert R.period_s({str(i): 0 for i in range(30)}, 1) == 15
+
+
+def test_strike_choice_uses_only_strikes_listed_before_the_tip():
+    from runmon.xmkt import ladders as LD
+    sp = [{"ticker": f"{t}{k}", "floor_strike": k + .5, "custom_strike": {"basketball_team": t}, "created_time": "2026-11-01T10"} for t in "HA" for k in range(1, 30)]
+    to = [{"ticker": str(x), "floor_strike": x + .5, "created_time": "2026-11-01T10"} for x in range(200, 241, 2)]
+    late = [{"ticker": f"L{x}", "floor_strike": x + .5, "created_time": "2026-11-02T01"} for x in range(242, 400, 2)]
+    c = LD.choose({"winner": [], "spread": sp, "total": to + late}, "H", .5 + .5 * .6826894921, "2026-11-02T00")   # 1 sd: line 12.5
+    assert sorted(LD.signed_x(m, "H") for m in c["spread"]) == [8.5 + i for i in range(9)]
+    assert sorted(int(m["ticker"]) for m in c["total"]) == list(range(212, 230, 2))

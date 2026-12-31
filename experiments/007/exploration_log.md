@@ -26,3 +26,11 @@ under 0.5% of minutes. F3 closed if no one-sided 97.5% lower bound is above zero
 Known bias, stated before looking: Polymarket print times are settlement-block times, later than the match by an unknown
 delay. That makes Polymarket look slower than it is, so an apparent "Kalshi leads" is not proof. Looks that move the
 Polymarket clock earlier are reserved for 29-34.
+
+## Ladder sample rule (written before the ladder download)
+
+Games settled after Kalshi's historical cutoff (2026-11-25) can be fetched in batches; older ones need one request per
+strike. Rule: every explore game dated 2026-11-25 or later, plus every third older game by start time; the other older
+games only if the request allowance leaves time. Strikes: the 9 nearest the main line among those LISTED BEFORE THE TIP
+(Kalshi adds strikes around the running score during play). Spread line = the line implied by the last Polymarket
+winner price before the scheduled start (normal, sd 12.5 points); totals = the middle of the listed ladder.

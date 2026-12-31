@@ -22,10 +22,13 @@ def signed_x(m: dict, home_id: str) -> float:
     return k if (m.get("custom_strike") or {}).get("basketball_team") == home_id else -k
 
 
-def choose(markets: dict, home_id: str, home_prob: float, n: int = N_STRIKES) -> dict:
-    """The n strikes nearest the main line, chosen from what was known before the tip: the spread line implied by the
+def choose(markets: dict, home_id: str, home_prob: float, before: str | None = None, n: int = N_STRIKES) -> dict:
+    """Only strikes created before `before` (RFC3339 scheduled start): Kalshi adds strikes during play around the running
+    score, and choosing among those would use the result. Of the rest, the n strikes nearest the main line, chosen from what was known before the tip: the spread line implied by the
     pregame home win price (normal, sd 12.5) and, for totals, the middle of the listed ladder (Kalshi lists it
     symmetrically around its opening line)."""
+    if before:
+        markets = {k: [m for m in v if k == "winner" or m["created_time"] < before] for k, v in markets.items()}
     line = MARGIN_SD * NormalDist().inv_cdf(min(max(home_prob, 0.02), 0.98))
     sp = sorted(markets["spread"], key=lambda m: (abs(signed_x(m, home_id) - line), signed_x(m, home_id)))[:n]
     tot = sorted(markets["total"], key=lambda m: float(m["floor_strike"]))
@@ -77,7 +80,7 @@ def fetch_game(k, g: dict, home_prob: float, root: str, shared: str, hours_befor
         mk[kind] = [{f: m.get(f) for f in KEEP} for m in ms]
     if not mk["winner"]:
         return "no_winner_markets"
-    pick = choose(mk, g["home_id"], home_prob)
+    pick = choose(mk, g["home_id"], home_prob, g["start_iso"])
     from runmon.exp007 import iso_ts
     lo = int(g["start"] - hours_before * 3600)
     hi = max(iso_ts(m["close_time"]) for ms in pick.values() for m in ms) // 60 * 60 + 60

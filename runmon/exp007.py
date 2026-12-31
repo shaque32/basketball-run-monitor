@@ -60,7 +60,7 @@ def schedule(block: str) -> list[dict]:
         d = m["details"]
         ev = d.get("main_game_event_ticker")
         if ev and block_of(ev) == block:
-            out.append({"ev": ev, "start": iso_ts(m["start_date"]), "home_id": d["home_team_id"], "away_id": d["away_team_id"],
+            out.append({"ev": ev, "start": iso_ts(m["start_date"]), "start_iso": m["start_date"], "home_id": d["home_team_id"], "away_id": d["away_team_id"],
                         "status": d.get("status"), **pm.parse_event_ticker(ev)})
     return sorted(out, key=lambda g: (g["start"], g["ev"]))
 
@@ -71,11 +71,20 @@ def spread_order(games: list[dict]) -> list[dict]:
 
 
 # ------------------------------------------------------------------------------------------------ fetch
-def _fetch(block: str, root: str, one, counters) -> None:
+CUTOFF = "2026-11-25"     # Kalshi's historical cutoff on 2026-12-31 (/historical/cutoff): older games cost 4x the requests
+
+
+def ladder_sample(games: list[dict]) -> list[dict]:
+    """Every game after the cutoff, then every third older game by start time, then the other older games if time allows."""
+    new, old = [g for g in games if g["date"] >= CUTOFF], [g for g in games if g["date"] < CUTOFF]
+    return spread_order(new) + spread_order(old)
+
+
+def _fetch(block: str, root: str, one, counters, order=spread_order) -> None:
     os.makedirs(root, exist_ok=True)
     path = os.path.join(root, f"_status_{block}.json")
     st = json.load(open(path)) if os.path.exists(path) else {}
-    for i, g in enumerate(spread_order([g for g in schedule(block) if g["status"] == "closed"])):
+    for i, g in enumerate(order([g for g in schedule(block) if g["status"] == "closed"])):
         if st.get(g["ev"]) == "ok":
             continue
         try:
@@ -83,7 +92,7 @@ def _fetch(block: str, root: str, one, counters) -> None:
         except Exception as e:
             st[g["ev"]] = f"error:{type(e).__name__}:{e}"
         json.dump(st, open(path, "w"), indent=0)
-        if st[g["ev"]] != "ok" or i % 20 == 0:
+        if st[g["ev"]] != "ok" or i % 10 == 0:
             print(i, g["ev"], st[g["ev"]], counters(), flush=True)
     print("done", len(st), sum(v == "ok" for v in st.values()), counters(), flush=True)
 
@@ -101,13 +110,13 @@ def fetch_kalshi(block: str) -> None:
     from runmon.adapters.kalshi_rest import KalshiRest
     if backfill_running():
         raise SystemExit("the shared Kalshi download is still running: it needs the whole request allowance")
-    k = KalshiRest(per_second=2.0)
+    k = KalshiRest(per_second=1.2)
 
     def one(g):
         p = load_pm(g["ev"])
         q = p and L.side_mid(p[0], np.array([float(g["start"])]))[0]
         return LD.fetch_game(k, g, 0.5 if q is None or not np.isfinite(q) else float(q), ROOT_X, ROOT_K)
-    _fetch(block, ROOT_X, one, lambda: f"req={k.n_requests} 429={k.n_429}")
+    _fetch(block, ROOT_X, one, lambda: f"req={k.n_requests} 429={k.n_429}", ladder_sample)
 
 
 # ------------------------------------------------------------------------------------------------ load

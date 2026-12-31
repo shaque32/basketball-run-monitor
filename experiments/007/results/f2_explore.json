@@ -1,0 +1,446 @@
+{
+ "games": 154,
+ "game_days": 24,
+ "prints_kalshi": 3606385,
+ "prints_polymarket": 447467,
+ "xcorr": {
+  "ingame_last_print": {
+   "corr_by_lag": {
+    "-10": 0.0026556103103085914,
+    "-9": 0.010206998340239585,
+    "-8": 0.012173972086919135,
+    "-7": 0.011849189939907814,
+    "-6": 0.017502337901746063,
+    "-5": 0.021393342926386633,
+    "-4": 0.0390687509356628,
+    "-3": 0.0786617615084338,
+    "-2": 0.16226617222318154,
+    "-1": 0.20445112192563128,
+    "0": 0.14718654744519702,
+    "1": 0.03797873889234985,
+    "2": 0.011757385601147889,
+    "3": 0.0019249692359932134,
+    "4": 0.001437394184981377,
+    "5": -1.849017458249203e-05,
+    "6": 0.004502641467400396,
+    "7": 0.0024547051172365392,
+    "8": -0.0005060516690657996,
+    "9": 0.0002616784439003385,
+    "10": 0.0033814194662803413
+   },
+   "peak_lag_s": -1,
+   "peak_corr": 0.20445112192563128
+  },
+  "pregame_last_print": {
+   "corr_by_lag": {
+    "-10": 0.0004270399162609272,
+    "-9": 0.01264356543187205,
+    "-8": 0.0011742600436613995,
+    "-7": -0.00019652284154251035,
+    "-6": 0.0013047297414713703,
+    "-5": 0.006040808761137866,
+    "-4": 0.0016648764885768982,
+    "-3": 0.00955972142931589,
+    "-2": 0.0292836143033404,
+    "-1": 0.06019197245001558,
+    "0": 0.07063797083107794,
+    "1": 0.008714754918604902,
+    "2": 0.0026041527628326384,
+    "3": -0.0013479913856726973,
+    "4": 0.005904854095662425,
+    "5": 0.0014581741262883238,
+    "6": -0.004457388123811976,
+    "7": 0.0012585783774629283,
+    "8": 0.008423901969190274,
+    "9": -0.0003212787408054513,
+    "10": -0.011621440540605649
+   },
+   "peak_lag_s": 0,
+   "peak_corr": 0.07063797083107794
+  },
+  "ingame_side_mid": {
+   "corr_by_lag": {
+    "-10": 0.024335968548256412,
+    "-9": 0.029294786857148897,
+    "-8": 0.0341917093693752,
+    "-7": 0.03635516081510503,
+    "-6": 0.05279068066434638,
+    "-5": 0.07487183557988764,
+    "-4": 0.10959320750356541,
+    "-3": 0.18306397898485996,
+    "-2": 0.257227448547155,
+    "-1": 0.277605532537395,
+    "0": 0.18814071091559323,
+    "1": 0.06418174329009124,
+    "2": 0.026536423983022157,
+    "3": 0.011768748311688872,
+    "4": 0.010890453177243757,
+    "5": 0.006652650319100522,
+    "6": 0.010219409801343973,
+    "7": 0.009604141969362294,
+    "8": -0.0023524330430143956,
+    "9": 0.004170865104503613,
+    "10": 0.0024171275560898636
+   },
+   "peak_lag_s": -1,
+   "peak_corr": 0.277605532537395
+  }
+ },
+ "gaps": {
+  "ingame_2c": {
+   "minutes_with_gap": 2919,
+   "minutes": 21192,
+   "share": 0.13774065685164213
+  },
+  "ingame_3c": {
+   "minutes_with_gap": 1382,
+   "minutes": 21192,
+   "share": 0.06521328803322009
+  },
+  "ingame_4c": {
+   "minutes_with_gap": 841,
+   "minutes": 21192,
+   "share": 0.03968478671196678
+  },
+  "pregame_2c": {
+   "minutes_with_gap": 71,
+   "minutes": 6581,
+   "share": 0.010788633946208782
+  },
+  "pregame_3c": {
+   "minutes_with_gap": 15,
+   "minutes": 6581,
+   "share": 0.002279288861875095
+  },
+  "pregame_4c": {
+   "minutes_with_gap": 11,
+   "minutes": 6581,
+   "share": 0.001671478498708403
+  }
+ },
+ "follow": [
+  {
+   "phase": "ingame",
+   "gap": 0.02,
+   "delay": 1.0,
+   "exit": "120s",
+   "pm_shift_s": 0.0,
+   "signals": 1983,
+   "filled": 1807,
+   "unknown": 176,
+   "both_sides_bracketed": 1468,
+   "games_with_fill": 149,
+   "mean_net_cents_per_contract": -3.610177642501384,
+   "median_gap_cents": 2.0000000000000018,
+   "per_game_10ct": {
+    "mean_per_game": -4.236098051948053,
+    "lo975": -5.2346149689441,
+    "hi975": -3.3663184385018945,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.02,
+   "delay": 1.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 1983,
+   "filled": 1807,
+   "unknown": 176,
+   "both_sides_bracketed": 1468,
+   "games_with_fill": 149,
+   "mean_net_cents_per_contract": -2.656869950193691,
+   "median_gap_cents": 2.0000000000000018,
+   "per_game_10ct": {
+    "mean_per_game": -3.11750909090909,
+    "lo975": -5.872964416736033,
+    "hi975": -0.37809672337278283,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.02,
+   "delay": 2.0,
+   "exit": "120s",
+   "pm_shift_s": 0.0,
+   "signals": 1983,
+   "filled": 1804,
+   "unknown": 179,
+   "both_sides_bracketed": 1451,
+   "games_with_fill": 149,
+   "mean_net_cents_per_contract": -3.6000615299334813,
+   "median_gap_cents": 2.0000000000000018,
+   "per_game_10ct": {
+    "mean_per_game": -4.217214935064935,
+    "lo975": -5.197520032701112,
+    "hi975": -3.359181047697942,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.02,
+   "delay": 2.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 1983,
+   "filled": 1804,
+   "unknown": 179,
+   "both_sides_bracketed": 1451,
+   "games_with_fill": 149,
+   "mean_net_cents_per_contract": -2.6425548780487795,
+   "median_gap_cents": 2.0000000000000018,
+   "per_game_10ct": {
+    "mean_per_game": -3.095564285714286,
+    "lo975": -5.8406219715271,
+    "hi975": -0.29911194426615284,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.03,
+   "delay": 1.0,
+   "exit": "120s",
+   "pm_shift_s": 0.0,
+   "signals": 985,
+   "filled": 960,
+   "unknown": 25,
+   "both_sides_bracketed": 856,
+   "games_with_fill": 129,
+   "mean_net_cents_per_contract": -4.159356249999999,
+   "median_gap_cents": 3.6679166700000043,
+   "per_game_10ct": {
+    "mean_per_game": -2.5928454545454542,
+    "lo975": -3.5099505319559103,
+    "hi975": -1.8461024623568936,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.03,
+   "delay": 1.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 985,
+   "filled": 960,
+   "unknown": 25,
+   "both_sides_bracketed": 856,
+   "games_with_fill": 129,
+   "mean_net_cents_per_contract": -1.9008687499999992,
+   "median_gap_cents": 3.6679166700000043,
+   "per_game_10ct": {
+    "mean_per_game": -1.1849571428571426,
+    "lo975": -3.375390497478992,
+    "hi975": 1.4224808124523338,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.03,
+   "delay": 2.0,
+   "exit": "120s",
+   "pm_shift_s": 0.0,
+   "signals": 985,
+   "filled": 956,
+   "unknown": 29,
+   "both_sides_bracketed": 838,
+   "games_with_fill": 129,
+   "mean_net_cents_per_contract": -4.032457112970712,
+   "median_gap_cents": 3.6679166700000043,
+   "per_game_10ct": {
+    "mean_per_game": -2.503265584415584,
+    "lo975": -3.406963280272281,
+    "hi975": -1.779647919354839,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.03,
+   "delay": 2.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 985,
+   "filled": 956,
+   "unknown": 29,
+   "both_sides_bracketed": 838,
+   "games_with_fill": 129,
+   "mean_net_cents_per_contract": -1.7581652719665264,
+   "median_gap_cents": 3.6679166700000043,
+   "per_game_10ct": {
+    "mean_per_game": -1.0914324675324671,
+    "lo975": -3.296235507674144,
+    "hi975": 1.518596125436757,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.04,
+   "delay": 1.0,
+   "exit": "120s",
+   "pm_shift_s": 0.0,
+   "signals": 614,
+   "filled": 608,
+   "unknown": 6,
+   "both_sides_bracketed": 570,
+   "games_with_fill": 109,
+   "mean_net_cents_per_contract": -4.079264802631579,
+   "median_gap_cents": 4.999999999999993,
+   "per_game_10ct": {
+    "mean_per_game": -1.610514935064935,
+    "lo975": -2.0843871753246748,
+    "hi975": -1.2108238958333333,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.04,
+   "delay": 1.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 614,
+   "filled": 608,
+   "unknown": 6,
+   "both_sides_bracketed": 570,
+   "games_with_fill": 109,
+   "mean_net_cents_per_contract": -2.6558388157894726,
+   "median_gap_cents": 4.999999999999993,
+   "per_game_10ct": {
+    "mean_per_game": -1.0485389610389613,
+    "lo975": -2.5198186140206493,
+    "hi975": 0.8322730270390067,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.04,
+   "delay": 2.0,
+   "exit": "120s",
+   "pm_shift_s": 0.0,
+   "signals": 614,
+   "filled": 607,
+   "unknown": 7,
+   "both_sides_bracketed": 563,
+   "games_with_fill": 109,
+   "mean_net_cents_per_contract": -3.841546952224052,
+   "median_gap_cents": 4.999999999999993,
+   "per_game_10ct": {
+    "mean_per_game": -1.5141681818181818,
+    "lo975": -1.9712952117693625,
+    "hi975": -1.1195670400533504,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "ingame",
+   "gap": 0.04,
+   "delay": 2.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 614,
+   "filled": 607,
+   "unknown": 7,
+   "both_sides_bracketed": 563,
+   "games_with_fill": 109,
+   "mean_net_cents_per_contract": -2.164009884678747,
+   "median_gap_cents": 4.999999999999993,
+   "per_game_10ct": {
+    "mean_per_game": -0.8529571428571427,
+    "lo975": -2.3215309272875815,
+    "hi975": 1.0025346355072455,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "pregame",
+   "gap": 0.02,
+   "delay": 1.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 49,
+   "filled": 36,
+   "unknown": 13,
+   "both_sides_bracketed": 28,
+   "games_with_fill": 14,
+   "mean_net_cents_per_contract": -9.747055555555557,
+   "median_gap_cents": 2.0000000000000018,
+   "per_game_10ct": {
+    "mean_per_game": -0.22785324675324675,
+    "lo975": -0.5577845936443746,
+    "hi975": 0.06867608455089809,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "pregame",
+   "gap": 0.03,
+   "delay": 1.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 12,
+   "filled": 11,
+   "unknown": 1,
+   "both_sides_bracketed": 10,
+   "games_with_fill": 4,
+   "mean_net_cents_per_contract": -21.19245454545454,
+   "median_gap_cents": 4.321786480000004,
+   "per_game_10ct": {
+    "mean_per_game": -0.1513746753246753,
+    "lo975": -0.3243833720347477,
+    "hi975": -0.025715897829729564,
+    "games": 154,
+    "days": 24
+   }
+  },
+  {
+   "phase": "pregame",
+   "gap": 0.04,
+   "delay": 1.0,
+   "exit": "settle",
+   "pm_shift_s": 0.0,
+   "signals": 9,
+   "filled": 9,
+   "unknown": 0,
+   "both_sides_bracketed": 8,
+   "games_with_fill": 3,
+   "mean_net_cents_per_contract": -30.965999999999998,
+   "median_gap_cents": 5.000000000000004,
+   "per_game_10ct": {
+    "mean_per_game": -0.18097012987012986,
+    "lo975": -0.4717225,
+    "hi975": 0.0,
+    "games": 154,
+    "days": 24
+   }
+  }
+ ],
+ "same_second_pool": {
+  "kalshi_prints_in_play": 3397742,
+  "with_same_second_polymarket_print": 680066,
+  "worse_by_3c": 61931,
+  "contracts": 7644230.669999997,
+  "gross_dollars": 466723.69603174727,
+  "gross_dollars_per_game": 3030.6733508555017
+ }
+}

@@ -173,7 +173,7 @@ def fit_model(rows: pd.DataFrame, ridge: float = 1e-3) -> dict:
             z = X @ b * sgn
             return -(w * log_expit(z)).sum() / W + ridge * (b @ b) / 2, -(X.T @ (w * sgn * expit(-z))) / W + ridge * b
 
-        b = minimize(f, np.array([1.0, 0.0, 0.5, 0.5]), jac=True, method="L-BFGS-B",
+        b = minimize(f, np.array([1.0, 0.0, 0.5, 0.5]), jac=True,  # L-BFGS-B, the default with bounds
                      bounds=[(0.01, None), (0.0, None), (None, None), (0.0, None)]).x
         coefs.append([float(round(v, 6)) for v in b])
     return {"knots": KNOTS, "coef": coefs, "terms": ["m/sd", "m|m|/sd^2", "ball/sd", "strength*s/2880/sd"],
