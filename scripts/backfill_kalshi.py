@@ -51,6 +51,13 @@ def one_game(k: KalshiRest, m: dict, root: str, trades: str) -> str:
     end = ts(m["end_date"]) if m.get("end_date") else start + 4 * 3600
     lo, hi = start - 30 * 60, end + 15 * 60
     markets = (event.get("event") or {}).get("markets") or event.get("markets") or []
+    if not markets:
+        # Settled before the exchange's historical cutoff: the event comes back with an empty market list.
+        markets = list(k.paginate("/historical/markets", "markets", event_ticker=ev, limit=1000))
+        if not markets:
+            return "no_markets"
+        event["markets"] = markets
+        dump(os.path.join(d, "event.json"), event)
     for mk in markets:
         t = mk["ticker"]
         p = os.path.join(d, f"candles_{t}.json")
