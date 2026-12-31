@@ -1,0 +1,2 @@
+{"config_hash": "13b388ff96490316", "experiment_id": "008-confirm-download", "purpose": "download only", "time": "2026-12-31T18:13:34.931345+00:00", "who": "runmon.exp008"}
+{"config_hash": "13b388ff96490316", "experiment_id": "008-confirm", "purpose": "one run of the frozen candidates, event dates 2026-11-01 to 12-30", "time": "2026-12-31T20:16:21.068647+00:00", "who": "runmon.exp008"}

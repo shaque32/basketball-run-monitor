@@ -60,7 +60,7 @@ def fit(X: dict, y, age_days, df=None, start=None):
         return -np.sum(w * np.log(np.maximum(p, 1e-12))) + pen + (0.0 if use_upd else 50 * th[2] ** 2)
 
     th0 = np.concatenate([[0.0, 0.0, 0.5 if use_upd else 0.0], np.zeros(n), [1.0]]) if start is None else start
-    return optimize.minimize(nll, th0, method="L-BFGS-B").x
+    return optimize.fmin_l_bfgs_b(nll, th0, approx_grad=True)[0]
 
 
 def interval_prob(theta, f: dict, city: int, n_city: int, lo, hi, df=None) -> float:

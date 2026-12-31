@@ -226,5 +226,15 @@ Cervone, D'Amour, Bornn, Goldsberry, "A Multiresolution Stochastic Process Model
 | NWS daily climate reports through the Iowa Environmental Mesonet, `https://mesonet.agron.iastate.edu/geojson/cli.py?dt=YYYY-MM-DD` | all 7 stations, 2026-03-01 to 10-31 | product id carries the issue time of the text used; may be a corrected later issue | whole degrees F | none; used at 1 request per second | yes | KMIA one day in the warm-up |
 | Kalshi `KXHIGH*` events and hourly candles | see `experiments/008/results/settlement.json` | as section 1 and 13 | cents | as section 13 | yes, from `/historical/markets` | no size, nothing inside the hour. `rules_primary` names the station and the settlement source; `expiration_value` holds the settled temperature |
 
+- **Settlement source of `KXHIGH*`:** NWS climate report up to event date 2026-08-13, The Weather Company from 2026-08-14, all seven
+  cities. Stations named in the rules: Central Park, Midway, Miami International, Austin-Bergstrom, Denver, Los Angeles Airport,
+  Philadelphia International. 1,287 of 1,288 explore events settled as the NWS report implies (exception KXHIGHMIA-26AUG29: 90
+  against 85), and 398 of 398 confirm events against NOAA's daily summaries.
+- `expiration_value` is not always a number (blank once, "70° to 71°" once in 1,288).
+- **Frozen side in the candle archive:** on two events of 2026-05-13 (PHIL, CHI) the ask stayed fixed while the bid and trades moved to
+  99c (26 of 291,522 quote hours). Reject any candle whose ask is at or below its bid.
+- The Iowa Environmental Mesonet moved to `iem.weather.im` during 2026-12-31 and now refuses Python's default client (HTTP 403). We did
+  not disguise the client. Confirm highs come from NOAA daily summaries instead (`https://www.ncei.noaa.gov/access/services/data/v1`,
+  `TMAX`), which equal the climate reports on 426 of 427 city-days in September and October.
 - The public allowance (600 tokens, about 200 a second) was often drained by others behind the same address on 2026-12-31:
   about 4 in 10 requests were refused with nothing else of ours running. We backed off and did not use a second host name.

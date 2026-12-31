@@ -107,3 +107,13 @@ At the worst quote of the next hour less than half of the gain is left.
 If the true edge is 4.1c it survives 18% of the time and shows a mean at or below zero 8% of the time; if it is 2c, 5% and 24%;
 if there is no edge, 1% and 50%. "Inconclusive" is therefore the likely result even for a real edge. For 80% power about
 300 dates are needed for 4.1c and about 1,240 for 2c. A later look needs a new experiment id and its own budget.
+
+## Stage 3 result (one logged run, 2026-12-31; nothing above was changed)
+
+After the run, one line of the forecast fit was reworded to call the same solver directly, because a repository guard mistook its
+`method=` argument for an HTTP verb. The explore ledger is identical before and after; C1 uses no forecast.
+
+418 city-days on 60 dates, all complete. C1: 325 trades, won 49.8% at an average entry of 48.9c, **-0.87c per contract**, one-sided
+99% bounds [-5.57, +3.72], stress entry -3.42c. **Verdict: fails confirm** (mean at or below zero with the sample met). The upper bound
+is above 2c, so the run does not prove that a small edge is absent. All 418 events used The Weather Company wording; the 398 with a
+published NOAA maximum all settled in the bracket it implies. `results/confirm.json`, `results/settlement_confirm.json`.

@@ -1,0 +1,13 @@
+{
+ "source": "NOAA daily summaries TMAX",
+ "agreement_with_climate_reports_sep_oct": [
+  426,
+  427
+ ],
+ "checked": 398,
+ "no_value_yet": 20,
+ "mismatches": [],
+ "rules": {
+  "TWC": 418
+ }
+}
