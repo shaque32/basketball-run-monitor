@@ -1,0 +1,11 @@
+# Experiment 008. Stations are confirmed against each market's rules text by `python -m runmon.exp008 settlement`.
+stations: {NY: KNYC, CHI: KMDW, MIA: KMIA, AUS: KAUS, DEN: KDEN, LAX: KLAX, PHIL: KPHL}
+model:
+  df: 4            # Student-t, chosen on the warm-up block 2026-03-25 to 04-30 (log score, no market data)
+  lag_days: 2      # observed highs up to two days before the event day
+decisions: [D1, D2]
+contracts: 10
+max_spread: 0.05
+f1_margins_cents: [3, 5, 8]
+f2_bands: [0.0, 0.05, 0.10, 0.20, 0.40, 0.60, 0.80, 0.90, 1.0]
+candidates: []     # filled by the freeze commit, or left empty when none qualifies
