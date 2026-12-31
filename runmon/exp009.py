@@ -3,7 +3,7 @@ See experiments/009/protocol.md. Paper research on one-minute quotes: no orders,
 
   python -m runmon.exp009 fit        ESPN only: model, hash, holdout once
   python -m runmon.exp009 gate       stage 0: censoring, cents per point, spread, power. Reads no Kalshi final total
-  python -m runmon.exp009 explore    stage 2 looks (cap 25, logged)
+  python -m runmon.exp009 explore    stage 2 looks (cap 25, logged); `spare` runs look 25
 """
 from __future__ import annotations
 
@@ -530,11 +530,11 @@ def gate() -> None:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="python -m runmon.exp009")
-    ap.add_argument("cmd", choices=["fit", "gate", "explore"])
+    ap.add_argument("cmd", choices=["fit", "gate", "explore", "spare"])
     a = ap.parse_args(argv)
-    if a.cmd == "explore":
-        from .exp009_explore import explore
-        explore()
+    if a.cmd in ("explore", "spare"):
+        from . import exp009_explore as X
+        X.explore() if a.cmd == "explore" else X.spare_look()
     else:
         {"fit": fit, "gate": gate}[a.cmd]()
 

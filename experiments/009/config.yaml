@@ -6,7 +6,7 @@ confirm: {from: 2026-12-31, status: "not opened, not downloaded"}
 error_budget_one_sided: 0.02
 max_candidates: 2
 look_cap: 25
-candidates: []
+candidates: []            # explore closed with nothing frozen: no check or confirm run
 model: {fit_seasons: [2015, 2024], holdout: [2025, 2026], file: model.json}
 implied_total: {max_spread_dollars: 0.10, min_strikes: 3, fit: isotonic then linear}
 feed_lag_s: 10

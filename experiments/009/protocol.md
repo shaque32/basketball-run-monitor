@@ -123,3 +123,9 @@ to 3c after a cost of about 2c. **Outcome tests are hopeless this season.** The 
    next minute and is the guard.
 5. Planned looks: 1-4 reaction (description), 5-8 slopes on surprise and gap, 9-14 the six cells, 15-20 the rule (three gaps, two exits), 21-22 the model with the
    prior-information correction, 23 the extended implied total, 24 no feed lag. One spare.
+
+## Outcome (2026-12-31)
+
+25 looks. No rule version had a mean above zero, so nothing was frozen and the budget was not spent. No slope on gap or surprise excluded zero in (b). Five of six cells met the closing bar;
+the cell "4 points or more, 20 minutes" did not (upper bound 4.15c against 2.57c). All games from 19 December to 15 February could show only 3.1c or more in that cell. By the rules
+above the verdict is **"untestable this season"**. All six cells are below the round-trip cost. See `results/summary.md`.

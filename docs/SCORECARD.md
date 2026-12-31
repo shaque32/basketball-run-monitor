@@ -75,6 +75,20 @@ see the post-review notes at the end.
 | F2. Kalshi following Polymarket's winner price | closed (no opportunity) | Loses to costs; timing order unknown (note 4). 3c gap sold after 120 s: -$2.30 per game [-2.89, -1.79], 1,592 fills | 283 | 55 | Kalshi later by at least 2 s |
 | F3. A strike left behind by its neighbours, held to the end | closed (no opportunity) | -$0.02 to -$0.66 per game over four versions, 343 trades, no positive lower bound | 242 | 55 | lower bound above zero |
 
+## Experiment 009: do Kalshi's in-play totals over- or under-react to a fast or slow start?
+
+Explore only: 2026-10-20 to 2026-12-18, 238 games on 55 game days, 25 looks. Scenario on minute quotes, no size, never a live result.
+Nothing was frozen; no check or confirm game was opened. Details: `experiments/009/results/summary.md`. Written by hand.
+
+| Question | Verdict | Result | Bar |
+|---|---|---|---|
+| Does the price move toward the model? | untestable this season | five of six upper bounds are below the cost of buying (2.5c); the sixth is +4.15c (gap of 4 points or more, 20 minutes: +1.24c [-1.27, +4.15]). All six are below a round trip (4.9c to 5.0c) | all six below the cost of buying, for "closed" |
+| Trade the gap (three sizes, two exits) | nothing frozen | hold to the end -$0.03 to -$0.21 per game, bounds include zero; sell after 20 minutes -$0.54 to -$0.94 per game, all below zero | lower bound above zero and support from the test above |
+| Final score against the price | not testable | a bet held to the end needs an edge of 12c to 16c to show here, and 8c or more with every game to 15 February | about 2c to 2.6c cost |
+
+Weak point: 38% to 63% of games had moved outside the 9 strikes we downloaded at the four checkpoints (limit 25%), and these are the fastest and slowest starts. A
+look that puts them back in gives the same answer (+0.41c [-0.91, +1.83]).
+
 ## Resting orders (adviser measurement, not an experiment)
 
 What happens to someone who waits at a price instead of taking one? 204 explore games, 4.6 million past trades. Nothing was

@@ -18,6 +18,7 @@ Decisions made by the orchestrator on Arsh's behalf. Newest last.
 | 12 | 2026-12-19 | Experiment 002: search wider (signals nearer the reads, market reaction to runs, hold-to-settlement and price-extreme designs) with three separate blocks. Explore on 2026-10-20..11-30 with every look in a ledger; at most three frozen candidates; one check on 2026-12-01..12-18, stated as already used; games from 2026-12-19 are the untouched confirmation set with a minimum of 40 game days, 300 eligible games and 100 fills before any verdict | The owner asked to keep working until a winning model is found. A search that wide finds something by chance (565 looks, about 14 false flags expected), so a win only counts if it holds on days the search never saw |
 | 13 | 2026-12-31 | Post-review corrections: wording of 006, 007, 001r and 002 on the scorecard made weaker where the numbers did not carry it; verdict words and stored results left as they were. Recommend cancelling the 006 accrual look | An audit found claims stronger than their intervals. Details: "Post-review notes" in `docs/SCORECARD.md` |
 | 14 | 2026-12-31 | Experiment 009: do Kalshi's in-play totals over- or under-react to a fast or slow start? 0.02 one-sided over at most two candidates, at most 25 looks | The last liquid NBA market family not yet tested against a forecast. The same start can be tested as a price move, which needs far fewer games than outcomes |
+| 15 | 2026-12-31 | Close work on 009 with nothing frozen; do not download check or confirm ladders for it | No rule version qualified, a 20-minute trade is bounded below its round-trip cost, and bets held to the end cannot be settled this season |
 
 ## Error budgets spent so far
 
@@ -35,9 +36,9 @@ One-sided levels. Each experiment controls its own level only. **The project as 
 | 006 locked leader, L1 and L2 | 2 | 0.02 and 0.01 (half of each at the first look) | first look spent: fails; inconclusive. Second look: cancel recommended |
 | 007 markets against each other | 0 | 0.02 | not spent: nothing frozen |
 | 008 other markets | at most 2 | 0.02 | see `experiments/008/protocol.md` |
-| 009 in-play totals | at most 2 | 0.02 | see `experiments/009/protocol.md` |
+| 009 in-play totals | 0 | 0.02 | not spent: nothing frozen |
 
-Ten confirmatory tests have been run (001 to 006), each under its own budget. The levels already spent add up to 0.145, and to 0.245 with
-everything still allotted (007 spent nothing). So if every idea were worthless, there would still be up to about a one in seven chance that one of the tests so far had passed by
-luck, and up to about one in four or five by the end. None has passed. A future pass has to be read with that in mind: it needs a repeat on
+Ten confirmatory tests have been run (001 to 006), each under its own budget. The levels already spent add up to 0.145, and to 0.225 with
+everything still allotted (007 and 009 spent nothing). So if every idea were worthless, there would still be up to about a one in seven chance that one of the tests so far had passed by
+luck, and up to about one in five by the end. None has passed. A future pass has to be read with that in mind: it needs a repeat on
 new games before anyone acts on it.

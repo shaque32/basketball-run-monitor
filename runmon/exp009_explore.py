@@ -246,4 +246,39 @@ def explore() -> None:
     out["slope_support"] = supported
     out["qualifying_rules"] = [k for k, r in out["rule"].items() if supported and r["trade_days"] >= cfg["min_game_days"] and r["per_game"]["mean"] > 0 and r["per_game"]["lo0.01"] > 0]
     W.dump(out, f"{E.RES}/explore.json")
-    print(json.dumps({k: out[k] for k in ("bounded_below_cost", "slope_support", "qualifying_rules", "overtime", "gap", "prior_correction")}, indent=1))
+    print(json.dumps({k: out[k] for k in ("bounded_below_cost", "slope_support", "qualifying_rules", "overtime", "gap", "prior_correction")}, indent=1, default=float))
+
+
+def spare_look() -> None:
+    """Look 25, chosen after looks 3 and 4 hinted at over-reaction: is that hint made by the extended implied total itself?
+
+    Beyond the last strike the extension used the model's error spread, but the market's own prices are steeper than that (4.4c
+    a point at the end of Q3, against 3.8c), so the extension went too far out. Here it uses the market's own steepness."""
+    path = f"{E.RES}/explore_extra.json"
+    if os.path.exists(path):
+        raise SystemExit("look 25 already run")
+    model, gate = json.load(open(f"{E.EXP}/model.json")), json.load(open(f"{E.RES}/power_gate.json"))
+    games, _ = E.explore_games()
+    T0 = {g.ev: p["total"] for g in games for p in [E.pretip(g)] if p["status"] == "ok"}
+    out, pooled = dict(market_keeps={}), []
+    for name, s in E.CHECKPOINTS.items():
+        sd, sdm, r = float(E._interp(model, "sd", [s])[0]), 39.894 / gate["checkpoints"][name]["cents_per_point"], []
+        for g in games:
+            i = E.checkpoint_minute(g, name) if g.ev in T0 else None
+            if i is None:
+                continue
+            k, T = E.known(g, g.minutes[i]), T0[g.ev]
+            r.append((g.day, float(g.pts[k] - E.expected_so_far(model, [s], [T])[0]), extended_total(g, i, sd) - T, extended_total(g, i, sdm) - T,
+                      float(E.predict_total(model, [s], g.m[k], g.pts[k], T)[0]) - T, g.pts[-1] - T))
+        d = pd.DataFrame(r, columns=["day", "sur", "ext", "ext_mkt", "model", "final"])
+        d = d[d.ext.notna()]
+        out["market_keeps"][name] = dict(games=len(d), market_sd=sdm, **{c: E.boot_slope(d.sur, d[c], d.day) for c in ("ext", "ext_mkt", "model")})
+        if name in ("end Q3", "6:00 left"):
+            pooled.append(d)
+    z = pd.concat(pooled)
+    out["look25"] = b = E.boot_slope(z.sur, z.final - z.ext_mkt, z.day)
+    W.dump(out, path)
+    with open(LOG, "a") as f:
+        f.write(f"| 25 | Reaction at end Q3 and 6:00 left together, implied total extended with the market's own steepness (description; chosen after looks 3 and 4) | "
+                f"final minus implied total on surprise: {b['slope']:+.3f} [{b['lo']:+.3f}, {b['hi']:+.3f}] points per point; {b['n']} game-checkpoints |\n")
+    print(json.dumps(out, indent=1))
