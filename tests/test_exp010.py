@@ -112,3 +112,9 @@ def test_freeze_rule_and_verdicts():
     assert X.verdict_confirm(s).startswith("passes confirm (paper scenario")
     assert X.verdict_confirm(dict(s, later=-.1)) == "inconclusive" and X.verdict_confirm(dict(s, mean=-.1, lo99=-1)) == "fails confirm"
     assert math.isclose(X.smallest_edge(1, 16, 16), 3.168, abs_tol=.01)
+
+
+def test_silent_minutes_carry_the_last_quote_and_never_look_ahead():
+    r = X.carried([[60, .4, .3, .5, .6, 9.0], [240, .7, .7, .8, .8, 1.0]], 0, 300)
+    assert [c[0] for c in r] == [60, 120, 180, 240, 300]
+    assert r[2] == [180, .4, .4, .5, .5, 0.0] and r[3][1] == .7

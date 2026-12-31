@@ -86,3 +86,12 @@ Rule: buy NO at 1 minus the YES bid when the YES midpoint is in the band, 60 min
 "closed (no opportunity)", "untestable", "fails confirm", "inconclusive", "passes confirm (paper scenario, no size)". Passing needs a lower
 bound at 0.01 above zero, a mean of at least 0.5c and a positive result one candle later. "Fails confirm" is a mean at or below
 zero, or an upper bound under 0.5c. Never "profitable". Confirm is run once.
+
+## Result (2026-12-31; nothing above was changed after the first commit)
+
+20 looks. H-FAV: closed (no opportunity), no version met the freeze rule. H-MENTION: untestable, 78 to 117 confirm events expected. No
+freeze file exists. Departures: (0) the end-time limit of the listing is inclusive, so 23 markets closing exactly at 2026-12-15 00:00 Eastern, the first
+instant of confirm, were downloaded with the search block; the code excluded them from every row and they were not looked at; (1) one look at two generous prices and one with mention
+quotes carried over silent minutes were added after the planned looks; (2) the grid's error was given a binomial floor after a cell without a
+loss was flagged; (3) the H-FAV looks were read while mention data was still downloading, unread; the full run repeated them with the same seeds;
+(4) mentions stopped at the time limit of 2.5 hours, 132 of 348 events.

@@ -238,3 +238,19 @@ Cervone, D'Amour, Bornn, Goldsberry, "A Multiresolution Stochastic Process Model
   `TMAX`), which equal the climate reports on 426 of 427 city-days in September and October.
 - The public allowance (600 tokens, about 200 a second) was often drained by others behind the same address on 2026-12-31:
   about 4 in 10 requests were refused with nothing else of ours running. We backed off and did not use a second host name.
+
+## 15. Added 2026-12-31 for experiment 010: 15-minute markets, pregame winners, mentions
+
+| Source / endpoint | Coverage | Timestamps | Precision | Auth / cost | Historical | Missing |
+|---|---|---|---|---|---|---|
+| Kalshi `*15M` up/down series, `GET /markets?series_ticker=&status=settled` and batch `/markets/candlesticks` (1 minute) | 51 series listed, 28 with markets from 2026-11-25 to 12-14; 1,897 markets per coin. All 39,424 requested markets returned candles | scheduled close = `open_time` + 900 s; every actual close equalled it | cents; 12 of the 28 series use tenths of a cent below 10c and above 90c (`tapered_deci_cent`) | none; 100 a page, 50 a batch of up to 100 tickers and 10,000 candles | one request per market once older than the cutoff | empty side at 120 s in 7% (BTC) to 30% (USDJPY) of markets |
+| Kalshi pregame winners KXNCAAMBGAME, KXNFLGAME, KXNHLGAME, KXATPMATCH (hourly) | 839, 45, 149 and 15 events listed | `expected_expiration_time`; 13 closed more than 2 h from it, 3 before the bet could fill | cents | as above | as above | 71 college games with an empty side |
+| Kalshi mention markets, `/historical/markets?event_ticker=` and per-market candles | 132 of 348 usable events, 2,440 words | see milestones | cents | 100 and 50 | yes | **no candle is written for a minute without a change** |
+| Kalshi `GET /milestones?category=Mentions` | 4,148 events since May 2025, no outcomes in it, 9 pages | `start_date` is the planned start; `last_updated_ts` tells whether it was set beforehand. A bulk edit on 2026-08-17 overwrote it for 3,285 older rows | minutes | none; cost not reported | yes | n/a |
+
+- **Fees (series list, 2026-12-31):** all series used have `fee_multiplier` 1. The 15-minute and mention series are `quadratic`, the four winner series
+  `quadratic_with_maker_fees`; the taker fee is 0.07 x C x P x (1-P) in both. Values are today's; past values are not published there.
+- `occurrence_datetime` of mention markets is filled in after the event and must not be used as a start time.
+- `max_close_ts` is inclusive.
+- `mve_filter=exclude` on `/markets` removes parlay markets, which otherwise swamp any listing by time.
+- About half of our requests were refused (429) with one request a second or less; we backed off and used one host name.

@@ -20,6 +20,7 @@ Decisions made by the orchestrator on Arsh's behalf. Newest last.
 | 14 | 2026-12-31 | Experiment 009: do Kalshi's in-play totals over- or under-react to a fast or slow start? 0.02 one-sided over at most two candidates, at most 25 looks | The last liquid NBA market family not yet tested against a forecast. The same start can be tested as a price move, which needs far fewer games than outcomes |
 | 15 | 2026-12-31 | Close work on 009 with nothing frozen; do not download check or confirm ladders for it | No rule version qualified, a 20-minute trade is bounded below its round-trip cost, and bets held to the end cannot be settled this season |
 | 16 | 2026-12-31 | Experiment 010: do price-only rules held to settlement beat fees in markets that settle in bulk? Two primary tests at 0.01 each. The second look of 006 (0.015) is cancelled and the unused 0.01 of 008 is retired to pay for them | The owner asked for any trade that makes money. Markets that settle thousands of times a month can show a small edge that basketball cannot |
+| 17 | 2026-12-31 | Close 010 with nothing frozen; leave its December markets unopened | Favourites lose in all nine versions, and too few word-market events remain |
 
 ## Error budgets spent so far
 
@@ -38,9 +39,9 @@ One-sided levels. Each experiment controls its own level only. **The project as 
 | 007 markets against each other | 0 | 0.02 | not spent: nothing frozen |
 | 008 daily high temperatures | 1 | 0.02 | 0.01 spent on C1: fails confirm. The other 0.01 was never used and is retired, decision 16 |
 | 009 in-play totals | 0 | 0.02 | not spent: nothing frozen |
-| 010 price-only rules held to settlement | at most 2 | 0.01 each | allotted, see `experiments/010/protocol.md` |
+| 010 price-only rules held to settlement | 0 | 0.01 each | not spent: nothing frozen (favourites closed, mentions untestable) |
 
 Eleven confirmatory tests have been run (001 to 006, and 008), each under its own budget. The levels already spent add up to 0.155
-(an earlier version of this page said 0.145 and left out 008). With everything still allotted (002, 003 and 010) the sum is 0.22. So if every
+(an earlier version of this page said 0.145 and left out 008). With everything still allotted (002 and 003) the sum is 0.20; 007, 009 and 010 spent nothing. So if every
 idea were worthless, there would still be up to about a one in six chance that one of the tests so far had passed by luck, and up to about one in five by the end. None has passed. A future pass has to be read with that in mind: it needs a repeat on
 new games before anyone acts on it.

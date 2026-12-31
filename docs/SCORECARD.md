@@ -105,6 +105,19 @@ Nothing was frozen; no check or confirm game was opened. Details: `experiments/0
 Weak point: 38% to 63% of games had moved outside the 9 strikes we downloaded at the four checkpoints (limit 25%), and these are the fastest and slowest starts. A
 look that puts them back in gives the same answer (+0.41c [-0.91, +1.83]).
 
+## Experiment 010: do price-only rules held to settlement pay in markets that settle in bulk?
+
+Search only: favourites 2026-11-25 to 12-14, mentions 2026-08-18 to 10-31, 20 looks. Scenario on historical quotes, 10 contracts, no size, never a live
+result. Nothing was frozen; the confirm periods were not opened (23 markets at the first instant were fetched by mistake and never used). Details: `experiments/010/results/summary.md`. Written by hand.
+
+| Test | Verdict | Result, net cents per contract | Trades | Days | Bar |
+|---|---|---|---|---|---|
+| H-FAV. Buy the favourite: 28 active 15-minute series and pregame winners | closed (no opportunity) | best of nine versions **-2.10c** [-3.34, -0.90], 99% upper bound -0.67c; one minute later -1.96c; at the quote on the screen with no delay +0.13c [-1.11, +1.33] | 3,877 | 20 | lower bound above zero |
+| H-FAV, pregame winners alone | not a separate test, not settled | +1.78c [-3.32, +6.09]; only an edge of about 9c could show | 98 | 18 | n/a |
+| H-MENTION. Buy NO on "will X say word W" | untestable | 78 to 117 confirm events expected against 150 needed. Search, description only: +1.68c [-6.00, +8.67]; +0.21c [-5.65, +5.58] with quotes carried over silent minutes | 128; 297 | 42; 50 | 150 confirm events |
+
+Error budget: neither 0.01 was spent.
+
 ## Resting orders (adviser measurement, not an experiment)
 
 What happens to someone who waits at a price instead of taking one? 204 explore games, 4.6 million past trades. Nothing was

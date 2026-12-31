@@ -129,7 +129,7 @@ def fetch_fav(which: str, k=None, log=print) -> None:
         p = f"{root}/list/{s}.json"
         if not os.path.exists(p):
             save(p, [{f: m.get(f) for f in KEEP} for m in k.paginate("/markets", "markets", series_ticker=s, status="settled",
-                                                                 min_close_ts=lo, max_close_ts=hi, limit=1000)])
+                                                                 min_close_ts=lo, max_close_ts=hi - 1, limit=1000)])     # the limit is inclusive
         M[s] = json.load(open(p))
         log(f"{s} {len(M[s])} requests {k.n_requests} refused {k.n_429}")
     b = [m for s in cfg["b_series"] for m in first_per_event(M[s])]
@@ -332,7 +332,19 @@ def fav_rows(which: str, cfg: dict) -> tuple:
     return R, cov
 
 
-def mention_rows(cfg: dict) -> tuple:
+def carried(cs: list, lo: int, hi: int) -> list:
+    """The archive writes no candle for a minute in which nothing changed. Fills those minutes with the last earlier closing quote, volume 0."""
+    C, out, last = {c[END]: c for c in cs}, [], None
+    for t in range(lo, hi + 1, 60):
+        if t in C:
+            last = C[t]
+            out.append(last)
+        elif last is not None:
+            out.append([t, last[BC], last[BC], last[AC], last[AC], 0.0])
+    return out
+
+
+def mention_rows(cfg: dict, carry: bool = False) -> tuple:
     R, cov, last = [], {"events": 0, "words": 0}, last_event_by_series()
     stop = ts("2026-12-01T05:00:00Z")
     ev, listed = mention_events(cfg)
@@ -346,7 +358,9 @@ def mention_rows(cfg: dict) -> tuple:
             cov["words"] += 1
             r, why = [], "no yes/no result" if m["result"] not in ("yes", "no") else "closed or not open"
             if m["result"] in ("yes", "no") and m["ticker"] in d["candles"]:
-                r, why = rows_for(m, d["candles"][m["ticker"]], s - cfg["mention_lead_s"], 60, cfg["max_spread"]["mention"], s, ("no",), fam="M",
+                cs = d["candles"][m["ticker"]]
+                t = s - cfg["mention_lead_s"]
+                r, why = rows_for(m, carried(cs, t - 3600, t + 120) if carry else cs, s - cfg["mention_lead_s"], 60, cfg["max_spread"]["mention"], s, ("no",), fam="M",
                                   day=et_date(s), block=e, odd=False, stopped=last.get(series_of(e), 0) < stop)
             R += r
             cov[why] = cov.get(why, 0) + 1
@@ -444,7 +458,9 @@ def grid(R: dict, M: list) -> dict:
     for k, T in sorted(cells.items()):
         s = summary(T, 2000, True)
         if len(T) >= 50 and s.get("se"):
-            out.append(dict(cell=" | ".join(k), trades=len(T), mean=s["mean"], se=s["se"]))
+            be = min(.999, s["price"] + fee_cents(min(s["price"], .999)) / 100)      # a cell without a loss has a resampled error near zero:
+            floor = 100 * math.sqrt(be * (1 - be) / len(T))                          # never below the binomial error at break-even
+            out.append(dict(cell=" | ".join(k), trades=len(T), won=s["win"], price=s["price"], mean=s["mean"], se=max(s["se"], floor)))
     v, e2 = np.array([c["mean"] for c in out]), np.array([c["se"] ** 2 for c in out])
     w = 1 / e2
     mu = float((v * w).sum() / w.sum())
@@ -546,7 +562,14 @@ def explore(cfg: dict, mentions: bool = True) -> dict:
     for f, x in (("apparently stopped series only", [t for t in every if t["stopped"]]), ("all series", every)):
         q = summary(in_band(x, pick["band"], "mid"), n)
         L.add(f"H-MENTION chosen band, {f} (not a candidate)", q, line(q))
-    testable = proj >= cfg["min_mention_confirm_events"]
+    kept, ccov = mention_rows(cfg, True)
+    out["mention_coverage_carried"] = ccov
+    r = {f"{100 * b[0]:.0f}-{100 * b[1]:.0f}c": summary(in_band(kept, b, "mid"), n) for b in cfg["mention_bands"]}
+    share2 = len({t["event"] for t in in_band(kept, [.20, .70], "mid")}) / max(1, mcov["events"])
+    out["mention_gate_carried"] = dict(share=share2, projected=share2 * len(avail), projected_if_every_listed_event_counted=share2 * listed)
+    L.add("H-MENTION, all series, last quote carried over silent minutes (added after look 19, not a candidate)", r,
+          "; ".join(f"YES mid {k}: {line(v)}" for k, v in r.items()))
+    testable = max(proj, share2 * len(avail)) >= cfg["min_mention_confirm_events"]
     edge = s["se"] * _z(.01, .8) * math.sqrt(len({t["event"] for t in in_band(M, pick["band"], "mid")}) / max(1.0, proj)) if s.get("se") else None
     out["primaries"]["H-MENTION"] = dict(chosen=pick, summary=s, share_of_events_with_trade=share, confirm_listed=listed, confirm_proven_start=len(avail),
                                          confirm_projected=proj, smallest_edge_confirm=edge, blocked_by=(freezable(s, edge or 99) if testable else ["under 150 confirm events"]),
