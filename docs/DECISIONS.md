@@ -21,6 +21,7 @@ Decisions made by the orchestrator on Arsh's behalf. Newest last.
 | 15 | 2026-12-31 | Close work on 009 with nothing frozen; do not download check or confirm ladders for it | No rule version qualified, a 20-minute trade is bounded below its round-trip cost, and bets held to the end cannot be settled this season |
 | 16 | 2026-12-31 | Experiment 010: do price-only rules held to settlement beat fees in markets that settle in bulk? Two primary tests at 0.01 each. The second look of 006 (0.015) is cancelled and the unused 0.01 of 008 is retired to pay for them | The owner asked for any trade that makes money. Markets that settle thousands of times a month can show a small edge that basketball cannot |
 | 17 | 2026-12-31 | Close 010 with nothing frozen; leave its December markets unopened | Favourites lose in all nine versions, and too few word-market events remain |
+| 18 | 2026-12-31 | Experiment 011: does selling the overpriced longshot with a resting order pay in eight non-coin 15-minute series? 0.01 one-sided over at most two candidates, new budget. Beside it a closing test of the coin lag on ETH, SOL, XRP and BNB, with no candidate and no budget | Longshots there are overpriced by 1c to 2c on the search period and these series charge resting orders no fee. Past trades show which orders would have filled |
 
 ## Error budgets spent so far
 
@@ -40,6 +41,7 @@ One-sided levels. Each experiment controls its own level only. **The project as 
 | 008 daily high temperatures | 1 | 0.02 | 0.01 spent on C1: fails confirm. The other 0.01 was never used and is retired, decision 16 |
 | 009 in-play totals | 0 | 0.02 | not spent: nothing frozen |
 | 010 price-only rules held to settlement | 0 | 0.01 each | not spent: nothing frozen (favourites closed, mentions untestable) |
+| 011 resting orders on longshots, C1 and C2 | 0 | 0.01 over both | allotted, search under way |
 
 Eleven confirmatory tests have been run (001 to 006, and 008), each under its own budget. The levels already spent add up to 0.155
 (an earlier version of this page said 0.145 and left out 008). With everything still allotted (002 and 003) the sum is 0.20; 007, 009 and 010 spent nothing. So if every

@@ -1,0 +1,38 @@
+# Experiment 011. Changing this file after the freeze blocks confirm.
+blocks:                       # US Eastern dates of the scheduled close
+  explore: [2026-11-25, 2026-12-14]
+  confirm: [2026-12-16, 2026-12-30]
+seal_et: 2026-12-15           # no market closing at or after 00:00 ET of this day before a freeze commit; the 15th itself is never used
+series: [KXGOLD15M, KXWTI15M, KXSILVER15M, KXNATGAS15M, KXCOPPER15M, KXINX15M, KXEURUSD15M, KXUSDJPY15M]
+longshot_ask: [0.02, 0.10]
+seconds_left: [180, 780]
+c1_min_spread: 0.02
+c1_improve: 0.01
+contracts: 10
+arrival_s: {primary: 1, stress: 2}
+life_s: {primary: 10, stress: [30, 55]}
+maker_rate: 0.0               # verified for fee type `quadratic`, see protocol
+maker_rate_stress: 0.0175
+min_fills: 1000
+min_days: 15
+min_confirm_edge: 0.3
+alpha_each: 0.005             # 0.01 one-sided over two candidates
+draws: 20000
+max_looks: 25
+fetch_seconds: 9000           # wall-clock limit of the print download, fixed before it starts
+fetch_per_second: 1.0
+coins:                        # Part B, description only
+  pairs: {KXETH15M: ETHUSDT, KXSOL15M: SOLUSDT, KXXRP15M: XRPUSDT, KXBNB15M: BNBUSDT}
+  events: 60
+  utc_days: [2026-11-25, 2026-12-14]
+  move_s: 2
+  min_move_bp: 5
+  sd_window_s: 1800
+  min_multiple: 6
+  max_events_for_multiple: 1000
+  cooldown_s: 60
+  seconds_left: [120, 780]
+  mid: [0.20, 0.80]
+  delays_s: [0.5, 1, 2]
+  fill_window_s: 0.5
+  mark_s: [20, 30]
