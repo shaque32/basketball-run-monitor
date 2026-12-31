@@ -1,0 +1,11668 @@
+{
+"rules_dates": {
+"NY|NWS": [
+"2026-05-01",
+"2026-08-13",
+105
+],
+"CHI|NWS": [
+"2026-05-01",
+"2026-08-13",
+105
+],
+"MIA|NWS": [
+"2026-05-01",
+"2026-08-13",
+105
+],
+"AUS|NWS": [
+"2026-05-01",
+"2026-08-13",
+105
+],
+"DEN|NWS": [
+"2026-05-01",
+"2026-08-13",
+105
+],
+"LAX|NWS": [
+"2026-05-01",
+"2026-08-13",
+105
+],
+"PHIL|NWS": [
+"2026-05-01",
+"2026-08-13",
+105
+],
+"NY|TWC": [
+"2026-08-14",
+"2026-10-31",
+79
+],
+"CHI|TWC": [
+"2026-08-14",
+"2026-10-31",
+79
+],
+"MIA|TWC": [
+"2026-08-14",
+"2026-10-31",
+79
+],
+"AUS|TWC": [
+"2026-08-14",
+"2026-10-31",
+79
+],
+"DEN|TWC": [
+"2026-08-14",
+"2026-10-31",
+79
+],
+"LAX|TWC": [
+"2026-08-14",
+"2026-10-31",
+79
+],
+"PHIL|TWC": [
+"2026-08-14",
+"2026-10-31",
+79
+]
+},
+"rows": [
+{
+"day": "2026-05-01",
+"city": "NY",
+"src": "NWS",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-01",
+"city": "CHI",
+"src": "NWS",
+"cli": 50,
+"value": "50.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-01",
+"city": "MIA",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-01",
+"city": "AUS",
+"src": "NWS",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-01",
+"city": "DEN",
+"src": "NWS",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-01",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-01",
+"city": "PHIL",
+"src": "NWS",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-02",
+"city": "NY",
+"src": "NWS",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-02",
+"city": "CHI",
+"src": "NWS",
+"cli": 56,
+"value": "56.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-02",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-02",
+"city": "AUS",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-02",
+"city": "DEN",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-02",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-02",
+"city": "PHIL",
+"src": "NWS",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-03",
+"city": "NY",
+"src": "NWS",
+"cli": 59,
+"value": "59.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-03",
+"city": "CHI",
+"src": "NWS",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-03",
+"city": "MIA",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-03",
+"city": "AUS",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-03",
+"city": "DEN",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-03",
+"city": "LAX",
+"src": "NWS",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-03",
+"city": "PHIL",
+"src": "NWS",
+"cli": 62,
+"value": "62.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-04",
+"city": "NY",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-04",
+"city": "CHI",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-04",
+"city": "MIA",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-04",
+"city": "AUS",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-04",
+"city": "DEN",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-04",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-04",
+"city": "PHIL",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-05",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-05",
+"city": "CHI",
+"src": "NWS",
+"cli": 60,
+"value": "60.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-05",
+"city": "MIA",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-05",
+"city": "AUS",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-05",
+"city": "DEN",
+"src": "NWS",
+"cli": 46,
+"value": "46.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-05",
+"city": "LAX",
+"src": "NWS",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-05",
+"city": "PHIL",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-06",
+"city": "NY",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-06",
+"city": "CHI",
+"src": "NWS",
+"cli": 58,
+"value": "58.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-06",
+"city": "MIA",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-06",
+"city": "AUS",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-06",
+"city": "DEN",
+"src": "NWS",
+"cli": 39,
+"value": "39.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-06",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-06",
+"city": "PHIL",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-07",
+"city": "NY",
+"src": "NWS",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-07",
+"city": "CHI",
+"src": "NWS",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-07",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-07",
+"city": "AUS",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-07",
+"city": "DEN",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-07",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-07",
+"city": "PHIL",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-08",
+"city": "NY",
+"src": "NWS",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-08",
+"city": "CHI",
+"src": "NWS",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-08",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-08",
+"city": "AUS",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-08",
+"city": "DEN",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-08",
+"city": "LAX",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-08",
+"city": "PHIL",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-09",
+"city": "NY",
+"src": "NWS",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-09",
+"city": "CHI",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-09",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-09",
+"city": "AUS",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-09",
+"city": "DEN",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-09",
+"city": "LAX",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-09",
+"city": "PHIL",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-10",
+"city": "NY",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-10",
+"city": "CHI",
+"src": "NWS",
+"cli": 62,
+"value": "62.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-10",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-10",
+"city": "AUS",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-10",
+"city": "DEN",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-10",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-10",
+"city": "PHIL",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-11",
+"city": "NY",
+"src": "NWS",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-11",
+"city": "CHI",
+"src": "NWS",
+"cli": 56,
+"value": "56.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-11",
+"city": "MIA",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-11",
+"city": "AUS",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-11",
+"city": "DEN",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-11",
+"city": "LAX",
+"src": "NWS",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-11",
+"city": "PHIL",
+"src": "NWS",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-12",
+"city": "NY",
+"src": "NWS",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-12",
+"city": "CHI",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-12",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-12",
+"city": "AUS",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-12",
+"city": "DEN",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-12",
+"city": "LAX",
+"src": "NWS",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-12",
+"city": "PHIL",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-13",
+"city": "NY",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-13",
+"city": "CHI",
+"src": "NWS",
+"cli": 59,
+"value": "59.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-13",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-13",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-13",
+"city": "DEN",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-13",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-13",
+"city": "PHIL",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-14",
+"city": "NY",
+"src": "NWS",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-14",
+"city": "CHI",
+"src": "NWS",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-14",
+"city": "MIA",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-14",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-14",
+"city": "DEN",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-14",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-14",
+"city": "PHIL",
+"src": "NWS",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-15",
+"city": "NY",
+"src": "NWS",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-15",
+"city": "CHI",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-15",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-15",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-15",
+"city": "DEN",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-15",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-15",
+"city": "PHIL",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-16",
+"city": "NY",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-16",
+"city": "CHI",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-16",
+"city": "MIA",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-16",
+"city": "AUS",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-16",
+"city": "DEN",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-16",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-16",
+"city": "PHIL",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-17",
+"city": "NY",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-17",
+"city": "CHI",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-17",
+"city": "MIA",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-17",
+"city": "AUS",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-17",
+"city": "DEN",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-17",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-17",
+"city": "PHIL",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-18",
+"city": "NY",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-18",
+"city": "CHI",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-18",
+"city": "MIA",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-18",
+"city": "AUS",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-18",
+"city": "DEN",
+"src": "NWS",
+"cli": 44,
+"value": "44.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-18",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-18",
+"city": "PHIL",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-19",
+"city": "NY",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-19",
+"city": "CHI",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-19",
+"city": "MIA",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-19",
+"city": "AUS",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-19",
+"city": "DEN",
+"src": "NWS",
+"cli": 51,
+"value": "51.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-19",
+"city": "LAX",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-19",
+"city": "PHIL",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-20",
+"city": "NY",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-20",
+"city": "CHI",
+"src": "NWS",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-20",
+"city": "MIA",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-20",
+"city": "AUS",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-20",
+"city": "DEN",
+"src": "NWS",
+"cli": 58,
+"value": "58.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-20",
+"city": "LAX",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-20",
+"city": "PHIL",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-21",
+"city": "NY",
+"src": "NWS",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-21",
+"city": "CHI",
+"src": "NWS",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-21",
+"city": "MIA",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-21",
+"city": "AUS",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-21",
+"city": "DEN",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-21",
+"city": "LAX",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-21",
+"city": "PHIL",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-22",
+"city": "NY",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-22",
+"city": "CHI",
+"src": "NWS",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-22",
+"city": "MIA",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-22",
+"city": "AUS",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-22",
+"city": "DEN",
+"src": "NWS",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-22",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-22",
+"city": "PHIL",
+"src": "NWS",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-23",
+"city": "NY",
+"src": "NWS",
+"cli": 57,
+"value": "57.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-23",
+"city": "CHI",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-23",
+"city": "MIA",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-23",
+"city": "AUS",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-23",
+"city": "DEN",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-23",
+"city": "LAX",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-23",
+"city": "PHIL",
+"src": "NWS",
+"cli": 57,
+"value": "57.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-24",
+"city": "NY",
+"src": "NWS",
+"cli": 56,
+"value": "56.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-24",
+"city": "CHI",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-24",
+"city": "MIA",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-24",
+"city": "AUS",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-24",
+"city": "DEN",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-24",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-24",
+"city": "PHIL",
+"src": "NWS",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-25",
+"city": "NY",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-25",
+"city": "CHI",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-25",
+"city": "MIA",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-25",
+"city": "AUS",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-25",
+"city": "DEN",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-25",
+"city": "LAX",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-25",
+"city": "PHIL",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-26",
+"city": "NY",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-26",
+"city": "CHI",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-26",
+"city": "MIA",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-26",
+"city": "AUS",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-26",
+"city": "DEN",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-26",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-26",
+"city": "PHIL",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-27",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-27",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-27",
+"city": "MIA",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-27",
+"city": "AUS",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-27",
+"city": "DEN",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-27",
+"city": "LAX",
+"src": "NWS",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-27",
+"city": "PHIL",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-28",
+"city": "NY",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-28",
+"city": "CHI",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-28",
+"city": "MIA",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-28",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-28",
+"city": "DEN",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-28",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-28",
+"city": "PHIL",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-29",
+"city": "NY",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-29",
+"city": "CHI",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-29",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-29",
+"city": "AUS",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-29",
+"city": "DEN",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-29",
+"city": "LAX",
+"src": "NWS",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-29",
+"city": "PHIL",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-30",
+"city": "NY",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-30",
+"city": "CHI",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-30",
+"city": "MIA",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-30",
+"city": "AUS",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-30",
+"city": "DEN",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-30",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-30",
+"city": "PHIL",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-31",
+"city": "NY",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-31",
+"city": "CHI",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-31",
+"city": "MIA",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-31",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-31",
+"city": "DEN",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-31",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-05-31",
+"city": "PHIL",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-01",
+"city": "NY",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-01",
+"city": "CHI",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-01",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-01",
+"city": "AUS",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-01",
+"city": "DEN",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-01",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-01",
+"city": "PHIL",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-02",
+"city": "NY",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-02",
+"city": "CHI",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-02",
+"city": "MIA",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-02",
+"city": "AUS",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-02",
+"city": "DEN",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-02",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-02",
+"city": "PHIL",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-03",
+"city": "NY",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-03",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-03",
+"city": "MIA",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-03",
+"city": "AUS",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-03",
+"city": "DEN",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-03",
+"city": "LAX",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-03",
+"city": "PHIL",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-04",
+"city": "NY",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-04",
+"city": "CHI",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-04",
+"city": "MIA",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-04",
+"city": "AUS",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-04",
+"city": "DEN",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-04",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-04",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-05",
+"city": "NY",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-05",
+"city": "CHI",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-05",
+"city": "MIA",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-05",
+"city": "AUS",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-05",
+"city": "DEN",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-05",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-05",
+"city": "PHIL",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-06",
+"city": "NY",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-06",
+"city": "CHI",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-06",
+"city": "MIA",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-06",
+"city": "AUS",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-06",
+"city": "DEN",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-06",
+"city": "LAX",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-06",
+"city": "PHIL",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-07",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-07",
+"city": "CHI",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-07",
+"city": "MIA",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-07",
+"city": "AUS",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-07",
+"city": "DEN",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-07",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-07",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-08",
+"city": "NY",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-08",
+"city": "CHI",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-08",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-08",
+"city": "AUS",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-08",
+"city": "DEN",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-08",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-08",
+"city": "PHIL",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-09",
+"city": "NY",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-09",
+"city": "CHI",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-09",
+"city": "MIA",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-09",
+"city": "AUS",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-09",
+"city": "DEN",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-09",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-09",
+"city": "PHIL",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-10",
+"city": "NY",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-10",
+"city": "CHI",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-10",
+"city": "MIA",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-10",
+"city": "AUS",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-10",
+"city": "DEN",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-10",
+"city": "LAX",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-10",
+"city": "PHIL",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-11",
+"city": "NY",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-11",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-11",
+"city": "MIA",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-11",
+"city": "AUS",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-11",
+"city": "DEN",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-11",
+"city": "LAX",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-11",
+"city": "PHIL",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-12",
+"city": "NY",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-12",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-12",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-12",
+"city": "AUS",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-12",
+"city": "DEN",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-12",
+"city": "LAX",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-12",
+"city": "PHIL",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-13",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-13",
+"city": "CHI",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-13",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-13",
+"city": "AUS",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-13",
+"city": "DEN",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-13",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-13",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-14",
+"city": "NY",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-14",
+"city": "CHI",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-14",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-14",
+"city": "AUS",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-14",
+"city": "DEN",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-14",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-14",
+"city": "PHIL",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-15",
+"city": "NY",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-15",
+"city": "CHI",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-15",
+"city": "MIA",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-15",
+"city": "AUS",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-15",
+"city": "DEN",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-15",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-15",
+"city": "PHIL",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-16",
+"city": "NY",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-16",
+"city": "CHI",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-16",
+"city": "MIA",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-16",
+"city": "AUS",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-16",
+"city": "DEN",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-16",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-16",
+"city": "PHIL",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-17",
+"city": "NY",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-17",
+"city": "CHI",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-17",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-17",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-17",
+"city": "DEN",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-17",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-17",
+"city": "PHIL",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-18",
+"city": "NY",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-18",
+"city": "CHI",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-18",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-18",
+"city": "AUS",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-18",
+"city": "DEN",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-18",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-18",
+"city": "PHIL",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-19",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-19",
+"city": "CHI",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-19",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-19",
+"city": "AUS",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-19",
+"city": "DEN",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-19",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-19",
+"city": "PHIL",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-20",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-20",
+"city": "CHI",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-20",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-20",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-20",
+"city": "DEN",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-20",
+"city": "LAX",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-20",
+"city": "PHIL",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-21",
+"city": "NY",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-21",
+"city": "CHI",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-21",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-21",
+"city": "AUS",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-21",
+"city": "DEN",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-21",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-21",
+"city": "PHIL",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-22",
+"city": "NY",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-22",
+"city": "CHI",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-22",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-22",
+"city": "AUS",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-22",
+"city": "DEN",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-22",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-22",
+"city": "PHIL",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-23",
+"city": "NY",
+"src": "NWS",
+"cli": 71,
+"value": "",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-23",
+"city": "CHI",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-23",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-23",
+"city": "AUS",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-23",
+"city": "DEN",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-23",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-23",
+"city": "PHIL",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-24",
+"city": "NY",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-24",
+"city": "CHI",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-24",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-24",
+"city": "AUS",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-24",
+"city": "DEN",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-24",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-24",
+"city": "PHIL",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-25",
+"city": "NY",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-25",
+"city": "CHI",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-25",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-25",
+"city": "AUS",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-25",
+"city": "DEN",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-25",
+"city": "LAX",
+"src": "NWS",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-25",
+"city": "PHIL",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-26",
+"city": "NY",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-26",
+"city": "CHI",
+"src": "NWS",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-26",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-26",
+"city": "AUS",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-26",
+"city": "DEN",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-26",
+"city": "LAX",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-26",
+"city": "PHIL",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-27",
+"city": "NY",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-27",
+"city": "CHI",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-27",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-27",
+"city": "AUS",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-27",
+"city": "DEN",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-27",
+"city": "LAX",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-27",
+"city": "PHIL",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-28",
+"city": "NY",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-28",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-28",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-28",
+"city": "AUS",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-28",
+"city": "DEN",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-28",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-28",
+"city": "PHIL",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-29",
+"city": "NY",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-29",
+"city": "CHI",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-29",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-29",
+"city": "AUS",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-29",
+"city": "DEN",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-29",
+"city": "LAX",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-29",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-30",
+"city": "NY",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-30",
+"city": "CHI",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-30",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-30",
+"city": "AUS",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-30",
+"city": "DEN",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-30",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-06-30",
+"city": "PHIL",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-01",
+"city": "NY",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-01",
+"city": "CHI",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-01",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-01",
+"city": "AUS",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-01",
+"city": "DEN",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-01",
+"city": "LAX",
+"src": "NWS",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-01",
+"city": "PHIL",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-02",
+"city": "NY",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-02",
+"city": "CHI",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-02",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-02",
+"city": "AUS",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-02",
+"city": "DEN",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-02",
+"city": "LAX",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-02",
+"city": "PHIL",
+"src": "NWS",
+"cli": 103,
+"value": "103.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-03",
+"city": "NY",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-03",
+"city": "CHI",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-03",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-03",
+"city": "AUS",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-03",
+"city": "DEN",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-03",
+"city": "LAX",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-03",
+"city": "PHIL",
+"src": "NWS",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-04",
+"city": "NY",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-04",
+"city": "CHI",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-04",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-04",
+"city": "AUS",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-04",
+"city": "DEN",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-04",
+"city": "LAX",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-04",
+"city": "PHIL",
+"src": "NWS",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-05",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-05",
+"city": "CHI",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-05",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-05",
+"city": "AUS",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-05",
+"city": "DEN",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-05",
+"city": "LAX",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-05",
+"city": "PHIL",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-06",
+"city": "NY",
+"src": "NWS",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-06",
+"city": "CHI",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-06",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-06",
+"city": "AUS",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-06",
+"city": "DEN",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-06",
+"city": "LAX",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-06",
+"city": "PHIL",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-07",
+"city": "NY",
+"src": "NWS",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-07",
+"city": "CHI",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-07",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-07",
+"city": "AUS",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-07",
+"city": "DEN",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-07",
+"city": "LAX",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-07",
+"city": "PHIL",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-08",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-08",
+"city": "CHI",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-08",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-08",
+"city": "AUS",
+"src": "NWS",
+"cli": 99,
+"value": "99.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-08",
+"city": "DEN",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-08",
+"city": "LAX",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-08",
+"city": "PHIL",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-09",
+"city": "NY",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-09",
+"city": "CHI",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-09",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-09",
+"city": "AUS",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-09",
+"city": "DEN",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-09",
+"city": "LAX",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-09",
+"city": "PHIL",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-10",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-10",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-10",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-10",
+"city": "AUS",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-10",
+"city": "DEN",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-10",
+"city": "LAX",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-10",
+"city": "PHIL",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-11",
+"city": "NY",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-11",
+"city": "CHI",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-11",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-11",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-11",
+"city": "DEN",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-11",
+"city": "LAX",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-11",
+"city": "PHIL",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-12",
+"city": "NY",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-12",
+"city": "CHI",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-12",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-12",
+"city": "AUS",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-12",
+"city": "DEN",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-12",
+"city": "LAX",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-12",
+"city": "PHIL",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-13",
+"city": "NY",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-13",
+"city": "CHI",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-13",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-13",
+"city": "AUS",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-13",
+"city": "DEN",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-13",
+"city": "LAX",
+"src": "NWS",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-13",
+"city": "PHIL",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-14",
+"city": "NY",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-14",
+"city": "CHI",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-14",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-14",
+"city": "AUS",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-14",
+"city": "DEN",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-14",
+"city": "LAX",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-14",
+"city": "PHIL",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-15",
+"city": "NY",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-15",
+"city": "CHI",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-15",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-15",
+"city": "AUS",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-15",
+"city": "DEN",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-15",
+"city": "LAX",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-15",
+"city": "PHIL",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-16",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-16",
+"city": "CHI",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-16",
+"city": "MIA",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-16",
+"city": "AUS",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-16",
+"city": "DEN",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-16",
+"city": "LAX",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-16",
+"city": "PHIL",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-17",
+"city": "NY",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-17",
+"city": "CHI",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-17",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-17",
+"city": "AUS",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-17",
+"city": "DEN",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-17",
+"city": "LAX",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-17",
+"city": "PHIL",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-18",
+"city": "NY",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-18",
+"city": "CHI",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-18",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-18",
+"city": "AUS",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-18",
+"city": "DEN",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-18",
+"city": "LAX",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-18",
+"city": "PHIL",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-19",
+"city": "NY",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-19",
+"city": "CHI",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-19",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-19",
+"city": "AUS",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-19",
+"city": "DEN",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-19",
+"city": "LAX",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-19",
+"city": "PHIL",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-20",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-20",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-20",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-20",
+"city": "AUS",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-20",
+"city": "DEN",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-20",
+"city": "LAX",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-20",
+"city": "PHIL",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-21",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-21",
+"city": "CHI",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-21",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-21",
+"city": "AUS",
+"src": "NWS",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-21",
+"city": "DEN",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-21",
+"city": "LAX",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-21",
+"city": "PHIL",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-22",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-22",
+"city": "CHI",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-22",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-22",
+"city": "AUS",
+"src": "NWS",
+"cli": 104,
+"value": "104.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-22",
+"city": "DEN",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-22",
+"city": "LAX",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-22",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-23",
+"city": "NY",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-23",
+"city": "CHI",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-23",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-23",
+"city": "AUS",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-23",
+"city": "DEN",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-23",
+"city": "LAX",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-23",
+"city": "PHIL",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-24",
+"city": "NY",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-24",
+"city": "CHI",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-24",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-24",
+"city": "AUS",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-24",
+"city": "DEN",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-24",
+"city": "LAX",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-24",
+"city": "PHIL",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-25",
+"city": "NY",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-25",
+"city": "CHI",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-25",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-25",
+"city": "AUS",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-25",
+"city": "DEN",
+"src": "NWS",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-25",
+"city": "LAX",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-25",
+"city": "PHIL",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-26",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-26",
+"city": "CHI",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-26",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-26",
+"city": "AUS",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-26",
+"city": "DEN",
+"src": "NWS",
+"cli": 103,
+"value": "103.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-26",
+"city": "LAX",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-26",
+"city": "PHIL",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-27",
+"city": "NY",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-27",
+"city": "CHI",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-27",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-27",
+"city": "AUS",
+"src": "NWS",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-27",
+"city": "DEN",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-27",
+"city": "LAX",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-27",
+"city": "PHIL",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-28",
+"city": "NY",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-28",
+"city": "CHI",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-28",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-28",
+"city": "AUS",
+"src": "NWS",
+"cli": 99,
+"value": "99.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-28",
+"city": "DEN",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-28",
+"city": "LAX",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-28",
+"city": "PHIL",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-29",
+"city": "NY",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-29",
+"city": "CHI",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-29",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-29",
+"city": "AUS",
+"src": "NWS",
+"cli": 99,
+"value": "99.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-29",
+"city": "DEN",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-29",
+"city": "LAX",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-29",
+"city": "PHIL",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-30",
+"city": "NY",
+"src": "NWS",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-30",
+"city": "CHI",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-30",
+"city": "MIA",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-30",
+"city": "AUS",
+"src": "NWS",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-30",
+"city": "DEN",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-30",
+"city": "LAX",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-30",
+"city": "PHIL",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-31",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-31",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-31",
+"city": "MIA",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-31",
+"city": "AUS",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-31",
+"city": "DEN",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-31",
+"city": "LAX",
+"src": "NWS",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-07-31",
+"city": "PHIL",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-01",
+"city": "NY",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-01",
+"city": "CHI",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-01",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-01",
+"city": "AUS",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-01",
+"city": "DEN",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-01",
+"city": "LAX",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-01",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-02",
+"city": "NY",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-02",
+"city": "CHI",
+"src": "NWS",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-02",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-02",
+"city": "AUS",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-02",
+"city": "DEN",
+"src": "NWS",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-02",
+"city": "LAX",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-02",
+"city": "PHIL",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-03",
+"city": "NY",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-03",
+"city": "CHI",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-03",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-03",
+"city": "AUS",
+"src": "NWS",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-03",
+"city": "DEN",
+"src": "NWS",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-03",
+"city": "LAX",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-03",
+"city": "PHIL",
+"src": "NWS",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-04",
+"city": "NY",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-04",
+"city": "CHI",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-04",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-04",
+"city": "AUS",
+"src": "NWS",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-04",
+"city": "DEN",
+"src": "NWS",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-04",
+"city": "LAX",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-04",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-05",
+"city": "NY",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-05",
+"city": "CHI",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-05",
+"city": "MIA",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-05",
+"city": "AUS",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-05",
+"city": "DEN",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-05",
+"city": "LAX",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-05",
+"city": "PHIL",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-06",
+"city": "NY",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-06",
+"city": "CHI",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-06",
+"city": "MIA",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-06",
+"city": "AUS",
+"src": "NWS",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-06",
+"city": "DEN",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-06",
+"city": "LAX",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-06",
+"city": "PHIL",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-07",
+"city": "NY",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-07",
+"city": "CHI",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-07",
+"city": "MIA",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-07",
+"city": "AUS",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-07",
+"city": "DEN",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-07",
+"city": "LAX",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-07",
+"city": "PHIL",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-08",
+"city": "NY",
+"src": "NWS",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-08",
+"city": "CHI",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-08",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-08",
+"city": "AUS",
+"src": "NWS",
+"cli": 99,
+"value": "99.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-08",
+"city": "DEN",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-08",
+"city": "LAX",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-08",
+"city": "PHIL",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-09",
+"city": "NY",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-09",
+"city": "CHI",
+"src": "NWS",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-09",
+"city": "MIA",
+"src": "NWS",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-09",
+"city": "AUS",
+"src": "NWS",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-09",
+"city": "DEN",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-09",
+"city": "LAX",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-09",
+"city": "PHIL",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-10",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-10",
+"city": "CHI",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-10",
+"city": "MIA",
+"src": "NWS",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-10",
+"city": "AUS",
+"src": "NWS",
+"cli": 99,
+"value": "99.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-10",
+"city": "DEN",
+"src": "NWS",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-10",
+"city": "LAX",
+"src": "NWS",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-10",
+"city": "PHIL",
+"src": "NWS",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-11",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-11",
+"city": "CHI",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-11",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-11",
+"city": "AUS",
+"src": "NWS",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-11",
+"city": "DEN",
+"src": "NWS",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-11",
+"city": "LAX",
+"src": "NWS",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-11",
+"city": "PHIL",
+"src": "NWS",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-12",
+"city": "NY",
+"src": "NWS",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-12",
+"city": "CHI",
+"src": "NWS",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-12",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-12",
+"city": "AUS",
+"src": "NWS",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-12",
+"city": "DEN",
+"src": "NWS",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-12",
+"city": "LAX",
+"src": "NWS",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-12",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-13",
+"city": "NY",
+"src": "NWS",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-13",
+"city": "CHI",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-13",
+"city": "MIA",
+"src": "NWS",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-13",
+"city": "AUS",
+"src": "NWS",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-13",
+"city": "DEN",
+"src": "NWS",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-13",
+"city": "LAX",
+"src": "NWS",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-13",
+"city": "PHIL",
+"src": "NWS",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-14",
+"city": "NY",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-14",
+"city": "CHI",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-14",
+"city": "MIA",
+"src": "TWC",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-14",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-14",
+"city": "DEN",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-14",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-14",
+"city": "PHIL",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-15",
+"city": "NY",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-15",
+"city": "CHI",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-15",
+"city": "MIA",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-15",
+"city": "AUS",
+"src": "TWC",
+"cli": 103,
+"value": "103.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-15",
+"city": "DEN",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-15",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-15",
+"city": "PHIL",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-16",
+"city": "NY",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-16",
+"city": "CHI",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-16",
+"city": "MIA",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-16",
+"city": "AUS",
+"src": "TWC",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-16",
+"city": "DEN",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-16",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-16",
+"city": "PHIL",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-17",
+"city": "NY",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-17",
+"city": "CHI",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-17",
+"city": "MIA",
+"src": "TWC",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-17",
+"city": "AUS",
+"src": "TWC",
+"cli": 104,
+"value": "104.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-17",
+"city": "DEN",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-17",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-17",
+"city": "PHIL",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-18",
+"city": "NY",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-18",
+"city": "CHI",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-18",
+"city": "MIA",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-18",
+"city": "AUS",
+"src": "TWC",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-18",
+"city": "DEN",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-18",
+"city": "LAX",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-18",
+"city": "PHIL",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-19",
+"city": "NY",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-19",
+"city": "CHI",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-19",
+"city": "MIA",
+"src": "TWC",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-19",
+"city": "AUS",
+"src": "TWC",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-19",
+"city": "DEN",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-19",
+"city": "LAX",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-19",
+"city": "PHIL",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-20",
+"city": "NY",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-20",
+"city": "CHI",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-20",
+"city": "MIA",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-20",
+"city": "AUS",
+"src": "TWC",
+"cli": 103,
+"value": "103.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-20",
+"city": "DEN",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-20",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-20",
+"city": "PHIL",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-21",
+"city": "NY",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-21",
+"city": "CHI",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-21",
+"city": "MIA",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-21",
+"city": "AUS",
+"src": "TWC",
+"cli": 104,
+"value": "104.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-21",
+"city": "DEN",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-21",
+"city": "LAX",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-21",
+"city": "PHIL",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-22",
+"city": "NY",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-22",
+"city": "CHI",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-22",
+"city": "MIA",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-22",
+"city": "AUS",
+"src": "TWC",
+"cli": 107,
+"value": "107.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-22",
+"city": "DEN",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-22",
+"city": "LAX",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-22",
+"city": "PHIL",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-23",
+"city": "NY",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-23",
+"city": "CHI",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-23",
+"city": "MIA",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-23",
+"city": "AUS",
+"src": "TWC",
+"cli": 105,
+"value": "105.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-23",
+"city": "DEN",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-23",
+"city": "LAX",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-23",
+"city": "PHIL",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-24",
+"city": "NY",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-24",
+"city": "CHI",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-24",
+"city": "MIA",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-24",
+"city": "AUS",
+"src": "TWC",
+"cli": 104,
+"value": "104.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-24",
+"city": "DEN",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-24",
+"city": "LAX",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-24",
+"city": "PHIL",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-25",
+"city": "NY",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-25",
+"city": "CHI",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-25",
+"city": "MIA",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-25",
+"city": "AUS",
+"src": "TWC",
+"cli": 103,
+"value": "103.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-25",
+"city": "DEN",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-25",
+"city": "LAX",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-25",
+"city": "PHIL",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-26",
+"city": "NY",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-26",
+"city": "CHI",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-26",
+"city": "MIA",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-26",
+"city": "AUS",
+"src": "TWC",
+"cli": 103,
+"value": "103.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-26",
+"city": "DEN",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-26",
+"city": "LAX",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-26",
+"city": "PHIL",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-27",
+"city": "NY",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-27",
+"city": "CHI",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-27",
+"city": "MIA",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-27",
+"city": "AUS",
+"src": "TWC",
+"cli": 104,
+"value": "104.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-27",
+"city": "DEN",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-27",
+"city": "LAX",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-27",
+"city": "PHIL",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-28",
+"city": "NY",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-28",
+"city": "CHI",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-28",
+"city": "MIA",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-28",
+"city": "AUS",
+"src": "TWC",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-28",
+"city": "DEN",
+"src": "TWC",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-28",
+"city": "LAX",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-28",
+"city": "PHIL",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-29",
+"city": "NY",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-29",
+"city": "CHI",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-29",
+"city": "MIA",
+"src": "TWC",
+"cli": 85,
+"value": "90.00",
+"match": false,
+"n": 6
+},
+{
+"day": "2026-08-29",
+"city": "AUS",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-29",
+"city": "DEN",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-29",
+"city": "LAX",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-29",
+"city": "PHIL",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-30",
+"city": "NY",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-30",
+"city": "CHI",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-30",
+"city": "MIA",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-30",
+"city": "AUS",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-30",
+"city": "DEN",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-30",
+"city": "LAX",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-30",
+"city": "PHIL",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-31",
+"city": "NY",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-31",
+"city": "CHI",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-31",
+"city": "MIA",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-31",
+"city": "AUS",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-31",
+"city": "DEN",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-31",
+"city": "LAX",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-08-31",
+"city": "PHIL",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-01",
+"city": "NY",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-01",
+"city": "CHI",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-01",
+"city": "MIA",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-01",
+"city": "AUS",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-01",
+"city": "DEN",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-01",
+"city": "LAX",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-01",
+"city": "PHIL",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-02",
+"city": "NY",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-02",
+"city": "CHI",
+"src": "TWC",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-02",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-02",
+"city": "AUS",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-02",
+"city": "DEN",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-02",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-02",
+"city": "PHIL",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-03",
+"city": "NY",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-03",
+"city": "CHI",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-03",
+"city": "MIA",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-03",
+"city": "AUS",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-03",
+"city": "DEN",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-03",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-03",
+"city": "PHIL",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-04",
+"city": "NY",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-04",
+"city": "CHI",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-04",
+"city": "MIA",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-04",
+"city": "AUS",
+"src": "TWC",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-04",
+"city": "DEN",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-04",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-04",
+"city": "PHIL",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-05",
+"city": "NY",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-05",
+"city": "CHI",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-05",
+"city": "MIA",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-05",
+"city": "AUS",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-05",
+"city": "DEN",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-05",
+"city": "LAX",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-05",
+"city": "PHIL",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-06",
+"city": "NY",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-06",
+"city": "CHI",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-06",
+"city": "MIA",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-06",
+"city": "AUS",
+"src": "TWC",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-06",
+"city": "DEN",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-06",
+"city": "LAX",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-06",
+"city": "PHIL",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-07",
+"city": "NY",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-07",
+"city": "CHI",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-07",
+"city": "MIA",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-07",
+"city": "AUS",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-07",
+"city": "DEN",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-07",
+"city": "LAX",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-07",
+"city": "PHIL",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-08",
+"city": "NY",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-08",
+"city": "CHI",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-08",
+"city": "MIA",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-08",
+"city": "AUS",
+"src": "TWC",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-08",
+"city": "DEN",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-08",
+"city": "LAX",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-08",
+"city": "PHIL",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-09",
+"city": "NY",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-09",
+"city": "CHI",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-09",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-09",
+"city": "AUS",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-09",
+"city": "DEN",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-09",
+"city": "LAX",
+"src": "TWC",
+"cli": 99,
+"value": "99.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-09",
+"city": "PHIL",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-10",
+"city": "NY",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-10",
+"city": "CHI",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-10",
+"city": "MIA",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-10",
+"city": "AUS",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-10",
+"city": "DEN",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-10",
+"city": "LAX",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-10",
+"city": "PHIL",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-11",
+"city": "NY",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-11",
+"city": "CHI",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-11",
+"city": "MIA",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-11",
+"city": "AUS",
+"src": "TWC",
+"cli": 103,
+"value": "103.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-11",
+"city": "DEN",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-11",
+"city": "LAX",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-11",
+"city": "PHIL",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-12",
+"city": "NY",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-12",
+"city": "CHI",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-12",
+"city": "MIA",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-12",
+"city": "AUS",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-12",
+"city": "DEN",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-12",
+"city": "LAX",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-12",
+"city": "PHIL",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-13",
+"city": "NY",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-13",
+"city": "CHI",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-13",
+"city": "MIA",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-13",
+"city": "AUS",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-13",
+"city": "DEN",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-13",
+"city": "LAX",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-13",
+"city": "PHIL",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-14",
+"city": "NY",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-14",
+"city": "CHI",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-14",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-14",
+"city": "AUS",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-14",
+"city": "DEN",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-14",
+"city": "LAX",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-14",
+"city": "PHIL",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-15",
+"city": "NY",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-15",
+"city": "CHI",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-15",
+"city": "MIA",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-15",
+"city": "AUS",
+"src": "TWC",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-15",
+"city": "DEN",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-15",
+"city": "LAX",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-15",
+"city": "PHIL",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-16",
+"city": "NY",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-16",
+"city": "CHI",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-16",
+"city": "MIA",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-16",
+"city": "AUS",
+"src": "TWC",
+"cli": 99,
+"value": "99.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-16",
+"city": "DEN",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-16",
+"city": "LAX",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-16",
+"city": "PHIL",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-17",
+"city": "NY",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-17",
+"city": "CHI",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-17",
+"city": "MIA",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-17",
+"city": "AUS",
+"src": "TWC",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-17",
+"city": "DEN",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-17",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-17",
+"city": "PHIL",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-18",
+"city": "NY",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-18",
+"city": "CHI",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-18",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-18",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-18",
+"city": "DEN",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-18",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-18",
+"city": "PHIL",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-19",
+"city": "NY",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-19",
+"city": "CHI",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-19",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-19",
+"city": "AUS",
+"src": "TWC",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-19",
+"city": "DEN",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-19",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-19",
+"city": "PHIL",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-20",
+"city": "NY",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-20",
+"city": "CHI",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-20",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-20",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-20",
+"city": "DEN",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-20",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-20",
+"city": "PHIL",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-21",
+"city": "NY",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-21",
+"city": "CHI",
+"src": "TWC",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-21",
+"city": "MIA",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-21",
+"city": "AUS",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-21",
+"city": "DEN",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-21",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-21",
+"city": "PHIL",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-22",
+"city": "NY",
+"src": "TWC",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-22",
+"city": "CHI",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-22",
+"city": "MIA",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-22",
+"city": "AUS",
+"src": "TWC",
+"cli": 100,
+"value": "100.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-22",
+"city": "DEN",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-22",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-22",
+"city": "PHIL",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-23",
+"city": "NY",
+"src": "TWC",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-23",
+"city": "CHI",
+"src": "TWC",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-23",
+"city": "MIA",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-23",
+"city": "AUS",
+"src": "TWC",
+"cli": 97,
+"value": "97.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-23",
+"city": "DEN",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-23",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-23",
+"city": "PHIL",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-24",
+"city": "NY",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-24",
+"city": "CHI",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-24",
+"city": "MIA",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-24",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-24",
+"city": "DEN",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-24",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-24",
+"city": "PHIL",
+"src": "TWC",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-25",
+"city": "NY",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-25",
+"city": "CHI",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-25",
+"city": "MIA",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-25",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-25",
+"city": "DEN",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-25",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-25",
+"city": "PHIL",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-26",
+"city": "NY",
+"src": "TWC",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-26",
+"city": "CHI",
+"src": "TWC",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-26",
+"city": "MIA",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-26",
+"city": "AUS",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-26",
+"city": "DEN",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-26",
+"city": "LAX",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-26",
+"city": "PHIL",
+"src": "TWC",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-27",
+"city": "NY",
+"src": "TWC",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-27",
+"city": "CHI",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-27",
+"city": "MIA",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-27",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-27",
+"city": "DEN",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-27",
+"city": "LAX",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-27",
+"city": "PHIL",
+"src": "TWC",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-28",
+"city": "NY",
+"src": "TWC",
+"cli": 62,
+"value": "62.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-28",
+"city": "CHI",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-28",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-28",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-28",
+"city": "DEN",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-28",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-28",
+"city": "PHIL",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-29",
+"city": "NY",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-29",
+"city": "CHI",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-29",
+"city": "MIA",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-29",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-29",
+"city": "DEN",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-29",
+"city": "LAX",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-29",
+"city": "PHIL",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-30",
+"city": "NY",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-30",
+"city": "CHI",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-30",
+"city": "MIA",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-30",
+"city": "AUS",
+"src": "TWC",
+"cli": 98,
+"value": "98.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-30",
+"city": "DEN",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-30",
+"city": "LAX",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-09-30",
+"city": "PHIL",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-01",
+"city": "NY",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-01",
+"city": "CHI",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-01",
+"city": "MIA",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-01",
+"city": "AUS",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-01",
+"city": "DEN",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-01",
+"city": "LAX",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-01",
+"city": "PHIL",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-02",
+"city": "NY",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-02",
+"city": "CHI",
+"src": "TWC",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-02",
+"city": "MIA",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-02",
+"city": "AUS",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-02",
+"city": "DEN",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-02",
+"city": "LAX",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-02",
+"city": "PHIL",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-03",
+"city": "NY",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-03",
+"city": "CHI",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-03",
+"city": "MIA",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-03",
+"city": "AUS",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-03",
+"city": "DEN",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-03",
+"city": "LAX",
+"src": "TWC",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-03",
+"city": "PHIL",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-04",
+"city": "NY",
+"src": "TWC",
+"cli": 62,
+"value": "62.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-04",
+"city": "CHI",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-04",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-04",
+"city": "AUS",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-04",
+"city": "DEN",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-04",
+"city": "LAX",
+"src": "TWC",
+"cli": 102,
+"value": "102.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-04",
+"city": "PHIL",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-05",
+"city": "NY",
+"src": "TWC",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-05",
+"city": "CHI",
+"src": "TWC",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-05",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-05",
+"city": "AUS",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-05",
+"city": "DEN",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-05",
+"city": "LAX",
+"src": "TWC",
+"cli": 101,
+"value": "101.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-05",
+"city": "PHIL",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-06",
+"city": "NY",
+"src": "TWC",
+"cli": 60,
+"value": "60.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-06",
+"city": "CHI",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-06",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-06",
+"city": "AUS",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-06",
+"city": "DEN",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-06",
+"city": "LAX",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-06",
+"city": "PHIL",
+"src": "TWC",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-07",
+"city": "NY",
+"src": "TWC",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-07",
+"city": "CHI",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-07",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-07",
+"city": "AUS",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-07",
+"city": "DEN",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-07",
+"city": "LAX",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-07",
+"city": "PHIL",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-08",
+"city": "NY",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-08",
+"city": "CHI",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-08",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-08",
+"city": "AUS",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-08",
+"city": "DEN",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-08",
+"city": "LAX",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-08",
+"city": "PHIL",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-09",
+"city": "NY",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-09",
+"city": "CHI",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-09",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-09",
+"city": "AUS",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-09",
+"city": "DEN",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-09",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-09",
+"city": "PHIL",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-10",
+"city": "NY",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-10",
+"city": "CHI",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-10",
+"city": "MIA",
+"src": "TWC",
+"cli": 91,
+"value": "91.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-10",
+"city": "AUS",
+"src": "TWC",
+"cli": 93,
+"value": "93.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-10",
+"city": "DEN",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-10",
+"city": "LAX",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-10",
+"city": "PHIL",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-11",
+"city": "NY",
+"src": "TWC",
+"cli": 60,
+"value": "60.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-11",
+"city": "CHI",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-11",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-11",
+"city": "AUS",
+"src": "TWC",
+"cli": 94,
+"value": "94.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-11",
+"city": "DEN",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-11",
+"city": "LAX",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-11",
+"city": "PHIL",
+"src": "TWC",
+"cli": 65,
+"value": "65.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-12",
+"city": "NY",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-12",
+"city": "CHI",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-12",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-12",
+"city": "AUS",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-12",
+"city": "DEN",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-12",
+"city": "LAX",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-12",
+"city": "PHIL",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-13",
+"city": "NY",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-13",
+"city": "CHI",
+"src": "TWC",
+"cli": 79,
+"value": "79.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-13",
+"city": "MIA",
+"src": "TWC",
+"cli": 89,
+"value": "89.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-13",
+"city": "AUS",
+"src": "TWC",
+"cli": 96,
+"value": "96.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-13",
+"city": "DEN",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-13",
+"city": "LAX",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-13",
+"city": "PHIL",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-14",
+"city": "NY",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-14",
+"city": "CHI",
+"src": "TWC",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-14",
+"city": "MIA",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-14",
+"city": "AUS",
+"src": "TWC",
+"cli": 95,
+"value": "95.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-14",
+"city": "DEN",
+"src": "TWC",
+"cli": 48,
+"value": "48.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-14",
+"city": "LAX",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-14",
+"city": "PHIL",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-15",
+"city": "NY",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-15",
+"city": "CHI",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-15",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-15",
+"city": "AUS",
+"src": "TWC",
+"cli": 92,
+"value": "92.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-15",
+"city": "DEN",
+"src": "TWC",
+"cli": 54,
+"value": "54.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-15",
+"city": "LAX",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-15",
+"city": "PHIL",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-16",
+"city": "NY",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-16",
+"city": "CHI",
+"src": "TWC",
+"cli": 58,
+"value": "58.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-16",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-16",
+"city": "AUS",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-16",
+"city": "DEN",
+"src": "TWC",
+"cli": 57,
+"value": "57.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-16",
+"city": "LAX",
+"src": "TWC",
+"cli": 99,
+"value": "99.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-16",
+"city": "PHIL",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-17",
+"city": "NY",
+"src": "TWC",
+"cli": 62,
+"value": "62.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-17",
+"city": "CHI",
+"src": "TWC",
+"cli": 56,
+"value": "56.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-17",
+"city": "MIA",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-17",
+"city": "AUS",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-17",
+"city": "DEN",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-17",
+"city": "LAX",
+"src": "TWC",
+"cli": 90,
+"value": "90.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-17",
+"city": "PHIL",
+"src": "TWC",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-18",
+"city": "NY",
+"src": "TWC",
+"cli": 57,
+"value": "57.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-18",
+"city": "CHI",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-18",
+"city": "MIA",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-18",
+"city": "AUS",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-18",
+"city": "DEN",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-18",
+"city": "LAX",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-18",
+"city": "PHIL",
+"src": "TWC",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-19",
+"city": "NY",
+"src": "TWC",
+"cli": 62,
+"value": "62.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-19",
+"city": "CHI",
+"src": "TWC",
+"cli": 68,
+"value": "68.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-19",
+"city": "MIA",
+"src": "TWC",
+"cli": 86,
+"value": "86.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-19",
+"city": "AUS",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-19",
+"city": "DEN",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-19",
+"city": "LAX",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-19",
+"city": "PHIL",
+"src": "TWC",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-20",
+"city": "NY",
+"src": "TWC",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-20",
+"city": "CHI",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-20",
+"city": "MIA",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-20",
+"city": "AUS",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-20",
+"city": "DEN",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-20",
+"city": "LAX",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-20",
+"city": "PHIL",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-21",
+"city": "NY",
+"src": "TWC",
+"cli": 62,
+"value": "62.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-21",
+"city": "CHI",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-21",
+"city": "MIA",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-21",
+"city": "AUS",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-21",
+"city": "DEN",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-21",
+"city": "LAX",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-21",
+"city": "PHIL",
+"src": "TWC",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-22",
+"city": "NY",
+"src": "TWC",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-22",
+"city": "CHI",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-22",
+"city": "MIA",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-22",
+"city": "AUS",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-22",
+"city": "DEN",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-22",
+"city": "LAX",
+"src": "TWC",
+"cli": 71,
+"value": "70\u00b0 to 71\u00b0",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-22",
+"city": "PHIL",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-23",
+"city": "NY",
+"src": "TWC",
+"cli": 59,
+"value": "59.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-23",
+"city": "CHI",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-23",
+"city": "MIA",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-23",
+"city": "AUS",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-23",
+"city": "DEN",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-23",
+"city": "LAX",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-23",
+"city": "PHIL",
+"src": "TWC",
+"cli": 62,
+"value": "62.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-24",
+"city": "NY",
+"src": "TWC",
+"cli": 60,
+"value": "60.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-24",
+"city": "CHI",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-24",
+"city": "MIA",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-24",
+"city": "AUS",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-24",
+"city": "DEN",
+"src": "TWC",
+"cli": 57,
+"value": "57.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-24",
+"city": "LAX",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-24",
+"city": "PHIL",
+"src": "TWC",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-25",
+"city": "NY",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-25",
+"city": "CHI",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-25",
+"city": "MIA",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-25",
+"city": "AUS",
+"src": "TWC",
+"cli": 82,
+"value": "82.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-25",
+"city": "DEN",
+"src": "TWC",
+"cli": 58,
+"value": "58.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-25",
+"city": "LAX",
+"src": "TWC",
+"cli": 78,
+"value": "78.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-25",
+"city": "PHIL",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-26",
+"city": "NY",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-26",
+"city": "CHI",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-26",
+"city": "MIA",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-26",
+"city": "AUS",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-26",
+"city": "DEN",
+"src": "TWC",
+"cli": 54,
+"value": "54.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-26",
+"city": "LAX",
+"src": "TWC",
+"cli": 77,
+"value": "77.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-26",
+"city": "PHIL",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-27",
+"city": "NY",
+"src": "TWC",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-27",
+"city": "CHI",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-27",
+"city": "MIA",
+"src": "TWC",
+"cli": 84,
+"value": "84.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-27",
+"city": "AUS",
+"src": "TWC",
+"cli": 83,
+"value": "83.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-27",
+"city": "DEN",
+"src": "TWC",
+"cli": 64,
+"value": "64.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-27",
+"city": "LAX",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-27",
+"city": "PHIL",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-28",
+"city": "NY",
+"src": "TWC",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-28",
+"city": "CHI",
+"src": "TWC",
+"cli": 76,
+"value": "76.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-28",
+"city": "MIA",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-28",
+"city": "AUS",
+"src": "TWC",
+"cli": 81,
+"value": "81.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-28",
+"city": "DEN",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-28",
+"city": "LAX",
+"src": "TWC",
+"cli": 75,
+"value": "75.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-28",
+"city": "PHIL",
+"src": "TWC",
+"cli": 67,
+"value": "67.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-29",
+"city": "NY",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-29",
+"city": "CHI",
+"src": "TWC",
+"cli": 69,
+"value": "69.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-29",
+"city": "MIA",
+"src": "TWC",
+"cli": 88,
+"value": "88.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-29",
+"city": "AUS",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-29",
+"city": "DEN",
+"src": "TWC",
+"cli": 66,
+"value": "66.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-29",
+"city": "LAX",
+"src": "TWC",
+"cli": 73,
+"value": "73.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-29",
+"city": "PHIL",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-30",
+"city": "NY",
+"src": "TWC",
+"cli": 70,
+"value": "70.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-30",
+"city": "CHI",
+"src": "TWC",
+"cli": 57,
+"value": "57.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-30",
+"city": "MIA",
+"src": "TWC",
+"cli": 87,
+"value": "87.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-30",
+"city": "AUS",
+"src": "TWC",
+"cli": 71,
+"value": "71.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-30",
+"city": "DEN",
+"src": "TWC",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-30",
+"city": "LAX",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-30",
+"city": "PHIL",
+"src": "TWC",
+"cli": 74,
+"value": "74.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-31",
+"city": "NY",
+"src": "TWC",
+"cli": 58,
+"value": "58.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-31",
+"city": "CHI",
+"src": "TWC",
+"cli": 63,
+"value": "63.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-31",
+"city": "MIA",
+"src": "TWC",
+"cli": 85,
+"value": "85.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-31",
+"city": "AUS",
+"src": "TWC",
+"cli": 80,
+"value": "80.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-31",
+"city": "DEN",
+"src": "TWC",
+"cli": 58,
+"value": "58.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-31",
+"city": "LAX",
+"src": "TWC",
+"cli": 72,
+"value": "72.00",
+"match": true,
+"n": 6
+},
+{
+"day": "2026-10-31",
+"city": "PHIL",
+"src": "TWC",
+"cli": 61,
+"value": "61.00",
+"match": true,
+"n": 6
+}
+]
+}

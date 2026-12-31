@@ -8,4 +8,6 @@ contracts: 10
 max_spread: 0.05
 f1_margins_cents: [3, 5, 8]
 f2_bands: [0.0, 0.05, 0.10, 0.20, 0.40, 0.60, 0.80, 0.90, 1.0]
-candidates: []     # filled by the freeze commit, or left empty when none qualifies
+confirm_rule: {min_trades: 150, min_days: 40, min_mean_cents: 2.0}
+candidates:
+  - {name: C1, explore_cell: "F2 yes D1 40-60c", side: "yes", time: D1, lo: 0.40, hi: 0.60, alpha: 0.01}

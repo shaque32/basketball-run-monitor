@@ -100,6 +100,8 @@ def test_entry_is_the_worse_quote():
     assert X.entry(cs, 3600, "yes") == (None, "no candle")
     cs[0] = candle(0, .30, .30, .30, .36, .36, .36)
     assert X.entry(cs, 0, "yes") == (None, "wide")
+    cs[0] = candle(0, .99, .99, .99, .10, .10, .10)                           # frozen ask: never a bargain
+    assert X.entry(cs, 0, "yes") == (None, "crossed")
     cs[0] = candle(0, 0.0, 0.0, 0.0, .02, .02, .02)
     assert X.entry(cs, 0, "yes") == (None, "empty side")
 
@@ -153,3 +155,14 @@ def test_freeze_rule_needs_everything():
     for k, v in dict(trades=149, days=59, lo=0.0, first_half=-.1, second_half=None, stress=-.1).items():
         assert not X.qualifies({**ok, k: v})
     assert not X.qualifies({"trades": 0})
+
+
+def test_verdict_words():
+    rule = dict(min_trades=150, min_days=40, min_mean_cents=2.0)
+    s = dict(trades=200, days=60, mean=5.0, lo=.1, hi=9.0)
+    assert X.verdict(s, rule).startswith("survives confirm (scenario")
+    assert X.verdict({**s, "mean": 1.9}, rule) == "inconclusive"
+    assert X.verdict({**s, "lo": -.1}, rule) == "inconclusive"
+    assert X.verdict({**s, "lo": -9, "mean": -.1}, rule) == "fails confirm"
+    assert X.verdict({**s, "lo": -9, "mean": 1.0, "hi": 1.9}, rule) == "fails confirm"
+    assert X.verdict({**s, "trades": 149}, rule) == "inconclusive"

@@ -70,12 +70,13 @@ def fetch_event(k, city: str, day: dt.date, root: str = ROOT, confirm_unlocked: 
 
 
 def download(days, cities=tuple(SERIES), per_second: float = 1.9, log=print, confirm_unlocked: bool = False,
-             workers: int = 3) -> None:
+             workers: int = 3, skip=()) -> None:
     """All events of the given days; the workers share one request cap."""
     for d in days:
         check_open(d, confirm_unlocked)
     k = PatientRest(per_second=per_second)
     with ThreadPoolExecutor(workers) as ex:
         for d in days:
-            n = list(ex.map(lambda c: len(fetch_event(k, c, d, confirm_unlocked=confirm_unlocked)["markets"]), cities))
+            n = list(ex.map(lambda c: len(fetch_event(k, c, d, confirm_unlocked=confirm_unlocked)["markets"]),
+                            [c for c in cities if (c, d) not in skip]))
             log(f"{d} {n} req={k.n_requests} 429={k.n_429}")

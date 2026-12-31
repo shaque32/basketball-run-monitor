@@ -76,3 +76,34 @@ A contract bought at price P has a result with standard deviation sqrt(P(1-P)): 
 
 So a true edge equal to the 2-cent hurdle would probably be missed: this test can find a large mispricing, not a small one.
 A candidate may therefore end "inconclusive" even if real.
+
+## Stage 2 (committed before any November or December file was downloaded)
+
+**Data.** 1,288 of 1,288 explore city-days complete. The rules changed from the NWS climate report to The Weather Company with
+event date 2026-08-14 in all seven cities. 1,287 of 1,288 events settled in the bracket the NWS report implies.
+
+**Corrections made during explore.** (1) The archive froze the ask of two events on 2026-05-13 (ask 10c while the bid was 99c). The
+first run counted that as a bargain. A quote whose ask is at or below its bid is now rejected everywhere; the frozen cell
+below did not change by a single trade. (2) The 21:00Z time of family F2 has no forecast and is price only, as planned.
+(3) An hour is also skipped when a side is empty, meaning a bid of 0 or an ask of $1.
+
+**Explore result.** 23 looks. The forecast is clearly worse than the price and adds nothing material to it. F1 loses, F3 never
+persists, F4 loses. One F2 cell meets the freeze rule:
+
+**C1, the only candidate:** at 19:00Z the day before, buy YES on every bracket whose entry price is at least 40c and under 60c,
+10 contracts, hold to settlement. Explore: 921 trades, 184 dates, +4.11c [+0.83, +7.28], stress entry +1.86c, halves +2.18c and
++5.72c.
+
+**Reasons for doubt, stated now.** It is the best of 61 planned intervals, where about 1.5 flags are expected by chance. The
+nearby hours and the cities that agree with it are the same dates seen again, not independent support. June and July were flat.
+At the worst quote of the next hour less than half of the gain is left.
+
+**Confirm.** One run, alpha 0.01 one-sided, 20,000 resamples of whole dates, $0.01 fee grid.
+- "survives confirm (scenario: hourly quotes, 10 contracts, no depth)": lower bound above zero and mean of at least 2c.
+- "fails confirm": mean at or below zero, or upper bound under 2c.
+- "inconclusive": anything else, or fewer than 150 trades or 40 dates.
+
+**Power.** At explore's spread, 60 dates give a standard error of about 2.9c, so the mean must reach about 6.7c to survive.
+If the true edge is 4.1c it survives 18% of the time and shows a mean at or below zero 8% of the time; if it is 2c, 5% and 24%;
+if there is no edge, 1% and 50%. "Inconclusive" is therefore the likely result even for a real edge. For 80% power about
+300 dates are needed for 4.1c and about 1,240 for 2c. A later look needs a new experiment id and its own budget.

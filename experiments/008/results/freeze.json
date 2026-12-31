@@ -1,0 +1,20 @@
+{
+ "config_sha": "13b388ff96490316",
+ "explore_sha": "1ee3d054cb0e9837",
+ "candidates": [
+  {
+   "name": "C1",
+   "explore_cell": "F2 yes D1 40-60c",
+   "side": "yes",
+   "time": "D1",
+   "lo": 0.4,
+   "hi": 0.6,
+   "alpha": 0.01
+  }
+ ],
+ "rule": {
+  "min_trades": 150,
+  "min_days": 40,
+  "min_mean_cents": 2.0
+ }
+}

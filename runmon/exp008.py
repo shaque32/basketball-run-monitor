@@ -3,6 +3,7 @@
   python -m runmon.exp008 download explore      Kalshi events and hourly candles of the explore block (confirm: after freeze)
   python -m runmon.exp008 settlement            settled values against the NWS climate report, rules wording by date
   python -m runmon.exp008 explore               all looks, written to results/explore.json and exploration_log.md
+  python -m runmon.exp008 freeze                write results/freeze.json from the config, only for cells that met the rule
   python -m runmon.exp008 confirm               one logged run of the frozen candidates; refuses without a freeze
 """
 from __future__ import annotations
@@ -60,6 +61,8 @@ def entry(cs: dict, t: int, side: str, max_spread: float = 0.05):
         now, e, s = a[AC], max(a[AC], b[AO]), max(a[AC], b[AH])
     else:
         now, e, s = 1 - a[BC], 1 - min(a[BC], b[BO]), 1 - min(a[BC], b[BL])
+    if a[AC] <= a[BC] or b[AO] <= b[BO]:      # a frozen side in the archive (seen on two events of 2026-05-13)
+        return None, "crossed"
     if a[AC] - a[BC] > max_spread + 1e-9:
         return None, "wide"
     if not 0 < e < 1 or a[BC] <= 0 or a[AC] >= 1:
@@ -120,7 +123,7 @@ def joined(block, which: str, cfg: dict, Q: dict, **kw) -> tuple:
         if (d, c) not in F or d not in th or t >= q["close"]:
             continue
         cs = [x.get(t) for x in q["c"]]
-        two = all(x is not None and x[AC] is not None and x[BC] is not None for x in cs)
+        two = all(x is not None and x[AC] is not None and x[BC] is not None and x[AC] > x[BC] for x in cs)
         mids = [min(max((x[AC] + x[BC]) / 2, 0.005), 0.995) for x in cs] if two else [None] * 6
         s = sum(mids) if two else 1.0
         n_ev += 1
@@ -240,7 +243,7 @@ def sum_arb(Q: dict) -> dict:
                 continue
             now = [x[t] for x in q["c"]]
             nxt = [x.get(t + 3600) for x in q["c"]]
-            if any(x[AC] is None or x[BC] is None for x in now):
+            if any(x[AC] is None or x[BC] is None or x[AC] <= x[BC] for x in now):
                 continue
             n += 1
 
@@ -405,9 +408,113 @@ def explore(cfg: dict) -> dict:
     for w in cfg["decisions"]:
         s = passive(Q, w)
         L.add(f"F4 resting bids {w} (descriptive)", s, f"{s['orders']} orders; filled: {line(s)}")
+    follow_up(cfg, Q, L)
     out = dict(meta=meta, looks=L.out, qualifying=[n for n, s in best if qualifies(s)])
     json.dump(out, open(f"{RES}/explore.json", "w"), indent=1, default=str)
     L.write()
+    return out
+
+
+def band(side: str, lo: float, hi: float):
+    return lambda r, sd, now, e: sd == side and lo <= e < hi
+
+
+def day_before(hour: int):
+    return lambda d: dt.datetime.combine(d - dt.timedelta(days=1), dt.time(hour), UTC)
+
+
+def volume(Q: dict, when, lo: float, hi: float) -> dict:
+    """Contracts traded, both sides, in the hour after the decision in the YES band: an upper limit on what could be bought."""
+    v = []
+    for (d, c), q in Q.items():
+        t = int(when(d).timestamp())
+        for cs in q["c"]:
+            e, _ = entry(cs, t, "yes")
+            if e and lo <= e[1] < hi:
+                v.append(cs[t + 3600][VOL] or 0.0)
+    return dict(n=len(v), quartiles=[float(x) for x in np.percentile(v, [25, 50, 75])], share_under_10=float(np.mean(np.array(v) < 10)))
+
+
+def follow_up(cfg: dict, Q: dict, L: Looks) -> None:
+    """Looks taken after the first 17, on the one cell that met the freeze rule: YES at 40-60c at D1."""
+    pick, short = band("yes", .4, .6), lambda v: f"{v['mean']:+.2f} [{v['lo']:+.2f}, {v['hi']:+.2f}] stress {v['stress']:+.2f} n={v['trades']}"
+    show = lambda t: "; ".join(f"{k}: {short(v)}" for k, v in t.items())
+    h = {f"{x}Z": summary(trade_rows(price_rows(Q, day_before(x)), pick)) for x in range(15, 24)}
+    L.add("Follow-up: same cell at other hours of the day before", h, show(h), 9)
+    T = trade_rows(price_rows(Q, TIMES["D1"]), pick)
+    for name, key, vals in (("city", lambda t: t["city"], list(cfg["stations"])), ("month", lambda t: t["day"].month, range(5, 11)),
+                            ("entry price", lambda t: 5 * int(t["price"] * 20 + 1e-6), (40, 45, 50, 55))):
+        r = {str(v): summary([t for t in T if key(t) == v]) for v in vals}
+        L.add(f"Follow-up: same cell by {name}", r, show(r), len(r))
+    best = max({t["day"] for t in T}, key=lambda d: sum(t["value"] for t in T if t["day"] == d))
+    s = summary([t for t in T if t["day"] != best])
+    L.add("Follow-up: same cell without its best date", s, line(s))
+    v = volume(Q, TIMES["D1"], .4, .6)
+    L.add("Follow-up: contracts traded in the next hour (no outcome)", v, f"quartiles {[round(x) for x in v['quartiles']]}, under 10 contracts in "
+          f"{100 * v['share_under_10']:.0f}% of {v['n']} cases", 0)
+
+
+def verdict(s: dict, rule: dict) -> str:
+    """Frozen wording. s: summary at the candidate's alpha."""
+    if not s.get("trades") or s["trades"] < rule["min_trades"] or s["days"] < rule["min_days"]:
+        return "inconclusive"
+    if s["lo"] > 0 and s["mean"] >= rule["min_mean_cents"]:
+        return "survives confirm (scenario: hourly quotes, 10 contracts, no depth)"
+    if s["mean"] <= 0 or s["hi"] < rule["min_mean_cents"]:
+        return "fails confirm"
+    return "inconclusive"
+
+
+def bounds_at(T: list, alpha: float, n_boot: int = 20_000, seed: int = 1) -> tuple:
+    """One-sided bounds at alpha for the mean per trade, resampling whole dates."""
+    D = sorted({t["day"] for t in T})
+    n, v = np.zeros(len(D)), np.zeros(len(D))
+    for t in T:
+        n[D.index(t["day"])] += 1
+        v[D.index(t["day"])] += t["value"]
+    i = np.random.default_rng(seed).integers(0, len(D), (n_boot, len(D)))
+    b = v[i].sum(1) / n[i].sum(1)
+    return float(np.quantile(b, alpha)), float(np.quantile(b, 1 - alpha))
+
+
+def committed(paths) -> bool:
+    import subprocess
+    g = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout
+    return not g("status", "--porcelain", "--", *paths).strip() and all(g("ls-files", "--", p).strip() for p in paths)
+
+
+def unlock() -> dict:
+    f = freeze_ok()
+    if not committed([f"{EXP}/protocol.md", f"{EXP}/config.yaml", f"{RES}/freeze.json", "runmon/exp008.py", "runmon/weather"]):
+        raise K.Sealed("protocol, config, freeze and code must be committed first")
+    return f
+
+
+def freeze(cfg: dict) -> None:
+    ok = set(json.load(open(f"{RES}/explore.json"))["qualifying"])
+    if not cfg["candidates"] or any(c["explore_cell"] not in ok for c in cfg["candidates"]):
+        raise SystemExit("a candidate did not meet the freeze rule on explore")
+    json.dump({"config_sha": sha(f"{EXP}/config.yaml"), "explore_sha": sha(f"{RES}/explore.json"), "candidates": cfg["candidates"],
+               "rule": cfg["confirm_rule"]}, open(f"{RES}/freeze.json", "w"), indent=1)
+
+
+def confirm(cfg: dict) -> dict:
+    f, log = unlock(), ExperimentAccessLog(f"{EXP}/access_log.jsonl")
+    missing = [B.event_ticker(c, d) for d in days(CONFIRM) for c in cfg["stations"] if (c, d) not in SEEN
+               and not os.path.exists(os.path.join(K.ROOT, B.event_ticker(c, d) + ".json"))]
+    if missing:
+        raise SystemExit(f"{len(missing)} confirm events not downloaded, e.g. {missing[:3]}")
+    log.require_first_access("008-confirm", f["config_sha"])
+    log.record("008-confirm", f["config_sha"], "one run of the frozen candidates, event dates 2026-11-01 to 12-30", "runmon.exp008")
+    Q, out = quotes(CONFIRM, cfg), {}
+    for c in f["candidates"]:
+        T = trade_rows(price_rows(Q, TIMES[c["time"]]), band(c["side"], c["lo"], c["hi"]))
+        s = summary(T)
+        s["lo"], s["hi"] = bounds_at(T, c["alpha"]) if T else (None, None)
+        s.pop("first_half", None), s.pop("second_half", None)
+        out[c["name"]] = dict(**s, alpha=c["alpha"], verdict=verdict(s, f["rule"]), volume=volume(Q, TIMES[c["time"]], c["lo"], c["hi"]),
+                              rows=[{k: (str(v) if k == "day" else v) for k, v in t.items()} for t in T])
+    json.dump({"events": len(Q), "candidates": out}, open(f"{RES}/confirm.json", "w"), indent=0)
     return out
 
 
@@ -439,6 +546,15 @@ def main(argv=None) -> None:
     cfg = config()
     if a[:2] == ["download", "explore"]:
         K.download(days(EXPLORE), log=lambda s: print(s, flush=True))
+    elif a[:2] == ["download", "confirm"]:
+        f = unlock()
+        ExperimentAccessLog(f"{EXP}/access_log.jsonl").record("008-confirm-download", f["config_sha"], "download only", "runmon.exp008")
+        K.download(days(CONFIRM), log=lambda s: print(s, flush=True), confirm_unlocked=True, skip=SEEN)
+    elif a[0] == "freeze":
+        freeze(cfg)
+    elif a[0] == "confirm":
+        for n, r in confirm(cfg).items():
+            print(n, {k: v for k, v in r.items() if k != "rows"})
     elif a[0] == "settlement":
         print(json.dumps(settlement(cfg)["rules_dates"], indent=1))
     elif a[0] == "explore":
