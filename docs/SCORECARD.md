@@ -118,6 +118,16 @@ result. Nothing was frozen; the confirm periods were not opened (23 markets at t
 
 Error budget: neither 0.01 was spent.
 
+**Correction after an audit (2026-12-31).** "Closed" for the favourites depends on the fill rule. The rule, fixed in advance, charges the worst quote of the whole next
+minute: on average 2.4c above the quote on the screen (93.0c against 95.4c). Someone checking the price every few seconds would probably not pay most of that; we did not measure
+how much. The word stays because it followed the frozen rule. At the quote on the screen the answer differs by time before the close (99% upper bounds, "closed" needs under +0.5c):
+
+| Time before the close | Three bands, net at the quote on the screen | 99% upper bounds | Reading |
+|---|---|---|---|
+| 600 s | -0.48c, +0.09c, +0.13c [-1.11, +1.33] | +0.89c to +1.66c | no evidence of an edge, but not proof that there is none |
+| 300 s | -1.00c, -0.46c, -0.26c | -0.21c to +0.43c | narrowly closed |
+| 120 s | -1.72c, -1.17c, -1.18c | -0.71c to -0.06c | closed |
+
 ## Resting orders (adviser measurement, not an experiment)
 
 What happens to someone who waits at a price instead of taking one? 204 explore games, 4.6 million past trades. Nothing was

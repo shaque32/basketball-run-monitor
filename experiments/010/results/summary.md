@@ -73,3 +73,10 @@ rule used only Kalshi's own price.
 - The first grid marked college basketball at 95-100c as real. With no loss in the sample the resampled error was nearly zero, which is wrong. The
   error now has a floor at what chance alone gives, and the mark is gone.
 - 20 of 40 allowed looks were used. Two were added after the planned ones and are labelled.
+
+## Correction after an audit (2026-12-31)
+
+"Closed" for the favourites depends on the price we assumed. The planned price, the worst quote of the whole next minute, is on average 2.4c above the quote on the screen.
+Someone checking every few seconds would probably not pay most of that. At the quote on the screen, ten minutes before the close, the best version earns +0.13c
+[-1.11, +1.33], and at best +1.57c (99% limit): **no evidence of an edge, but not proof that there is none.** Five minutes before the close it is narrowly closed (at best +0.43c), and
+two minutes before it is closed (at best -0.06c). The verdict word is unchanged because it followed the rule fixed in advance.
