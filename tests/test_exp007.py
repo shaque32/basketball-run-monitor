@@ -172,6 +172,10 @@ def test_recorder_cycle_times_errors_and_budget():
     assert all(r["recv_ns"] > r["send_ns"] for r in rec) and rec[2]["error"] and rec[2]["data"] is None
     assert list(rec[0]["data"]) == ["KXNBAGAME-26DEC31SASCHA"] and "rules_primary" not in rec[0]["data"]["KXNBAGAME-26DEC31SASCHA"][0]
     assert len(rec[3]["data"]) == 1
+    K.last_timing = {"send_wall_ns": 5, "recv_wall_ns": 9}
+    rec.clear()
+    R.cycle(K(), M(), {"KXNBAGAME-26DEC31SASCHA": 0.0}, rec.append, wall_ns=lambda: next(t))
+    assert (rec[0]["send_ns"], rec[0]["recv_ns"]) == (5, 9) and rec[2]["send_ns"] > 9     # failed call: outer clock
     assert R.period_s({}, 0) is None and R.period_s({"a": 100}, 0) == 60 and R.period_s({"a": 100}, 100) == 10
     assert R.period_s({str(i): 0 for i in range(30)}, 1) == 15
 
@@ -202,3 +206,17 @@ def test_confirm_gate_and_access_log(tmp_path, monkeypatch):
     monkeypatch.setattr(exp007, "frozen_config", lambda: {"candidates": [{}, {}, {}]})
     with pytest.raises(SystemExit):
         exp007.confirm()
+
+
+def test_recorder_schedule_reads_every_page_and_only_nba():
+    class K:
+        def paginate(self, path, key, **kw):
+            assert path == "/milestones"
+            yield {"start_date": "2026-12-31T18:00:00Z", "details": {"league": "China CBA (W)", "main_game_event_ticker": "X"}}
+            yield {"start_date": "2026-12-31T18:00:00Z", "details": {"league": "NBA", "main_game_event_ticker": "KXNBAGAME-26DEC31SASCHA"}}
+    assert R.load_schedule(K(), 1798700000.0) == {"KXNBAGAME-26DEC31SASCHA": 1798740000.0}
+
+
+def test_slow_client_does_not_wait_forever():
+    from runmon.xmkt.ladders import PatientRest
+    assert PatientRest(per_second=0.5).limiter.capacity >= 1.0

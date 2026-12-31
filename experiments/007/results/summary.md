@@ -58,5 +58,5 @@ In play the odd quote had moved back by the next minute: the fill was on average
 The gaps are real but not reachable. Kalshi's own markets are kept in line to within fees, and the exceptions are under a
 cent and gone within a minute. Between venues, the gaps are mostly one venue catching up over a second or two, and the
 fee and the bid-ask spread cost more than the gap. One question stays open: how long the seconds-long gaps last and how
-much size is behind them. Only quotes recorded at the same moment can answer it. A recorder for that is written and
-tested on fixtures but not running (`runmon/xmkt/ladder_recorder.py`), and these numbers do not suggest it would find much.
+much size is behind them. Only quotes recorded at the same moment can answer it. A recorder for that is written,
+tested on fixtures and tried for one live cycle, but not running (`runmon/xmkt/ladder_recorder.py`), and these numbers do not suggest it would find much.

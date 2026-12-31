@@ -11,7 +11,7 @@ import os
 import time
 from statistics import NormalDist
 
-from runmon.adapters.kalshi_rest import KalshiRest
+from runmon.adapters.kalshi_rest import KalshiRest, RateLimiter
 
 N_STRIKES = 9
 MARGIN_SD = 12.5          # points; only used to turn a winner price into a central spread line for choosing strikes
@@ -45,6 +45,11 @@ class PatientRest(KalshiRest):
     bucket (600 tokens, about 200 a second, shared by everyone behind one address) refills within 3 s, so waiting a
     minute gains nothing. Costs seen on 2026-12-31: /markets and /historical/markets 100, candles 50, trades 50
     (historical 10), /events with nested markets too low to be reported."""
+
+    def __init__(self, per_second: float = 1.8, **kw):
+        super().__init__(per_second=per_second, **kw)
+        # the base class uses burst = rate: below 1 request a second its bucket never holds a whole token and waits forever
+        self.limiter = RateLimiter(per_second, burst=max(1.0, per_second))
 
     def get(self, path, retries: int = 25, **params):
         for i in range(retries):

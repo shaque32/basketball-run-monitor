@@ -5,9 +5,9 @@ best bid/ask and their sizes) plus one Polymarket gamma call per game in the win
 first tip-off and every 10 s while a watched game is in play. Every response is stored with wall-clock send and
 receipt times, so a gap can later be tested against quotes that really coexisted.
 
-Request budget with G games in the window: in play 0.3 Kalshi requests/s (cap 0.5) and G/10 Polymarket requests/s (cap 2;
+Request budget with G games in the window: in play 0.3 Kalshi requests/s on average, sent back to back (cap 2) and G/10 Polymarket requests/s (cap 2;
 if G > 20 the cycle is lengthened). The standing recorder on the same machine uses about 1.4 Kalshi requests/s per game,
-so this mode adds little. GET only, no key, no order path.
+so this mode adds little. A 429 is tried again after 1 and 2 s, then recorded as an error. GET only, no key, no order path.
 
   python -m runmon.xmkt.ladder_recorder --out data/live_xmkt --hours 8
 """
@@ -18,8 +18,7 @@ import json
 import os
 import time
 
-from runmon.adapters.kalshi_rest import KalshiRest
-
+from .ladders import PatientRest
 from .polymarket import GAMMA, PolymarketPublic, parse_event_ticker, slug_for
 
 SERIES = ("KXNBAGAME", "KXNBASPREAD", "KXNBATOTAL")
@@ -60,21 +59,24 @@ def cycle(kalshi, pm, games: dict[str, float], write, wall_ns=time.time_ns) -> i
     suffixes = {parse_event_ticker(e)["suffix"] for e in games}
     n = 0
 
-    def one(venue, key, call, slim):
+    def one(client, venue, key, call, slim):
         nonlocal n
         send = wall_ns()
         try:
             body, err = slim(call()), None
         except Exception as e:
             body, err = None, f"{type(e).__name__}: {e}"
-        write({"venue": venue, "key": key, "send_ns": send, "recv_ns": wall_ns(), "error": err, "data": body})
+        recv, tm = wall_ns(), getattr(client, "last_timing", None)
+        if err is None and tm:            # the request itself, without rate-limiter waits and retries
+            send, recv = tm["send_wall_ns"], tm["recv_wall_ns"]
+        write({"venue": venue, "key": key, "send_ns": send, "recv_ns": recv, "error": err, "data": body})
         n += 1
 
     for s in SERIES:
-        one("kalshi", s, lambda: kalshi.get("/events", retries=1, series_ticker=s, status="open",
+        one(kalshi, "kalshi", s, lambda: kalshi.get("/events", retries=3, series_ticker=s, status="open",
                                             with_nested_markets="true", limit=200), lambda r: slim_kalshi(r, suffixes))
     for e in sorted(games):
-        one("polymarket", e, lambda: pm.get(GAMMA, "/events", retries=1, slug=slug_for(e)), slim_pm)
+        one(pm, "polymarket", e, lambda: pm.get(GAMMA, "/events", retries=1, slug=slug_for(e)), slim_pm)
     return n
 
 
@@ -82,7 +84,8 @@ def load_schedule(kalshi, now: float) -> dict[str, float]:
     import datetime as dt
     lo = dt.datetime.fromtimestamp(now - 86400, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = {}
-    for m in kalshi.get("/milestones", type="basketball_game", minimum_start_date=lo, limit=100).get("milestones") or []:
+    # every page: the list covers all basketball leagues, so NBA games are not all on the first one
+    for m in kalshi.paginate("/milestones", "milestones", type="basketball_game", minimum_start_date=lo, limit=500):
         d = m.get("details") or {}
         if d.get("league") == "NBA" and d.get("main_game_event_ticker"):
             out[d["main_game_event_ticker"]] = dt.datetime.fromisoformat(m["start_date"].replace("Z", "+00:00")).timestamp()
@@ -90,7 +93,7 @@ def load_schedule(kalshi, now: float) -> dict[str, float]:
 
 
 def run(out: str, hours: float, kalshi=None, pm=None, clock=time.time, sleep=time.sleep) -> int:
-    kalshi, pm = kalshi or KalshiRest(per_second=0.5), pm or PolymarketPublic(per_second=PM_MAX_RPS)
+    kalshi, pm = kalshi or PatientRest(per_second=2.0), pm or PolymarketPublic(per_second=PM_MAX_RPS)
     os.makedirs(out, exist_ok=True)
     end, sched, sched_at, cycles = clock() + hours * 3600, {}, -1e18, 0
     while clock() < end:
