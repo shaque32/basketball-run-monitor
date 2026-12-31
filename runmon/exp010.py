@@ -2,7 +2,7 @@
 
   python -m runmon.exp010 fetch-fav explore      lists and candles of families A and B (confirm: only after a committed freeze)
   python -m runmon.exp010 fetch-mention          markets and candles of mention events, in hash order; stops on time only
-  python -m runmon.exp010 explore                every look: results/explore.json and exploration_log.md
+  python -m runmon.exp010 explore [fav]          every look: results/explore.json and exploration_log.md
   python -m runmon.exp010 freeze                 writes results/freeze.json if a primary met the rule, else says so
   python -m runmon.exp010 confirm                one logged run; refuses without a committed freeze
 """
@@ -250,7 +250,7 @@ def quote(cs: dict, t: int, side: str, step: int, max_spread: float, latest: flo
         c = cs.get(t + 2 * step)
         late = None if c is None or c[BL] is None or c[AH] is None or c[BC] is None or c[AC] is None else max(close(b), worst(c))
     cap = lambda p: None if p is None else round(min(max(p, 0.0), 1.0), 4)
-    return {"now": cap(close(a)), "price": cap(max(close(a), worst(b))), "later": cap(late), "vol": b[VOL],
+    return {"now": cap(close(a)), "price": cap(max(close(a), worst(b))), "later": cap(late), "next": cap(close(b)), "vol": b[VOL],
             "mid": round((a[AC] + a[BC]) / 2, 4)}, None
 
 
@@ -494,7 +494,8 @@ def span(block) -> int:
     return (block[1] - block[0]).days + 1
 
 
-def explore(cfg: dict) -> dict:
+def explore(cfg: dict, mentions: bool = True) -> dict:
+    """mentions=False while their download still runs, so nobody sees them early; the full run repeats the same seeded H-FAV looks."""
     L, n = Looks(cfg["max_looks"]), cfg["draws"]
     R, cov = fav_rows("explore", cfg)
     out = {"coverage": cov, "looks": L.out, "primaries": {}}
@@ -515,6 +516,20 @@ def explore(cfg: dict) -> dict:
     why = freezable(s, edge)
     out["primaries"]["H-FAV"] = dict(chosen=pick, summary=s, families=fam, smallest_edge_confirm=edge, blocked_by=why,
                                      verdict="freeze" if why == [] else verdict_unfrozen(s), max_hi99=max(c[1].get("hi99", -9) for c in cells))
+    gen = {}
+    for o in cfg["a_offsets_s"]:
+        for b in cfg["fav_bands"]:
+            X = in_band(R[o] + R["B"], b)
+            gen[f"{o} s, {100 * b[0]:.0f}-{100 * b[1]:.0f}c"] = {
+                "decision quote": summary([dict(t, value=t["ideal"]) for t in X], n, True),
+                "next close": summary([dict(t, value=net(t["win"], t["next"])) for t in X], n, True)}
+    L.add("H-FAV at two generous prices (added after looks 1-12, not a candidate): the decision quote with no delay / the quote one candle later "
+          "without the worst-quote rule", gen, "; ".join(f"{k}: " + " / ".join(f"{v['mean']:+.2f} [{v['lo']:+.2f}, {v['hi']:+.2f}] 99% upper "
+          f"{v['hi99']:+.2f}" for v in g.values()) for k, g in gen.items()))
+    if not mentions:
+        save(f"{RES}/explore.json", out)
+        L.write()
+        return out
     every, mcov = mention_rows(cfg)
     out["mention_coverage"] = mcov
     M = [t for t in every if not t["stopped"]]
@@ -593,8 +608,8 @@ def main(argv=None) -> None:
         fetch_fav(a[1], log=say)
     elif a[:1] == ["fetch-mention"]:
         fetch_mention(float(a[1]) if len(a) > 1 else 2.0, log=say)
-    elif a == ["explore"]:
-        r = explore(config())
+    elif a in (["explore"], ["explore", "fav"]):
+        r = explore(config(), len(a) == 1)
         print(json.dumps({k: {x: y for x, y in v.items() if x not in ("summary", "families")} for k, v in r["primaries"].items()}, indent=1))
     elif a == ["freeze"]:
         print(freeze() or "nothing met the rule; confirm stays closed")
