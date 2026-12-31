@@ -1,0 +1,1563 @@
+{
+ "0.2": {
+  "all": {
+   "fired": 11854,
+   "games_total": 19122,
+   "lost": 1,
+   "median_s_left": 180.0,
+   "ot_fires": 135,
+   "rate": 8.435970980259827e-05,
+   "upper95": 0.0004001278432394263
+  },
+  "fit": {
+   "fired": 6963,
+   "games_total": 11208,
+   "lost": 1,
+   "median_s_left": 180.0,
+   "ot_fires": 83,
+   "rate": 0.0001436162573603332,
+   "upper95": 0.0006811129354044243
+  },
+  "fit_and_holdout": {
+   "fired": 8577,
+   "games_total": 13665,
+   "lost": 1,
+   "median_s_left": 188.0,
+   "ot_fires": 97,
+   "rate": 0.00011659088259298122,
+   "upper95": 0.0005529706534541153
+  },
+  "holdout": {
+   "fired": 1614,
+   "games_total": 2457,
+   "lost": 0,
+   "median_s_left": 205.0,
+   "ot_fires": 14,
+   "rate": 0.0,
+   "upper95": 0.0018543703938597692
+  },
+  "losses": [
+   {
+    "game_id": 401161338,
+    "lead": 17,
+    "period": 4,
+    "s": 169.0,
+    "season": 2020
+   }
+  ],
+  "older": {
+   "fired": 3277,
+   "games_total": 5457,
+   "lost": 0,
+   "median_s_left": 167.0,
+   "ot_fires": 38,
+   "rate": 0.0,
+   "upper95": 0.000913751415232812
+  }
+ },
+ "0.5": {
+  "all": {
+   "fired": 14229,
+   "games_total": 19122,
+   "lost": 41,
+   "median_s_left": 233.0,
+   "ot_fires": 329,
+   "rate": 0.002881439314076885,
+   "upper95": 0.0037370588290981574
+  },
+  "fit": {
+   "fired": 8362,
+   "games_total": 11208,
+   "lost": 30,
+   "median_s_left": 237.0,
+   "ot_fires": 193,
+   "rate": 0.0035876584549150922,
+   "upper95": 0.00486300958209839
+  },
+  "fit_and_holdout": {
+   "fired": 10231,
+   "games_total": 13665,
+   "lost": 36,
+   "median_s_left": 253.0,
+   "ot_fires": 224,
+   "rate": 0.0035187176229107614,
+   "upper95": 0.00464411179830326
+  },
+  "holdout": {
+   "fired": 1869,
+   "games_total": 2457,
+   "lost": 6,
+   "median_s_left": 320.0,
+   "ot_fires": 31,
+   "rate": 0.0032102728731942215,
+   "upper95": 0.0063263201795226865
+  },
+  "losses": [
+   {
+    "game_id": 320313025,
+    "lead": 11,
+    "period": 4,
+    "s": 149.0,
+    "season": 2012
+   },
+   {
+    "game_id": 400277965,
+    "lead": 18,
+    "period": 4,
+    "s": 427.0,
+    "season": 2013
+   },
+   {
+    "game_id": 400278874,
+    "lead": 20,
+    "period": 4,
+    "s": 543.0,
+    "season": 2013
+   },
+   {
+    "game_id": 400489346,
+    "lead": 10,
+    "period": 4,
+    "s": 82.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400489450,
+    "lead": 17,
+    "period": 4,
+    "s": 288.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400578410,
+    "lead": 18,
+    "period": 4,
+    "s": 470.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400578637,
+    "lead": 18,
+    "period": 4,
+    "s": 459.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400579054,
+    "lead": 11,
+    "period": 4,
+    "s": 139.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400899449,
+    "lead": 19,
+    "period": 4,
+    "s": 570.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899483,
+    "lead": 9,
+    "period": 4,
+    "s": 90.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899845,
+    "lead": 13,
+    "period": 4,
+    "s": 179.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899971,
+    "lead": 18,
+    "period": 4,
+    "s": 467.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900484,
+    "lead": 18,
+    "period": 4,
+    "s": 478.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900495,
+    "lead": 13,
+    "period": 4,
+    "s": 210.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900575,
+    "lead": 20,
+    "period": 4,
+    "s": 562.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400975438,
+    "lead": 18,
+    "period": 4,
+    "s": 453.0,
+    "season": 2018
+   },
+   {
+    "game_id": 400975898,
+    "lead": 18,
+    "period": 4,
+    "s": 454.0,
+    "season": 2018
+   },
+   {
+    "game_id": 401071039,
+    "lead": 19,
+    "period": 4,
+    "s": 515.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071335,
+    "lead": 11,
+    "period": 4,
+    "s": 149.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071736,
+    "lead": 20,
+    "period": 4,
+    "s": 555.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071760,
+    "lead": 18,
+    "period": 4,
+    "s": 479.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401161338,
+    "lead": 20,
+    "period": 4,
+    "s": 513.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401307399,
+    "lead": 17,
+    "period": 4,
+    "s": 356.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401360535,
+    "lead": 7,
+    "period": 4,
+    "s": 25.200000762939453,
+    "season": 2022
+   },
+   {
+    "game_id": 401361039,
+    "lead": 9,
+    "period": 4,
+    "s": 62.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401468241,
+    "lead": 16,
+    "period": 4,
+    "s": 254.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468654,
+    "lead": 14,
+    "period": 4,
+    "s": 203.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468667,
+    "lead": 9,
+    "period": 4,
+    "s": 70.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468674,
+    "lead": 11,
+    "period": 4,
+    "s": 150.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401469207,
+    "lead": 9,
+    "period": 4,
+    "s": 83.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401584710,
+    "lead": 17,
+    "period": 4,
+    "s": 298.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585106,
+    "lead": 18,
+    "period": 4,
+    "s": 444.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585195,
+    "lead": 19,
+    "period": 4,
+    "s": 569.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585514,
+    "lead": 20,
+    "period": 4,
+    "s": 567.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585673,
+    "lead": 19,
+    "period": 4,
+    "s": 505.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401704979,
+    "lead": 18,
+    "period": 4,
+    "s": 475.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401704988,
+    "lead": 15,
+    "period": 4,
+    "s": 259.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705392,
+    "lead": 22,
+    "period": 4,
+    "s": 585.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705755,
+    "lead": 21,
+    "period": 4,
+    "s": 490.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401810094,
+    "lead": 22,
+    "period": 4,
+    "s": 593.0,
+    "season": 2026
+   },
+   {
+    "game_id": 401810913,
+    "lead": 13,
+    "period": 5,
+    "s": 181.0,
+    "season": 2026
+   }
+  ],
+  "older": {
+   "fired": 3998,
+   "games_total": 5457,
+   "lost": 5,
+   "median_s_left": 204.0,
+   "ot_fires": 105,
+   "rate": 0.0012506253126563281,
+   "upper95": 0.0026277608259852024
+  }
+ },
+ "1.0": {
+  "all": {
+   "fired": 16180,
+   "games_total": 19122,
+   "lost": 160,
+   "median_s_left": 309.0,
+   "ot_fires": 496,
+   "rate": 0.009888751545117428,
+   "upper95": 0.011266814766294668
+  },
+  "fit": {
+   "fired": 9512,
+   "games_total": 11208,
+   "lost": 106,
+   "median_s_left": 315.0,
+   "ot_fires": 281,
+   "rate": 0.011143818334735071,
+   "upper95": 0.013082629189378572
+  },
+  "fit_and_holdout": {
+   "fired": 11615,
+   "games_total": 13665,
+   "lost": 129,
+   "median_s_left": 326.0,
+   "ot_fires": 326,
+   "rate": 0.011106328024106759,
+   "upper95": 0.012843263950930089
+  },
+  "holdout": {
+   "fired": 2103,
+   "games_total": 2457,
+   "lost": 23,
+   "median_s_left": 426.0,
+   "ot_fires": 45,
+   "rate": 0.010936757013789824,
+   "upper95": 0.01545936583212651
+  },
+  "losses": [
+   {
+    "game_id": 291028016,
+    "lead": 16,
+    "period": 4,
+    "s": 410.0,
+    "season": 2010
+   },
+   {
+    "game_id": 291103006,
+    "lead": 16,
+    "period": 4,
+    "s": 497.0,
+    "season": 2010
+   },
+   {
+    "game_id": 291221004,
+    "lead": 19,
+    "period": 4,
+    "s": 683.0,
+    "season": 2010
+   },
+   {
+    "game_id": 300209018,
+    "lead": 15,
+    "period": 4,
+    "s": 455.0,
+    "season": 2010
+   },
+   {
+    "game_id": 300319023,
+    "lead": 9,
+    "period": 4,
+    "s": 148.0,
+    "season": 2010
+   },
+   {
+    "game_id": 300331029,
+    "lead": 13,
+    "period": 4,
+    "s": 264.0,
+    "season": 2010
+   },
+   {
+    "game_id": 300409017,
+    "lead": 7,
+    "period": 5,
+    "s": 59.900001525878906,
+    "season": 2010
+   },
+   {
+    "game_id": 301109014,
+    "lead": 7,
+    "period": 4,
+    "s": 37.29999923706055,
+    "season": 2011
+   },
+   {
+    "game_id": 301123027,
+    "lead": 15,
+    "period": 4,
+    "s": 474.0,
+    "season": 2011
+   },
+   {
+    "game_id": 310128009,
+    "lead": 8,
+    "period": 4,
+    "s": 88.0,
+    "season": 2011
+   },
+   {
+    "game_id": 310210007,
+    "lead": 9,
+    "period": 4,
+    "s": 143.0,
+    "season": 2011
+   },
+   {
+    "game_id": 310309003,
+    "lead": 7,
+    "period": 4,
+    "s": 58.900001525878906,
+    "season": 2011
+   },
+   {
+    "game_id": 310413025,
+    "lead": 9,
+    "period": 4,
+    "s": 119.0,
+    "season": 2011
+   },
+   {
+    "game_id": 311225013,
+    "lead": 11,
+    "period": 4,
+    "s": 224.0,
+    "season": 2012
+   },
+   {
+    "game_id": 320123009,
+    "lead": 18,
+    "period": 4,
+    "s": 681.0,
+    "season": 2012
+   },
+   {
+    "game_id": 320222016,
+    "lead": 15,
+    "period": 4,
+    "s": 478.0,
+    "season": 2012
+   },
+   {
+    "game_id": 320313025,
+    "lead": 9,
+    "period": 4,
+    "s": 150.0,
+    "season": 2012
+   },
+   {
+    "game_id": 400277965,
+    "lead": 17,
+    "period": 4,
+    "s": 501.0,
+    "season": 2013
+   },
+   {
+    "game_id": 400278199,
+    "lead": 8,
+    "period": 5,
+    "s": 87.0,
+    "season": 2013
+   },
+   {
+    "game_id": 400278626,
+    "lead": 18,
+    "period": 4,
+    "s": 686.0,
+    "season": 2013
+   },
+   {
+    "game_id": 400278805,
+    "lead": 12,
+    "period": 4,
+    "s": 247.0,
+    "season": 2013
+   },
+   {
+    "game_id": 400278874,
+    "lead": 20,
+    "period": 4,
+    "s": 702.0,
+    "season": 2013
+   },
+   {
+    "game_id": 400488968,
+    "lead": 10,
+    "period": 4,
+    "s": 180.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400489050,
+    "lead": 10,
+    "period": 4,
+    "s": 130.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400489056,
+    "lead": 12,
+    "period": 4,
+    "s": 268.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400489346,
+    "lead": 9,
+    "period": 4,
+    "s": 94.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400489356,
+    "lead": 15,
+    "period": 4,
+    "s": 408.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400489450,
+    "lead": 14,
+    "period": 4,
+    "s": 324.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400489897,
+    "lead": 7,
+    "period": 6,
+    "s": 49.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400489937,
+    "lead": 16,
+    "period": 4,
+    "s": 467.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400490026,
+    "lead": 14,
+    "period": 4,
+    "s": 275.0,
+    "season": 2014
+   },
+   {
+    "game_id": 400578296,
+    "lead": 13,
+    "period": 4,
+    "s": 285.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400578410,
+    "lead": 18,
+    "period": 4,
+    "s": 679.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400578417,
+    "lead": 18,
+    "period": 4,
+    "s": 675.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400578464,
+    "lead": 18,
+    "period": 4,
+    "s": 647.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400578637,
+    "lead": 16,
+    "period": 4,
+    "s": 510.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400578716,
+    "lead": 11,
+    "period": 4,
+    "s": 237.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400579012,
+    "lead": 9,
+    "period": 4,
+    "s": 106.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400579054,
+    "lead": 11,
+    "period": 4,
+    "s": 233.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400579134,
+    "lead": 7,
+    "period": 4,
+    "s": 47.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400579200,
+    "lead": 10,
+    "period": 4,
+    "s": 173.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400579256,
+    "lead": 7,
+    "period": 4,
+    "s": 56.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400579431,
+    "lead": 15,
+    "period": 4,
+    "s": 421.0,
+    "season": 2015
+   },
+   {
+    "game_id": 400828753,
+    "lead": 9,
+    "period": 4,
+    "s": 110.0,
+    "season": 2016
+   },
+   {
+    "game_id": 400828794,
+    "lead": 16,
+    "period": 4,
+    "s": 487.0,
+    "season": 2016
+   },
+   {
+    "game_id": 400829115,
+    "lead": 10,
+    "period": 4,
+    "s": 155.0,
+    "season": 2016
+   },
+   {
+    "game_id": 400899449,
+    "lead": 18,
+    "period": 4,
+    "s": 570.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899483,
+    "lead": 9,
+    "period": 4,
+    "s": 125.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899685,
+    "lead": 11,
+    "period": 4,
+    "s": 234.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899734,
+    "lead": 7,
+    "period": 4,
+    "s": 51.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899845,
+    "lead": 13,
+    "period": 4,
+    "s": 235.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899867,
+    "lead": 13,
+    "period": 4,
+    "s": 279.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400899971,
+    "lead": 16,
+    "period": 4,
+    "s": 495.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900001,
+    "lead": 10,
+    "period": 4,
+    "s": 149.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900446,
+    "lead": 15,
+    "period": 4,
+    "s": 399.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900484,
+    "lead": 18,
+    "period": 4,
+    "s": 597.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900495,
+    "lead": 14,
+    "period": 4,
+    "s": 300.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900575,
+    "lead": 24,
+    "period": 4,
+    "s": 704.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400900576,
+    "lead": 14,
+    "period": 4,
+    "s": 324.0,
+    "season": 2017
+   },
+   {
+    "game_id": 400975030,
+    "lead": 17,
+    "period": 4,
+    "s": 533.0,
+    "season": 2018
+   },
+   {
+    "game_id": 400975186,
+    "lead": 11,
+    "period": 4,
+    "s": 239.0,
+    "season": 2018
+   },
+   {
+    "game_id": 400975297,
+    "lead": 12,
+    "period": 4,
+    "s": 267.0,
+    "season": 2018
+   },
+   {
+    "game_id": 400975438,
+    "lead": 15,
+    "period": 4,
+    "s": 478.0,
+    "season": 2018
+   },
+   {
+    "game_id": 400975635,
+    "lead": 15,
+    "period": 4,
+    "s": 446.0,
+    "season": 2018
+   },
+   {
+    "game_id": 400975805,
+    "lead": 6,
+    "period": 4,
+    "s": 24.700000762939453,
+    "season": 2018
+   },
+   {
+    "game_id": 400975898,
+    "lead": 17,
+    "period": 4,
+    "s": 494.0,
+    "season": 2018
+   },
+   {
+    "game_id": 400975922,
+    "lead": 17,
+    "period": 4,
+    "s": 455.0,
+    "season": 2018
+   },
+   {
+    "game_id": 401070845,
+    "lead": 15,
+    "period": 4,
+    "s": 469.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071004,
+    "lead": 7,
+    "period": 4,
+    "s": 51.900001525878906,
+    "season": 2019
+   },
+   {
+    "game_id": 401071039,
+    "lead": 18,
+    "period": 4,
+    "s": 689.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071190,
+    "lead": 15,
+    "period": 4,
+    "s": 404.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071335,
+    "lead": 14,
+    "period": 4,
+    "s": 324.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071420,
+    "lead": 19,
+    "period": 4,
+    "s": 689.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071616,
+    "lead": 17,
+    "period": 4,
+    "s": 579.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071715,
+    "lead": 11,
+    "period": 4,
+    "s": 225.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071736,
+    "lead": 25,
+    "period": 4,
+    "s": 720.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071760,
+    "lead": 16,
+    "period": 4,
+    "s": 509.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401071901,
+    "lead": 11,
+    "period": 4,
+    "s": 228.0,
+    "season": 2019
+   },
+   {
+    "game_id": 401160765,
+    "lead": 19,
+    "period": 4,
+    "s": 688.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401160868,
+    "lead": 8,
+    "period": 4,
+    "s": 62.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401160945,
+    "lead": 16,
+    "period": 4,
+    "s": 440.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401160970,
+    "lead": 9,
+    "period": 4,
+    "s": 110.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401161051,
+    "lead": 17,
+    "period": 4,
+    "s": 514.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401161081,
+    "lead": 23,
+    "period": 4,
+    "s": 711.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401161287,
+    "lead": 15,
+    "period": 4,
+    "s": 438.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401161338,
+    "lead": 22,
+    "period": 4,
+    "s": 707.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401161400,
+    "lead": 11,
+    "period": 4,
+    "s": 230.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401161510,
+    "lead": 12,
+    "period": 4,
+    "s": 270.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401161552,
+    "lead": 18,
+    "period": 4,
+    "s": 690.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401224713,
+    "lead": 7,
+    "period": 4,
+    "s": 45.20000076293945,
+    "season": 2020
+   },
+   {
+    "game_id": 401224781,
+    "lead": 18,
+    "period": 4,
+    "s": 690.0,
+    "season": 2020
+   },
+   {
+    "game_id": 401267183,
+    "lead": 9,
+    "period": 5,
+    "s": 135.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401267260,
+    "lead": 9,
+    "period": 4,
+    "s": 142.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401267344,
+    "lead": 15,
+    "period": 4,
+    "s": 340.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401267379,
+    "lead": 17,
+    "period": 4,
+    "s": 591.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401267381,
+    "lead": 10,
+    "period": 4,
+    "s": 174.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401267467,
+    "lead": 16,
+    "period": 4,
+    "s": 496.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401267474,
+    "lead": 10,
+    "period": 4,
+    "s": 175.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401267688,
+    "lead": 9,
+    "period": 4,
+    "s": 139.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401267704,
+    "lead": 15,
+    "period": 4,
+    "s": 368.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401307353,
+    "lead": 15,
+    "period": 4,
+    "s": 373.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401307399,
+    "lead": 16,
+    "period": 4,
+    "s": 442.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401307477,
+    "lead": 16,
+    "period": 4,
+    "s": 503.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401307672,
+    "lead": 12,
+    "period": 4,
+    "s": 232.0,
+    "season": 2021
+   },
+   {
+    "game_id": 401359973,
+    "lead": 16,
+    "period": 4,
+    "s": 450.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401360365,
+    "lead": 14,
+    "period": 4,
+    "s": 260.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401360535,
+    "lead": 8,
+    "period": 4,
+    "s": 36.79999923706055,
+    "season": 2022
+   },
+   {
+    "game_id": 401360696,
+    "lead": 18,
+    "period": 4,
+    "s": 679.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401360736,
+    "lead": 19,
+    "period": 4,
+    "s": 599.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401360786,
+    "lead": 11,
+    "period": 4,
+    "s": 202.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401360927,
+    "lead": 8,
+    "period": 4,
+    "s": 89.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401360984,
+    "lead": 16,
+    "period": 4,
+    "s": 474.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401361004,
+    "lead": 18,
+    "period": 4,
+    "s": 605.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401361039,
+    "lead": 17,
+    "period": 4,
+    "s": 596.0,
+    "season": 2022
+   },
+   {
+    "game_id": 401468241,
+    "lead": 15,
+    "period": 4,
+    "s": 341.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468313,
+    "lead": 13,
+    "period": 4,
+    "s": 300.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468463,
+    "lead": 17,
+    "period": 4,
+    "s": 599.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468568,
+    "lead": 12,
+    "period": 4,
+    "s": 268.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468654,
+    "lead": 11,
+    "period": 4,
+    "s": 233.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468667,
+    "lead": 9,
+    "period": 4,
+    "s": 105.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401468674,
+    "lead": 11,
+    "period": 4,
+    "s": 199.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401469057,
+    "lead": 13,
+    "period": 4,
+    "s": 285.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401469207,
+    "lead": 11,
+    "period": 4,
+    "s": 203.0,
+    "season": 2023
+   },
+   {
+    "game_id": 401584133,
+    "lead": 18,
+    "period": 4,
+    "s": 673.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401584709,
+    "lead": 10,
+    "period": 4,
+    "s": 157.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401584710,
+    "lead": 15,
+    "period": 4,
+    "s": 333.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401584817,
+    "lead": 16,
+    "period": 4,
+    "s": 445.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401584845,
+    "lead": 9,
+    "period": 4,
+    "s": 140.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585106,
+    "lead": 16,
+    "period": 4,
+    "s": 453.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585195,
+    "lead": 17,
+    "period": 4,
+    "s": 592.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585228,
+    "lead": 18,
+    "period": 4,
+    "s": 654.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585476,
+    "lead": 21,
+    "period": 4,
+    "s": 705.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585496,
+    "lead": 18,
+    "period": 4,
+    "s": 569.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585514,
+    "lead": 18,
+    "period": 4,
+    "s": 663.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585673,
+    "lead": 18,
+    "period": 4,
+    "s": 594.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585756,
+    "lead": 15,
+    "period": 4,
+    "s": 469.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401585808,
+    "lead": 17,
+    "period": 4,
+    "s": 590.0,
+    "season": 2024
+   },
+   {
+    "game_id": 401704673,
+    "lead": 10,
+    "period": 4,
+    "s": 137.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401704943,
+    "lead": 22,
+    "period": 4,
+    "s": 720.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401704979,
+    "lead": 16,
+    "period": 4,
+    "s": 504.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401704984,
+    "lead": 15,
+    "period": 4,
+    "s": 480.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401704988,
+    "lead": 15,
+    "period": 4,
+    "s": 457.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705002,
+    "lead": 17,
+    "period": 4,
+    "s": 483.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705067,
+    "lead": 16,
+    "period": 4,
+    "s": 487.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705291,
+    "lead": 10,
+    "period": 4,
+    "s": 180.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705392,
+    "lead": 22,
+    "period": 4,
+    "s": 720.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705551,
+    "lead": 8,
+    "period": 4,
+    "s": 64.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705564,
+    "lead": 7,
+    "period": 4,
+    "s": 59.20000076293945,
+    "season": 2025
+   },
+   {
+    "game_id": 401705629,
+    "lead": 18,
+    "period": 4,
+    "s": 618.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705718,
+    "lead": 20,
+    "period": 4,
+    "s": 720.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401705755,
+    "lead": 20,
+    "period": 4,
+    "s": 695.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401736809,
+    "lead": 17,
+    "period": 4,
+    "s": 509.0,
+    "season": 2025
+   },
+   {
+    "game_id": 401809238,
+    "lead": 16,
+    "period": 4,
+    "s": 491.0,
+    "season": 2026
+   },
+   {
+    "game_id": 401809795,
+    "lead": 8,
+    "period": 4,
+    "s": 69.0,
+    "season": 2026
+   },
+   {
+    "game_id": 401809978,
+    "lead": 13,
+    "period": 4,
+    "s": 299.0,
+    "season": 2026
+   },
+   {
+    "game_id": 401810054,
+    "lead": 7,
+    "period": 4,
+    "s": 60.0,
+    "season": 2026
+   },
+   {
+    "game_id": 401810094,
+    "lead": 20,
+    "period": 4,
+    "s": 705.0,
+    "season": 2026
+   },
+   {
+    "game_id": 401810391,
+    "lead": 13,
+    "period": 4,
+    "s": 261.0,
+    "season": 2026
+   },
+   {
+    "game_id": 401810503,
+    "lead": 15,
+    "period": 4,
+    "s": 461.0,
+    "season": 2026
+   },
+   {
+    "game_id": 401810671,
+    "lead": 18,
+    "period": 4,
+    "s": 653.0,
+    "season": 2026
+   }
+  ],
+  "older": {
+   "fired": 4565,
+   "games_total": 5457,
+   "lost": 31,
+   "median_s_left": 268.0,
+   "ot_fires": 170,
+   "rate": 0.006790799561883899,
+   "upper95": 0.009153981958236145
+  }
+ }
+}

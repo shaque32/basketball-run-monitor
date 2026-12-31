@@ -77,3 +77,25 @@ One logged run. "Holds on unseen data (print scenario)" needs: conservative mean
 game at 200 contracts (LOCK) or +$0.10 at 25 contracts (GAP); lower bound above 0 at the candidate's alpha; stressed
 mean above 0; at least 8 game days and 40 games. "Fails" when the upper bound is below the hurdle or the mean is at or
 below zero with the sample met. Otherwise "inconclusive, keep accruing", with the accrual needed. Never "profitable".
+
+## Stage 1 results (ESPN only; no Kalshi price had been read)
+
+19,122 of 20,316 games used (points reconcile; the 2016 and 2013 files miss plays and lose the most games). One data
+fix after the first fit: ESPN files All-Star games under the regular season, so teams with fewer than 20 games in a
+season are dropped (9 games; one was a "comeback" from an All-Star target-score finish). Fit and holdout check were
+rerun once for that reason; the first holdout table is kept in `results/calibration_holdout_first.json`. Nothing else
+was changed. Files: `model.json`, `lock_table.json`, `results/fit_manifest.json` (hashes).
+
+| Holdout band | States | Games | Games the leader lost | Predicted | Observed | Difference (95% interval) | Within 0.5c |
+|---|---|---|---|---|---|---|---|
+| 90-95 | 24,044 | 2,327 | 205 | 92.58% | 93.82% | +1.24c [-0.02, +2.34] | no |
+| 95-97 | 11,555 | 2,108 | 83 | 96.05% | 96.40% | +0.35c [-0.89, +1.38] | yes |
+| 97-98.5 | 11,414 | 1,993 | 42 | 97.80% | 98.26% | +0.45c [-0.42, +1.18] | yes |
+| 98.5-99.5 | 13,067 | 2,050 | 25 | 99.05% | 98.91% | -0.14c [-0.91, +0.40] | yes |
+| 99.5+ | 56,109 | 2,028 | 9 | 99.92% | 99.91% | -0.01c [-0.14, +0.06] | yes |
+
+The full check fails in the 90-95 band: the model was too cautious about the leader there. The other four bands
+pass on the point estimate, but only the 99.5+ interval is narrow enough to prove an error under 0.5c.
+
+The 0.2% table has no usable lead above 270 seconds: fewer than about 1,500 games per time point have such leads, so
+even a perfect record cannot prove 0.2%. A value of 46 in the table means "never".
