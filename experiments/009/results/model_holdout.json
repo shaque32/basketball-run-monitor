@@ -1,0 +1,69 @@
+{
+ "checkpoints": {
+  "6:00 left": {
+   "bias": -0.3730270988531791,
+   "bias_se": 0.16923138019821513,
+   "games": 2457,
+   "sd": 8.388483887306394,
+   "sd_current_pace": 8.785545766109788,
+   "sd_fit": 8.636568077759275,
+   "sd_no_reaction": 8.520424806440174,
+   "sd_prior_only": 18.785993069629647,
+   "sd_surprise": 16.52915499493469,
+   "slope_of_actual_on_predicted_change": 1.0007030045207468,
+   "slope_se": 0.010077451741651356,
+   "surprise_kept": 1.0210203646150808
+  },
+  "end Q1": {
+   "bias": -0.7209551285152727,
+   "bias_se": 0.3331684426678184,
+   "games": 2457,
+   "sd": 16.514538319102094,
+   "sd_current_pace": 29.109471246803547,
+   "sd_fit": 16.214575714079373,
+   "sd_no_reaction": 16.52800081707743,
+   "sd_prior_only": 18.785993069629647,
+   "sd_surprise": 8.230430440277368,
+   "slope_of_actual_on_predicted_change": 0.9472502280570507,
+   "slope_se": 0.0352048484783955,
+   "surprise_kept": 1.146468013630402
+  },
+  "end Q3": {
+   "bias": -0.27030187328916117,
+   "bias_se": 0.20909280686198356,
+   "games": 2457,
+   "sd": 10.364340462501978,
+   "sd_current_pace": 11.28441862451644,
+   "sd_fit": 10.485871834218257,
+   "sd_no_reaction": 10.384530268081932,
+   "sd_prior_only": 18.785993069629647,
+   "sd_surprise": 15.084890732918364,
+   "slope_of_actual_on_predicted_change": 1.0055024921061801,
+   "slope_se": 0.013421700681897885,
+   "surprise_kept": 1.0351989364359222
+  },
+  "half-time": {
+   "bias": 0.25081819246116904,
+   "bias_se": 0.2827688843864779,
+   "games": 2457,
+   "sd": 14.016326214023232,
+   "sd_current_pace": 18.303719841895255,
+   "sd_fit": 13.693251960527236,
+   "sd_no_reaction": 14.019936059967804,
+   "sd_prior_only": 18.785993069629647,
+   "sd_surprise": 12.142308483367723,
+   "slope_of_actual_on_predicted_change": 0.9755725187356988,
+   "slope_se": 0.022052088206242555,
+   "surprise_kept": 1.0551311154315033
+  }
+ },
+ "fit_games": 11205,
+ "games": 2457,
+ "model_sha256": "8c4820eadb37609dcc27896abde3a2a4cc8009b3d3964e4bd4f7f7f27fb4b3f0",
+ "prior": {
+  "k_league": 30,
+  "k_team": 10,
+  "rmse": 18.912262007190375,
+  "slope": 0.9335176512561648
+ }
+}

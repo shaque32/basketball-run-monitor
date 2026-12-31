@@ -90,3 +90,36 @@ frozen candidate on check or confirm. Never "profitable".
 `runmon/xmkt/ladders.py` with every total strike listed before the tip instead of 9 (about 25 to 30 a game), one-minute candles from 1 h before the
 start to the close, for games dated 2026-12-19 to 2026-12-30 (check), then 2026-12-31 onward (confirm, only after the freeze commit). One market list and one
 candle request a game: about 90 games is under 5 minutes at 1.8 requests a second.
+
+## Results of stages 0 and 1, and amendments (committed before any final total or any price change was linked to the model)
+
+**Model.** 11,205 fit games, 2,457 holdout games (`results/model_holdout.json`, `model.json`). Fast starts mostly stay on the board: of each surprise point, the
+model keeps 1.15 at the end of Q1, 1.06 at half-time, 1.04 at the end of Q3 and 1.02 with 6:00 left. The holdout error (SD) is 16.5, 14.0, 10.4 and 8.4 points.
+Bias is -0.7, +0.3, -0.3 and -0.4 points. Simply adding the surprise to the prior is almost as good (16.5, 14.0, 10.4, 8.5), so there is little for a model to know
+that a scoreboard does not show.
+
+**Gate: every checkpoint fails the 25% limit** (`results/power_gate.json`; 238 games with a pre-tip implied total, of 241 usable).
+
+| Checkpoint | Outside the strikes | Mean surprise when outside / inside | Cents per point | Half spread plus fee | Error SD | Smallest edge seen: explore / check / to 15 February |
+|---|---|---|---|---|---|---|
+| End of Q1 | 38% | 11.2 / 3.8 points | 2.7 | 2.2c | 16.2 | 11.9c / 19.9c / 10.1c |
+| Half-time | 48% | 13.5 / 4.9 | 3.2 | 2.1c | 13.7 | 13.1c / 21.8c / 11.1c |
+| End of Q3 | 59% | 16.1 / 4.4 | 4.4 | 1.9c | 10.5 | 14.8c / 24.5c / 12.5c |
+| 6:00 left | 63% | 16.7 / 4.9 | 6.1 | 2.6c | 8.6 | 16.2c / 26.9c / 13.7c |
+
+Even with every strike downloaded, the roughly 331 games from 31 December to 15 February would show only edges of 8.0c or more a bet at 0.02. A believable edge is 1c
+to 3c after a cost of about 2c. **Outcome tests are hopeless this season.** The convergence test can see an average move of about 0.9c over 10 minutes and
+1.8c over 20.
+
+**Amendments.**
+
+1. No checkpoint is retained, so (a) as planned cannot run and **cannot support a freeze**. It is run as a description only, on all games, with an extended implied total: when
+   the crossing lies outside the strikes, it is placed beyond the nearest quoted strike using a normal curve with the model's error SD (only if that strike's mid is
+   between 5c and 95c).
+2. (b) is the deciding test. 48% of panel minutes are censored too, so one sensitivity look repeats it with the extended implied total, which brings the fast and slow starts back in.
+3. The closing rule, made exact: "closed (bounded below cost)" needs the 97.5% upper bound of the mean move toward the model to be below the mean cost of buying in all six
+   cells (gap of at least 2, 3, 4 points; 10 and 20 minutes).
+4. A quote that is briefly off makes its own gap and then corrects, which looks like convergence. That inflates (b) in favour of an edge; the rule (c) pays the worst quote of the
+   next minute and is the guard.
+5. Planned looks: 1-4 reaction (description), 5-8 slopes on surprise and gap, 9-14 the six cells, 15-20 the rule (three gaps, two exits), 21-22 the model with the
+   prior-information correction, 23 the extended implied total, 24 no feed lag. One spare.

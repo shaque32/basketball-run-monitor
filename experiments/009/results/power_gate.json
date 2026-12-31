@@ -1,0 +1,217 @@
+{
+ "check_games": 86,
+ "checkpoints": {
+  "6:00 left": {
+   "above": 71,
+   "below": 80,
+   "censored": 0.634453781512605,
+   "cents_per_point": 6.083333333333332,
+   "cents_per_point_theory": 4.619195916805689,
+   "cost_c": 2.5629999999999997,
+   "detectable": {
+    "check": {
+     "alpha_0.01_c": 29.413854738639472,
+     "alpha_0.02_c": 26.8828369037919,
+     "bets": 29
+    },
+    "explore": {
+     "alpha_0.01_c": 17.709485688109257,
+     "alpha_0.02_c": 16.1856111561629,
+     "bets": 80
+    },
+    "to 2027-02-15": {
+     "alpha_0.01_c": 15.034516043942523,
+     "alpha_0.02_c": 13.74081861517496,
+     "bets": 111
+    },
+    "to 2027-02-15, no censoring": {
+     "alpha_0.01_c": 8.70636650532462,
+     "alpha_0.02_c": 7.957196799500629,
+     "bets": 331
+    }
+   },
+   "fee_c": 1.290699530516432,
+   "kept": false,
+   "mean_abs_surprise_censored": 16.73774405907194,
+   "mean_abs_surprise_not_censored": 4.869507548495598,
+   "n": 238,
+   "no_minute": 0,
+   "none": 0,
+   "ok": 80,
+   "residual_sd": 8.636568077759275,
+   "spread_c": 2.544600938967136,
+   "wide": 7
+  },
+  "end Q1": {
+   "above": 29,
+   "below": 62,
+   "censored": 0.38235294117647056,
+   "cents_per_point": 2.6666666666666665,
+   "cents_per_point_theory": 2.460378902505565,
+   "cost_c": 2.2312016806722688,
+   "detectable": {
+    "check": {
+     "alpha_0.01_c": 21.757701159692527,
+     "alpha_0.02_c": 19.885483792407985,
+     "bets": 53
+    },
+    "explore": {
+     "alpha_0.01_c": 13.064484407608715,
+     "alpha_0.02_c": 11.940305229715788,
+     "bets": 147
+    },
+    "to 2027-02-15": {
+     "alpha_0.01_c": 11.090110120518819,
+     "alpha_0.02_c": 10.135822872047997,
+     "bets": 204
+    },
+    "to 2027-02-15, no censoring": {
+     "alpha_0.01_c": 8.70636650532462,
+     "alpha_0.02_c": 7.957196799500629,
+     "bets": 331
+    }
+   },
+   "fee_c": 1.6933865546218485,
+   "kept": false,
+   "mean_abs_surprise_censored": 11.153614540046696,
+   "mean_abs_surprise_not_censored": 3.7794163635129747,
+   "n": 238,
+   "no_minute": 0,
+   "none": 0,
+   "ok": 147,
+   "residual_sd": 16.214575714079373,
+   "spread_c": 1.0756302521008405,
+   "wide": 0
+  },
+  "end Q3": {
+   "above": 68,
+   "below": 73,
+   "censored": 0.5949367088607594,
+   "cents_per_point": 4.416666666666667,
+   "cents_per_point_theory": 3.8045477410676534,
+   "cost_c": 1.9488521739130436,
+   "detectable": {
+    "check": {
+     "alpha_0.01_c": 26.774225701482667,
+     "alpha_0.02_c": 24.47034396388552,
+     "bets": 35
+    },
+    "explore": {
+     "alpha_0.01_c": 16.166474655320567,
+     "alpha_0.02_c": 14.775373895396156,
+     "bets": 96
+    },
+    "to 2027-02-15": {
+     "alpha_0.01_c": 13.683542426423404,
+     "alpha_0.02_c": 12.506094239747107,
+     "bets": 134
+    },
+    "to 2027-02-15, no censoring": {
+     "alpha_0.01_c": 8.70636650532462,
+     "alpha_0.02_c": 7.957196799500629,
+     "bets": 331
+    }
+   },
+   "fee_c": 1.3640695652173913,
+   "kept": false,
+   "mean_abs_surprise_censored": 16.05839786043304,
+   "mean_abs_surprise_not_censored": 4.352375975231034,
+   "n": 237,
+   "no_minute": 1,
+   "none": 0,
+   "ok": 96,
+   "residual_sd": 10.485871834218257,
+   "spread_c": 1.1695652173913043,
+   "wide": 0
+  },
+  "half-time": {
+   "above": 50,
+   "below": 65,
+   "censored": 0.4831932773109244,
+   "cents_per_point": 3.1666666666666665,
+   "cents_per_point_theory": 2.9134058231748146,
+   "cost_c": 2.101470588235294,
+   "detectable": {
+    "check": {
+     "alpha_0.01_c": 23.87946563043603,
+     "alpha_0.02_c": 21.824673630737088,
+     "bets": 44
+    },
+    "explore": {
+     "alpha_0.01_c": 14.282307739499029,
+     "alpha_0.02_c": 13.053336700760378,
+     "bets": 123
+    },
+    "to 2027-02-15": {
+     "alpha_0.01_c": 12.113032628374638,
+     "alpha_0.02_c": 11.070724440994065,
+     "bets": 171
+    },
+    "to 2027-02-15, no censoring": {
+     "alpha_0.01_c": 8.70636650532462,
+     "alpha_0.02_c": 7.957196799500629,
+     "bets": 331
+    }
+   },
+   "fee_c": 1.5720588235294117,
+   "kept": false,
+   "mean_abs_surprise_censored": 13.519816572311154,
+   "mean_abs_surprise_not_censored": 4.889431724325722,
+   "n": 238,
+   "no_minute": 0,
+   "none": 0,
+   "ok": 123,
+   "residual_sd": 13.693251960527236,
+   "spread_c": 1.058823529411765,
+   "wide": 0
+  }
+ },
+ "clock_lag_s": 8.624774211919826,
+ "days": 55,
+ "excluded": [
+  {
+   "ev": "KXNBAGAME-26NOV25SACGSW",
+   "why": "short play-by-play"
+  },
+  {
+   "ev": "KXNBAGAME-26NOV25SASPOR",
+   "why": "short play-by-play"
+  }
+ ],
+ "games": 241,
+ "games_2026_12_31_to_2027_02_15": 331,
+ "panel": {
+  "censored": 0.48346517057532146,
+  "cost_c": 2.36873572976237,
+  "days": 55,
+  "games": 238,
+  "minutes": 28697,
+  "move10": {
+   "detectable_mean_move_c": 0.8719220050360599,
+   "minutes": 14599,
+   "sd_c": 15.11585049783497
+  },
+  "move20": {
+   "detectable_mean_move_c": 1.7843455720066184,
+   "minutes": 13858,
+   "sd_c": 20.150294840205483
+  },
+  "status_above": 6040,
+  "status_below": 7834,
+  "status_ok": 14766,
+  "status_wide": 57
+ },
+ "pretip": {
+  "above": 1,
+  "below": 2,
+  "censored": 0.012448132780082987,
+  "n": 241,
+  "none": 0,
+  "ok": 238,
+  "wide": 0
+ },
+ "pretip_implied": {
+  "mean": 225.493469928764,
+  "sd": 7.888180005161033
+ }
+}

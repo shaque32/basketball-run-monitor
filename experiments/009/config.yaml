@@ -1,0 +1,19 @@
+# Experiment 009. See protocol.md. Nothing is frozen for check or confirm unless `candidates` is filled in.
+experiment: "009"
+explore: {from: 2026-10-20, to: 2026-12-18}
+check: {from: 2026-12-19, to: 2026-12-30, status: "ladders not downloaded; outcomes seen by 006"}
+confirm: {from: 2026-12-31, status: "not opened, not downloaded"}
+error_budget_one_sided: 0.02
+max_candidates: 2
+look_cap: 25
+candidates: []
+model: {fit_seasons: [2015, 2024], holdout: [2025, 2026], file: model.json}
+implied_total: {max_spread_dollars: 0.10, min_strikes: 3, fit: isotonic then linear}
+feed_lag_s: 10
+censoring_limit: 0.25
+panel_seconds_left: [2580, 180]
+convergence: {horizons_min: [10, 20], gaps_points: [2, 3, 4]}
+rule: {lot_contracts: 10, entry: worse of the minute close and the next minute's worst quote, exits: [settlement, 20 minutes], one_trade_per_game: true}
+fees: {kalshi_taker_rate: 0.07, grid_dollars: 0.0001}
+freeze: {min_game_days: 25, lower_bound_alpha: 0.01, needs: supporting slope in (a) or (b)}
+bootstrap: {unit: game day, resamples: 10000, seed: 9}
