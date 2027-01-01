@@ -1,0 +1,24 @@
+# Experiment 012. Committed before any list, candle or print of the window was fetched. Changing it afterwards blocks the run.
+window: [2026-08-17, 2026-11-24]   # US Eastern dates of the scheduled close (open time + 900 s)
+seal_et: 2026-11-25                # nothing closing at or after 00:00 ET of this day
+burn_in_dates: 5                   # first dates with markets of a series that starts inside the window
+series: [KXGOLD15M, KXWTI15M, KXSILVER15M, KXNATGAS15M, KXCOPPER15M, KXINX15M, KXEURUSD15M, KXUSDJPY15M]
+plumbing_tickers: [KXGOLD15M-26NOV251015-15, KXEURUSD15M-26NOV251245-30]   # opened by 011; the only ones the client serves past the seal
+# the rule: 011's C2, same values
+longshot_ask: [0.02, 0.10]
+seconds_left: [180, 780]
+contracts: 10
+arrival_s: {primary: 1, stress: [0, 2, 3, 5]}
+life_s: {primary: 10, stress: [30]}
+maker_rate: 0.0
+# inference and verdict
+alpha_each: 0.01                   # one-sided, one test
+draws: 20000
+min_fills: 2000
+min_days: 40
+closed_below: 1.0                  # upper 99% bound, cents
+min_edge: 0.3                      # cents
+# download
+fetch_seconds: 43200               # wall time from the first candle request
+candles_per_second: 1.0
+others_per_second: 2.0
