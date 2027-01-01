@@ -1,0 +1,31 @@
+# Experiment 013. Committed before any candle or print of its markets was fetched. Changing it afterwards blocks the run.
+order_sha256: 1bf398a9c1b8ea327b801186f593aa264e1b9b7a16a4cc5ff3825de27f5a8bf6   # 012's saved order, all 40,247 markets
+skip: 20651                        # 012 took positions 0 to 20,650; 013 takes the rest, in the same order
+seal_et: 2026-11-25                # nothing closing at or after 00:00 ET of this day
+plumbing_tickers: []               # no exception to the seal
+# the rule: 011's C2, same values as 011 and 012
+series: [KXGOLD15M, KXWTI15M, KXSILVER15M, KXNATGAS15M, KXCOPPER15M, KXINX15M, KXEURUSD15M, KXUSDJPY15M]
+longshot_ask: [0.02, 0.10]
+seconds_left: [180, 780]
+contracts: 10
+arrival_s: {primary: 1, stress: [0, 2, 3, 5]}
+life_s: {primary: 10, stress: [30]}
+maker_rate: 0.0
+maker_rate_described: 0.0175       # description only
+taker_rate: 0.07                   # charged on fills whose order may have crossed a standing bid on arrival; the pass needs this estimate above zero
+# inference and verdict
+alpha_each: 0.01                   # one-sided, one test
+draws: 100000                      # for resampled days and windows
+block_days: 5                      # consecutive dates with fills, from the first; t quantile with blocks - 1 degrees of freedom
+half_ends: 2026-10-06              # last date of the first half
+min_fills: 2000
+min_days: 40
+min_edge: 0.3                      # cents
+below_012: 0.74                    # cents; upper limit below this: not repeated
+# recency, declared beforehand, no verdict
+recent: [2026-11-01, 2026-11-24]
+burn_in_described: {series: [KXGOLD15M, KXWTI15M, KXSILVER15M], dates: 5}   # description only
+# download
+fetch_seconds: 43200               # wall time from the first candle request
+candles_per_second: 1.0
+others_per_second: 2.0
