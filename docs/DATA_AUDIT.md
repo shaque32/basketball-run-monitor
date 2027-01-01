@@ -254,3 +254,18 @@ Cervone, D'Amour, Bornn, Goldsberry, "A Multiresolution Stochastic Process Model
 - `max_close_ts` is inclusive.
 - `mve_filter=exclude` on `/markets` removes parlay markets, which otherwise swamp any listing by time.
 - About half of our requests were refused (429) with one request a second or less; we backed off and used one host name.
+
+## 16. Added 2027-01-01 for experiment 011: trade prints of 15-minute markets, maker fees, Binance archive
+
+| Source / endpoint | Coverage | Timestamps | Precision | Auth / cost | Historical | Missing |
+|---|---|---|---|---|---|---|
+| Kalshi `GET /markets/trades` for eight non-coin 15-minute series | 4,293 of 5,811 markets with a qualifying quote, 1,533,209 prints in 13,233 market-minutes, no block trade | `created_time`, microseconds | tenths of a cent where the series allows it | none; 50 tokens of a 600 bucket per address (`x-ratelimit-*` headers on a refusal). 43% of requests refused | older markets need `/historical/trades` | 1,518 markets, at random (time limit) |
+| Binance archive `https://data.binance.vision/data/spot/daily/aggTrades/{pair}/` | ETHUSDT, SOLUSDT, XRPUSDT, BNBUSDT, every UTC day 2026-11-25 to 12-14, 34.8 million rows | exchange time, microseconds | n/a | none, free | yes | none seen |
+
+- **Maker fees.** `quadratic` series charge resting orders nothing. Sources: `https://docs.kalshi.com/api-reference/market/get-series.md` (`quadratic` = General Trading Fees table; `quadratic_with_maker_fees` adds
+  the Maker Fees section, multiplier 0.25 of the taker rate) and the fee schedule, July 7, 2026 update: general fees "only charged for orders that are immediately matched"; maker
+  fee round up(M x 0.0175 x C x P x (1-P)), M zero unless listed. This also settles the 0.0175 left open in section 3. The PDF still answers our direct request with 429; it was read through a reading tool's stored
+  copy, whose table was partly garbled. `GET /series/fee_changes` lists no change for the eight series.
+- **Quotes against prints.** In the first second after a minute boundary the first trade agrees with the candle's closing quote 83% of the time, in the last second before it the last trade does 77% of the time.
+  Agreement falls off about equally on both sides, so the stamp is right to within about a second; a fraction of a second of looking ahead cannot be excluded.
+- 15-minute tickers carry the scheduled close in Eastern time (`-26DEC101015-` = December 10, 10:15).

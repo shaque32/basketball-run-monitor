@@ -128,6 +128,19 @@ how much. The word stays because it followed the frozen rule. At the quote on th
 | 300 s | -1.00c, -0.46c, -0.26c | -0.21c to +0.43c | narrowly closed |
 | 120 s | -1.72c, -1.17c, -1.18c | -0.71c to -0.06c | closed |
 
+## Experiment 011: does selling the overpriced longshot with a resting order pay?
+
+Eight non-coin 15-minute series, search only: 2026-11-25 to 12-14, 4,293 markets, 1.5 million past trades, 21 looks. Scenario, 10 contracts, never a live result. These series charge resting orders no
+fee. Nothing was frozen; 2026-12-16 to 12-30 was not opened. Details: `experiments/011/results/summary.md`. Written by hand.
+
+| Test | Verdict | Result, net cents per contract (99% range) | Fills | Days | Bar |
+|---|---|---|---|---|---|
+| C1. Offer the longshot 1c under the best offer | not frozen: no evidence of an edge, a small one not ruled out | **+0.20c** [-1.81, +2.06]; arriving after 2 s -0.03c; if every order filled +0.61c. Assumes nobody matches or undercuts us | 1,172 | 17 | lower bound above zero, and every stress positive |
+| C2. Offer it at the best offer, back of the queue | not frozen: no evidence of an edge, a small one not ruled out | **+0.41c** [-1.32, +1.81]; halves +1.13c and -0.27c; if every order filled +1.54c [+0.43, +2.53] | 2,605 | 19 | as above |
+| Coins following Binance (ETH, SOL, XRP, BNB) | closed for a slow taker | Kalshi crosses half its move a median 0.01 s to 0.05 s after the signal; buying 1 s late -0.41c to -2.26c, most ranges include zero | 60 jumps a coin | 20 | median delay above 1 s and a positive lower bound |
+
+Filled orders lost 6.0% and 6.4% of the time, against 4.7% and 4.2% for all qualifying quotes: being filled is bad news, and that removes most of the advantage. Error budget: the 0.01 was not spent.
+
 ## Resting orders (adviser measurement, not an experiment)
 
 What happens to someone who waits at a price instead of taking one? 204 explore games, 4.6 million past trades. Nothing was

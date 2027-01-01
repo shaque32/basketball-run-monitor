@@ -139,8 +139,10 @@ def work(cand: str, t: int, side: int, ask: float, price: float, prints: list, a
     return {"placed": True, "filled": min(float(size), got), "moved": moved, "avail": got}
 
 
-def simulate(cand: str, D: list, cfg: dict, arrive=None, life=None, rate=None, hidden=False, every=False, touch=False) -> tuple:
-    """(filled orders, counts). D: market dicts with quotes, prints, result, close. every=True: each placed order fills completely."""
+def simulate(cand: str, D: list, cfg: dict, arrive=None, life=None, rate=None, hidden=False, every=False, touch=False,
+             seen=False) -> tuple:
+    """(filled orders, counts). D: market dicts with quotes, prints, result, close. every=True: each placed order fills completely.
+    seen=True: no order when a purchase above the quoted ask was already visible before arrival."""
     arrive = cfg["arrival_s"]["primary"] if arrive is None else arrive
     life = cfg["life_s"]["primary"] if life is None else life
     rate = cfg["maker_rate"] if rate is None else rate
@@ -156,8 +158,10 @@ def simulate(cand: str, D: list, cfg: dict, arrive=None, life=None, rate=None, h
             if not r["placed"]:
                 n["crossed"] += 1
                 continue
-            n["orders"] += 1
             n["moved"] += r["moved"]
+            if seen and r["moved"]:
+                continue
+            n["orders"] += 1
             k = cfg["contracts"] if every else r["filled"]
             if k > 0:
                 lost = int(m["yes"] == side)
@@ -523,6 +527,10 @@ def explore(cfg: dict, with_coins: bool = True) -> dict:
     T, n = simulate("C2", D, cfg, touch=True)
     s = summary(T, cfg, base_rates(D, "C2", cfg)[1])
     L.add("C2 at the front of the queue: any purchase at the ask or higher fills us (description only)", s, line(s) + f"; losses charged at the quotes' rate {F(s.get('charged'))}c")
+    for c in ("C1", "C2"):
+        T, n = simulate(c, D, cfg, seen=True)
+        s = summary(T, cfg)
+        L.add(f"{c}, without orders whose quote was already gone before arrival (announced in the protocol, coded after looks 1-19)", s, line(s) + f"; {n['orders']} orders")
     out.update(primaries=P, decision=decide(P, S, cfg), trading_days=dict(explore=ex, confirm=cf))
     if with_coins:
         r = out["coins"] = coins(cfg)

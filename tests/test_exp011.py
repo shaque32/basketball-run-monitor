@@ -79,6 +79,13 @@ def test_one_position_per_market_and_money():
     assert Z.simulate("C1", [market([(T, 1, .06, .05)], [buy(3, .06)], 0)], CFG) == ([], dict(markets=0, orders=0, crossed=0, moved=0))
 
 
+def test_order_is_skipped_when_the_quote_was_seen_to_go():
+    m = market([(T, 1, .06, .03)], [buy(.5, .08), buy(3, .05)], 0)
+    assert len(Z.simulate("C1", [m], CFG)[0]) == 1
+    f, n = Z.simulate("C1", [m], CFG, seen=True)
+    assert f == [] and n["orders"] == 0 and n["moved"] == 1
+
+
 def test_maker_fee_is_zero_for_quadratic_series():
     assert CFG["maker_rate"] == 0 and CFG["maker_rate_stress"] == .0175
 
