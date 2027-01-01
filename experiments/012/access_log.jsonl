@@ -1,0 +1,2 @@
+{"config_hash": "14954e97425018aa", "experiment_id": "012-lists", "purpose": "market lists of the window, for burn-in and order", "time": "2027-01-01T06:27:47.509562+00:00", "who": "runmon.exp012"}
+{"config_hash": "14954e97425018aa", "experiment_id": "012-download", "purpose": "candles and prints in the fixed order", "time": "2027-01-01T06:30:52.641986+00:00", "who": "runmon.exp012"}
