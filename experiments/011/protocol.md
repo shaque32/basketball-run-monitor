@@ -80,3 +80,9 @@ ETH, SOL, XRP and BNB (the thinnest coin series by contracts per market with a B
   value at the median print 20 to 30 s after the signal. No same-side print: no trade, counted. The mark charges no cost of getting out, which flatters the result.
 - A median lag above 1 s **and** a lower bound (97.5%) above zero at 1 s: "deserves its own experiment". Otherwise "closed for a slow taker".
 - The two exchanges' clocks are taken as they are.
+
+## Amendment 1, 2027-01-01 00:10 UTC, before any print or outcome was read
+
+The download runs at about a third of the planned speed (42% of requests refused; the response headers show that the allowance belongs to our internet address and is nearly used up, so
+we seem to share it). At 9,000 s only about a third of the markets would arrive. The limit is raised once, to 21,600 s from the original start. Only the
+progress log (counts of markets and requests) had been looked at. Nothing else changes: same order, same rules, same stopping on time alone.
