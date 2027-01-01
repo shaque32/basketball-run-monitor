@@ -153,6 +153,10 @@ One confirmatory test of 011's C2, unchanged, on 2026-08-17 to 11-24: 20,651 of 
 A narrow pass. By month +2.27c, +1.27c, +0.46c, +0.01c. Resampling weeks instead of days (not planned) puts the lower limit at zero. It is the first pass of twelve confirmatory tests. December 16 to 30
 could reliably show only about 2c, and would pass about one time in eight if +0.74c were true. Error budget: 0.01 spent.
 
+**Note of 2027-01-01, after an audit.** The figure recomputes exactly and the verdict word stays as the frozen rule gave it, but the pass does not hold under a wider error: the 99% lower limit is -0.18c with 5-day blocks
+and -0.14c with weeks (t quantile). With a taker fee on the 1,259 fills whose order may have crossed it is +0.67c, lower limit -0.02c by the original method (-0.05c with rounded fees). The decline is statistically clear
+(-0.027c a day, z -2.7). Figures: `experiments/012/results/audit.json`.
+
 ## Resting orders (adviser measurement, not an experiment)
 
 What happens to someone who waits at a price instead of taking one? 204 explore games, 4.6 million past trades. Nothing was

@@ -1,5 +1,12 @@
 # Experiment 012: does the resting longshot order of 011 earn more than zero on older, unopened months?
 
+> **Correction, 2027-01-01, after an audit (`audit.json`).** The result recomputes exactly: 7,556 fills, +0.738c, and the verdict word below stays because the rule was fixed beforehand. **But the pass is not robust, and
+> the text below was too kind in two places.**
+> - **The error was too narrow.** Days close to each other are somewhat alike. With blocks of five trading days and a t quantile the 99% lower limit is **-0.18c**; with calendar weeks **-0.14c**. Neither is above zero.
+> - **Some orders would have paid a fee.** In 1,259 fills someone sold at our price or better between our arrival and our first fill, so our order may have hit a standing bid and paid as a taker. Charging those takes the result to
+>   +0.67c, and the lower limit by the original method to -0.02c (-0.05c with the fee rounded up to a cent an order; -0.25c with 5-day blocks).
+> - **The fading is statistically clear, not "too noisy to prove".** A straight line falls 0.027c a day (z -2.7 by days, t -3.2 by 5-day blocks), from about +2.2c in mid August to about -0.5c in late November.
+
 **Answer: yes on paper, by a hair. +0.74c per contract, 99% lower limit +0.04c. By the rule fixed in advance it "survives as a paper scenario, needs a repeat on sealed December 16-30 before anyone acts".**
 This is not a reason to trade. The edge is small, it shrinks month by month to zero in November, and it depends on fills that past trades can only suggest. Paper research: no orders, no money.
 
