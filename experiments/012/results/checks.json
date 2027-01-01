@@ -1,0 +1,9 @@
+{
+ "note": "Run after the one look. They repeat or stress the primary number and never change the verdict. Separate code, no function of exp010/exp011/exp012 used.",
+ "recomputed_fills": 7556, "recomputed_contracts": 71080.2, "recomputed_mean": 0.7384088114552293,
+ "lower_99_by_random_seed": {"days": [0.063, 0.047, 0.053, 0.068], "windows": [0.067, 0.073, 0.085, 0.082]},
+ "lower_99_resampling_iso_weeks_unplanned": [-0.003, 0.005, -0.023, 0.0],
+ "share_downloaded_in_cells_of_20_or_more_markets": [0.478, 0.545],
+ "markets_jsonl_sha256": "de650793ce154e1c12ab718d333ad1adc9c9b4ac673206a8efd410f56a5897a8",
+ "repeat_2026_12_16_to_30": {"weekdays_without_25th": 10, "fills_expected_full_download": 1690, "smallest_edge": 1.98, "chance_to_pass_if_true_edge_0.74": 0.13}
+}

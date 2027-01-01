@@ -141,6 +141,18 @@ fee. Nothing was frozen; 2026-12-16 to 12-30 was not opened. Details: `experimen
 
 Filled orders lost 6.0% and 6.4% of the time, against 4.7% and 4.2% for all qualifying quotes: being filled is bad news, and that removes most of the advantage. Error budget: the 0.01 was not spent.
 
+## Experiment 012: does the resting longshot order of 011 earn more than zero on older months?
+
+One confirmatory test of 011's C2, unchanged, on 2026-08-17 to 11-24: 20,651 of 40,247 markets in a balanced random order, 4.0 million past trades. Scenario, 10 contracts, never a live result.
+2026-12-16 to 12-30 was not opened. Details: `experiments/012/results/summary.md`. Written by hand.
+
+| Test | Verdict | Result, net cents per contract (99% limits) | Fills | Days | Bar |
+|---|---|---|---|---|---|
+| C2. Offer the longshot at the best offer, back of the queue | **survives as a paper scenario, needs a repeat on sealed December 16-30 before anyone acts** | **+0.74c** [+0.04, +1.41]; halves +1.52c and +0.15c; 2 s arrival +0.51c [-0.19, +1.19]; hidden bad fills +0.64c [-0.07, +1.33] | 7,556 | 87 | lower limit above zero, at least +0.3c, both stresses and both halves positive |
+
+A narrow pass. By month +2.27c, +1.27c, +0.46c, +0.01c. Resampling weeks instead of days (not planned) puts the lower limit at zero. It is the first pass of twelve confirmatory tests. December 16 to 30
+could reliably show only about 2c, and would pass about one time in eight if +0.74c were true. Error budget: 0.01 spent.
+
 ## Resting orders (adviser measurement, not an experiment)
 
 What happens to someone who waits at a price instead of taking one? 204 explore games, 4.6 million past trades. Nothing was

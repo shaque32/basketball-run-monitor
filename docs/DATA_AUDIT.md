@@ -269,3 +269,15 @@ Cervone, D'Amour, Bornn, Goldsberry, "A Multiresolution Stochastic Process Model
 - **Quotes against prints.** In the first second after a minute boundary the first trade agrees with the candle's closing quote 83% of the time, in the last second before it the last trade does 77% of the time.
   Agreement falls off about equally on both sides, so the stamp is right to within about a second; a fraction of a second of looking ahead cannot be excluded.
 - 15-minute tickers carry the scheduled close in Eastern time (`-26DEC101015-` = December 10, 10:15).
+
+## 17. Added 2027-01-01 for experiment 012: historical endpoints for older 15-minute markets
+
+| Source / endpoint | Coverage | Timestamps | Precision | Auth / cost | Historical | Missing |
+|---|---|---|---|---|---|---|
+| Kalshi `GET /historical/markets?series_ticker=` | eight series, 41,450 markets closing 2026-08-17 to 11-24 ET. Natural gas and copper start 08-27, the currencies 09-23, the S&P 500 11-05 | `open_time`; close = open + 900 s | `price_level_structure` per market | none | close-time filters are ignored; newest first, follow the cursor | markets settled after the cutoff (2026-11-25 00:00 UTC) were asked from `/markets` |
+| Kalshi `GET /historical/markets/{ticker}/candlesticks` | 20,651 markets, one a request | minute end, seconds | dollars; field names without `_dollars` and `_fp` | 50 tokens | yes | 3 markets without candles; 19,596 not reached (time limit, balanced random) |
+| Kalshi `GET /historical/trades` | 3,978,228 prints in runs of qualifying minutes, no block trade | `created_time`, microseconds | tenths of a cent where the series allows it | 10 tokens | yes | as above |
+
+- On two November 25 markets the historical candles and prints equal the live ones exactly, and candle volume equals the prints of its minute in 30 of 30 candles (`experiments/012/results/plumbing.json`).
+- Gold, oil and silver traded in whole cents for their first 301 markets of the window, then in tenths of a cent below 10c and above 90c. The other five series are in whole cents throughout.
+- 27% of 50,190 requests were refused. The allowance is per address and shared. Fee type `quadratic`, multiplier 1, for all eight; no past or future change listed.

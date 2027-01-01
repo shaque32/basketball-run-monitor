@@ -24,6 +24,7 @@ Decisions made by the orchestrator on Arsh's behalf. Newest last.
 | 18 | 2026-12-31 | Experiment 011: does selling the overpriced longshot with a resting order pay in eight non-coin 15-minute series? 0.01 one-sided over at most two candidates, new budget. Beside it a closing test of the coin lag on ETH, SOL, XRP and BNB, with no candidate and no budget | Longshots there are overpriced by 1c to 2c on the search period and these series charge resting orders no fee. Past trades show which orders would have filled |
 | 19 | 2027-01-01 | Close work on 011 with nothing frozen; leave December 16 to 30 unopened. Coin lag closed for a slow taker | Both versions are within luck of zero, and the unseen period could only show an edge of about 3c |
 | 20 | 2027-01-01 | Experiment 012: one confirmatory test of 011's C2 (sell the longshot at the ask, back of the queue) on 2026-08-17 to 11-24, never opened before except for traded volumes at 11:00 ET on about ten dates. 0.01 one-sided, new budget; 12 hours of download, no extension. December 16 to 30 stays closed | 011 ended within luck of zero with too few days. Older months give several times the fills. Any verdict but survival ends historical testing of this idea |
+| 21 | 2027-01-01 | Close 012 as run: C2 survives as a paper scenario, by +0.04c. Leave December 16 to 30 unopened and report back; nobody acts on it | The pass is narrow and fades to zero by November. The sealed days could show only about 2c, so whether to spend them, or to record new days first, is the owner's decision |
 
 ## Error budgets spent so far
 
@@ -44,9 +45,9 @@ One-sided levels. Each experiment controls its own level only. **The project as 
 | 009 in-play totals | 0 | 0.02 | not spent: nothing frozen |
 | 010 price-only rules held to settlement | 0 | 0.01 each | not spent: nothing frozen (favourites closed, mentions untestable) |
 | 011 resting orders on longshots, C1 and C2 | 0 | 0.01 over both | not spent: nothing frozen |
-| 012 the C2 order of 011 on older months | 1 | 0.01 | entered 2027-01-01 before any candle or print was fetched; running |
+| 012 the C2 order of 011 on older months | 1 | 0.01 | spent: survives as a paper scenario (lower limit +0.04c), repeat needed |
 
-Eleven confirmatory tests have been run (001 to 006, and 008) and a twelfth (012) is entered, each under its own budget. The levels spent add up to 0.165 with 012
+Twelve confirmatory tests have been run (001 to 006, 008 and 012), each under its own budget. The levels spent add up to 0.165 with 012
 (0.155 before it; an earlier version of this page said 0.145 and left out 008). With everything still allotted (002 and 003) the sum is 0.21; 007, 009, 010 and 011 spent nothing. So if every
-idea were worthless, there would still be up to about a one in six chance that one of the tests so far had passed by luck, and up to about one in five by the end. None has passed. A future pass has to be read with that in mind: it needs a repeat on
+idea were worthless, there would still be up to about a one in six chance that one of the tests so far had passed by luck, and up to about one in five by the end. One has passed, narrowly: 012. It and any later pass have to be read with that in mind: it needs a repeat on
 new games before anyone acts on it.
